@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDash - Sleep Tracker Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2? family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet"> -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/sleep-tracker-dashboard.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-dashboard-3-line"></i>
+                <span>LifeDash</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="Journal.html" class="nav-link">Journal</a></li>
+                <li><a href="sleep-tracker-dashboard.html" class="nav-link active">Sleep Tracker</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button class="btn btn-icon" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+                    <i class="ri-keyboard-line"></i>
+                </button>
+                <button class="btn btn-icon" id="settings" title="Settings">
+                    <i class="ri-settings-4-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="sleep-main">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="sleep-header">
+                <div class="sleep-title">
+                    <h1>Sleep Tracker Dashboard</h1>
+                    <p>Monitor your sleep patterns, naps, and overall sleep health</p>
+                </div>
+                <div class="sleep-controls">
+                    <div class="view-controls">
+                        <div class="view-toggle-group">
+                            <button class="view-btn active" data-view="grid" title="Grid View (G)">
+                                <i class="ri-grid-line"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" title="List View (L)">
+                                <i class="ri-list-check"></i>
+                            </button>
+                            <button class="view-btn" data-view="timeline" title="Timeline View (T)">
+                                <i class="ri-timeline-view"></i>
+                            </button>
+                            <button class="view-btn" data-view="calendar" title="Calendar View (C)">
+                                <i class="ri-calendar-view"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="action-controls">
+                        <button class="btn btn-icon" id="exportData" title="Export Data">
+                            <i class="ri-download-line"></i>
+                        </button>
+                        <button class="btn btn-icon" id="importData" title="Import Data">
+                            <i class="ri-upload-line"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="viewAnalytics">
+                            <i class="ri-bar-chart-line"></i>
+                            Analytics
+                        </button>
+                        <a href="sleep-tracker.html" class="btn btn-primary">
+                            <i class="ri-add-line"></i>
+                            New Entry
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="sleep-stats">
+                <div class="stat-card">
+                    <div class="stat-icon sleep">
+                        <i class="ri-hotel-bed-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalSleepEntries">0</div>
+                        <div class="stat-label">Sleep Entries</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon nap">
+                        <i class="ri-zzz-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalNapEntries">0</div>
+                        <div class="stat-label">Nap Entries</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon time">
+                        <i class="ri-time-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgSleepDuration">0h</div>
+                        <div class="stat-label">Avg Sleep</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon quality">
+                        <i class="ri-star-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgSleepQuality">0</div>
+                        <div class="stat-label">Avg Quality</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon streak">
+                        <i class="ri-fire-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="sleepStreak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon dream">
+                        <i class="ri-foggy-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalDreams">0</div>
+                        <div class="stat-label">Dreams Logged</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="entry-type-tabs">
+                <button class="type-tab active" data-type="all">
+                    <i class="ri-layout-grid-line"></i>
+                    All Entries
+                    <span class="tab-count" id="allCount">0</span>
+                </button>
+                <button class="type-tab" data-type="sleep">
+                    <i class="ri-hotel-bed-line"></i>
+                    Sleep
+                    <span class="tab-count" id="sleepCount">0</span>
+                </button>
+                <button class="type-tab" data-type="nap">
+                    <i class="ri-zzz-line"></i>
+                    Naps
+                    <span class="tab-count" id="napCount">0</span>
+                </button>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="search-filters-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="searchInput" placeholder="Search entries...  (Ctrl+F)"
+                            class="search-input">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="ri-search-line"></i>
+                        </button>
+                        <button class="search-clear" id="searchClear" style="display: none;">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-icon" id="advancedSearchToggle" title="Advanced Filters">
+                        <i class="ri-filter-3-line"></i>
+                    </button>
+                </div>
+
+                <div class="advanced-search" id="advancedSearch" style="display: none;">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Date Range</label>
+                            <select id="dateRangeFilter" class="filter-select">
+                                <option value="">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sleep Quality</label>
+                            <select id="qualityFilter" class="filter-select">
+                                <option value="">Any Quality</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Good</option>
+                                <option value="3">⭐⭐⭐ Average</option>
+                                <option value="2">⭐⭐ Poor</option>
+                                <option value="1">⭐ Very Poor</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sleep Duration</label>
+                            <select id="durationFilter" class="filter-select">
+                                <option value="">Any Duration</option>
+                                <option value="short">Short (< 6 hours)</option>
+                                <option value="normal">Normal (6-8 hours)</option>
+                                <option value="long">Long (> 8 hours)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Has Dreams</label>
+                            <select id="dreamFilter" class="filter-select">
+                                <option value="">Any</option>
+                                <option value="yes">With Dreams</option>
+                                <option value="no">Without Dreams</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Has Environment Data</label>
+                            <select id="environmentFilter" class="filter-select">
+                                <option value="">Any</option>
+                                <option value="yes">With Environment</option>
+                                <option value="no">Without Environment</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sort By</label>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="date-desc">Newest First</option>
+                                <option value="date-asc">Oldest First</option>
+                                <option value="quality-desc">Best Quality</option>
+                                <option value="quality-asc">Worst Quality</option>
+                                <option value="duration-desc">Longest Duration</option>
+                                <option value="duration-asc">Shortest Duration</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Nap Type</label>
+                            <select id="napTypeFilter" class="filter-select">
+                                <option value="">All Types</option>
+                                <option value="power">Power Nap</option>
+                                <option value="short">Short Nap</option>
+                                <option value="long">Long Nap</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="custom-date-range" id="customDateRange" style="display: none;">
+                        <div class="date-inputs">
+                            <input type="date" id="startDate" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="endDate" class="date-input">
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-secondary" id="clearFilters">
+                            <i class="ri-refresh-line"></i>
+                            Clear All
+                        </button>
+                        <button class="btn btn-primary" id="applyFilters">
+                            <i class="ri-check-line"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Info -->
+            <div class="results-info">
+                <div class="results-count">
+                    <span id="resultsCount">0 entries found</span>
+                    <span id="filterInfo"></span>
+                </div>
+                <div class="results-actions">
+                    <select id="entriesPerPage" class="entries-per-page">
+                        <option value="6">6 per page</option>
+                        <option value="12">12 per page</option>
+                        <option value="24">24 per page</option>
+                        <option value="all">Show all</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Entries Content -->
+            <div class="sleep-content">
+                <div class="entries-container" id="entriesContainer">
+                    <!-- Entries will be dynamically loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="ri-hotel-bed-line"></i>
+                    </div>
+                    <h3>No sleep entries found</h3>
+                    <p id="emptyStateMessage">Start tracking your sleep by creating your first entry</p>
+                    <a href="sleep-tracker.html" class="btn btn-primary">
+                        <i class="ri-add-line"></i>
+                        Create First Entry
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="pagination-btn" id="prevPage" disabled>
+                    <i class="ri-arrow-left-line"></i>
+                    Previous
+                </button>
+                <div class="pagination-info">
+                    <span id="pageInfo">Page 1 of 1</span>
+                </div>
+                <button class="pagination-btn" id="nextPage">
+                    Next
+                    <i class="ri-arrow-right-line"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Entry View Modal -->
+    <div class="modal" id="viewEntryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-hotel-bed-line"></i>
+                    <span id="viewModalTitle">Sleep Entry Details</span>
+                </h3>
+                <button class="modal-close" id="closeViewModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="view-entry-content" id="viewEntryContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeViewModalBtn">Close</button>
+                <button class="btn btn-primary" id="editFromViewBtn">
+                    <i class="ri-edit-line"></i>
+                    Edit Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-alert-line"></i>
+                    Confirm Deletion
+                </h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this entry? This action cannot be undone.</p>
+                <div class="delete-entry-info" id="deleteEntryInfo">
+                    <!-- Entry preview will be shown here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete">
+                    <i class="ri-delete-bin-line"></i>
+                    Delete Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts</h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Navigation</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                            <span>New Entry</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>A</kbd>
+                            <span>Analytics</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>Search & Filter</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>F</kbd>
+                            <span>Search</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>
+                            <span>Advanced Filters</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>R</kbd>
+                            <span>Clear Filters</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>View Controls</h4>
+                        <div class="shortcut-item">
+                            <kbd>G</kbd>
+                            <span>Grid View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>L</kbd>
+                            <span>List View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>T</kbd>
+                            <span>Timeline View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>C</kbd>
+                            <span>Calendar View</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>Actions</h4>
+                        <div class="shortcut-item">
+                            <kbd>E</kbd>
+                            <span>Export Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>I</kbd>
+                            <span>Import Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>? </kbd>
+                            <span>Show Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close" id="closeSettingsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Settings content will be added here</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export/Import Modal - COMPLETE VERSION -->
+    <div id="exportImportModal" class="modal">
+        <div class="modal-content modal-ultra-large">
+            <div class="modal-header">
+                <h3><i class="ri-exchange-line"></i> Export & Import Data Manager</h3>
+                <button class="modal-close" onclick="closeExportImportModal()">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs for Export/Import -->
+                <div class="export-import-tabs">
+                    <button class="export-import-tab active" data-tab="export">
+                        <i class="ri-download-cloud-line"></i>
+                        Export Data
+                    </button>
+                    <button class="export-import-tab" data-tab="import">
+                        <i class="ri-upload-cloud-line"></i>
+                        Import Data
+                    </button>
+                </div>
+
+                <!-- EXPORT TAB -->
+                <div id="exportTab" class="tab-content-ei active">
+
+                    <!-- Comprehensive Statistics Dashboard -->
+                    <div class="export-section stats-dashboard">
+                        <h4><i class="ri-bar-chart-box-line"></i> Data Overview</h4>
+                        <div class="stats-mega-grid">
+                            <!-- Journals Section -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-book-2-line"></i>
+                                    <span>Journal Entries</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Entries</span>
+                                        <span class="stat-value" id="totalJournalEntries">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Words</span>
+                                        <span class="stat-value" id="totalJournalWords">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">With Images</span>
+                                        <span class="stat-value" id="journalsWithImages">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Templates</span>
+                                        <span class="stat-value" id="totalTemplates">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Version History</span>
+                                        <span class="stat-value" id="totalVersions">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Categories Used</span>
+                                        <span class="stat-value" id="journalCategories">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Current Streak</span>
+                                        <span class="stat-value" id="journalStreak">0 days</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Words/Entry</span>
+                                        <span class="stat-value" id="avgWordsPerEntry">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Moods Section -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-emotion-line"></i>
+                                    <span>Mood Tracker</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Entries</span>
+                                        <span class="stat-value" id="totalMoodEntries">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Mood Score</span>
+                                        <span class="stat-value" id="avgMoodScore">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">With Photos</span>
+                                        <span class="stat-value" id="moodsWithPhotos">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Most Common Mood</span>
+                                        <span class="stat-value" id="mostCommonMood">😊</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Mood Streak</span>
+                                        <span class="stat-value" id="moodStreak">0 days</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Unique Activities</span>
+                                        <span class="stat-value" id="uniqueActivities">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Unique Factors</span>
+                                        <span class="stat-value" id="uniqueFactors">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Energy Level</span>
+                                        <span class="stat-value" id="avgEnergyLevel">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sleep Section -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-moon-line"></i>
+                                    <span>Sleep Tracker</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Sleep Entries</span>
+                                        <span class="stat-value" id="totalSleepEntries2">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Nap Entries</span>
+                                        <span class="stat-value" id="totalNapEntries2">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Sleep Duration</span>
+                                        <span class="stat-value" id="avgSleepDuration2">0h</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Quality</span>
+                                        <span class="stat-value" id="avgSleepQuality2">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Dreams Logged</span>
+                                        <span class="stat-value" id="totalDreams2">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">With Environment</span>
+                                        <span class="stat-value" id="sleepWithEnv">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Sleep Streak</span>
+                                        <span class="stat-value" id="sleepStreak2">0 days</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Sleep Time</span>
+                                        <span class="stat-value" id="totalSleepTime">0h</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Heartbreak Section -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-heart-line"></i>
+                                    <span>Heartbreak Tracker</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Entries</span>
+                                        <span class="stat-value" id="totalHeartbreakEntries">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Pain Level</span>
+                                        <span class="stat-value" id="avgHeartbreakIntensity">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Breakthroughs</span>
+                                        <span class="stat-value" id="totalBreakthroughs">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Crisis Moments</span>
+                                        <span class="stat-value" id="totalCrisisMoments">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Days Since Event</span>
+                                        <span class="stat-value" id="daysSinceBreakup">N/A</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Healing Progress</span>
+                                        <span class="stat-value" id="healingProgress">0%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Most Common Trigger</span>
+                                        <span class="stat-value" id="mostCommonTrigger">-</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Coping Used</span>
+                                        <span class="stat-value" id="avgCopingStrategies">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Images & Media Section -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-image-line"></i>
+                                    <span>Media & Storage</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Images</span>
+                                        <span class="stat-value" id="totalImagesAll">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Journal Images</span>
+                                        <span class="stat-value" id="totalJournalImages">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Mood Photos</span>
+                                        <span class="stat-value" id="totalMoodImages">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Size</span>
+                                        <span class="stat-value" id="totalMediaSize">0 MB</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Avg Image Size</span>
+                                        <span class="stat-value" id="avgImageSize">0 KB</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Largest Image</span>
+                                        <span class="stat-value" id="largestImage">0 KB</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Image Types</span>
+                                        <span class="stat-value" id="imageTypes">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Compressed Saved</span>
+                                        <span class="stat-value" id="compressionSaved">0 MB</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Overall Stats -->
+                            <div class="stat-category">
+                                <div class="stat-category-header">
+                                    <i class="ri-database-line"></i>
+                                    <span>Overall Statistics</span>
+                                </div>
+                                <div class="stat-items">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Entries</span>
+                                        <span class="stat-value" id="totalEntriesOverall">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Date Range</span>
+                                        <span class="stat-value" id="dateRangeOverall">-</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Total Storage</span>
+                                        <span class="stat-value" id="totalStorageUsed">0 MB</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">App Version</span>
+                                        <span class="stat-value" id="appVersion">1.0.0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Days Tracked</span>
+                                        <span class="stat-value" id="daysTracked">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Active Days</span>
+                                        <span class="stat-value" id="activeDays">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Consistency</span>
+                                        <span class="stat-value" id="consistencyScore">0%</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Backup Size</span>
+                                        <span class="stat-value" id="estimatedBackupSize">0 MB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Selection with Preview -->
+                    <div class="export-section">
+                        <h4><i class="ri-checkbox-multiple-line"></i> Select Data to Export</h4>
+                        <div class="data-selection-advanced">
+
+                            <!-- Journals -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportJournals" class="module-checkbox" checked>
+                                    <label for="exportJournals">
+                                        <i class="ri-book-2-line"></i>
+                                        <span>Journal Entries</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewJournalData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="journalCount">0 entries</span>
+                                    <span>•</span>
+                                    <span id="journalWords">0 words</span>
+                                    <span>•</span>
+                                    <span id="journalSize">0 KB</span>
+                                </div>
+
+                                <div class="module-options-advanced" id="journalOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeJournalImagesCheck" checked>
+                                            Include images (<span id="journalImageCount">0</span>)
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeTemplatesCheck" checked>
+                                            Include templates (<span id="templateCount">0</span>)
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeVersionsCheck" checked>
+                                            Include version history (<span id="versionCount">0</span>)
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeJournalMetadataCheck" checked>
+                                            Include metadata
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Moods -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportMoods" class="module-checkbox" checked>
+                                    <label for="exportMoods">
+                                        <i class="ri-emotion-line"></i>
+                                        <span>Mood Tracker</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewMoodData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="moodCount">0 entries</span>
+                                    <span>•</span>
+                                    <span id="moodAvgScore">Avg: 0</span>
+                                    <span>•</span>
+                                    <span id="moodSize">0 KB</span>
+                                </div>
+                                <!-- Moods Module Options -->
+                                <div class="module-options-advanced" id="moodOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeMoodPhotosCheck" checked>
+                                            Include photos (<span id="moodPhotoCount">0</span>)
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeMoodFactorsCheck" checked>
+                                            Include factors
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeMoodActivitiesCheck" checked>
+                                            Include activities
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeMoodHealthCheck" checked>
+                                            Include health data
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sleep -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportSleep" class="module-checkbox" checked>
+                                    <label for="exportSleep">
+                                        <i class="ri-hotel-bed-line"></i>
+                                        <span>Sleep Entries</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewSleepData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="sleepEntryCount">0 entries</span>
+                                    <span>•</span>
+                                    <span id="sleepAvgDuration">Avg: 0h</span>
+                                    <span>•</span>
+                                    <span id="sleepDataSize">0 KB</span>
+                                </div>
+                                <div class="module-options-advanced" id="sleepOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeDreamsCheck" checked>
+                                            Include dreams (<span id="dreamCount">0</span>)
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeSleepRatingsCheck" checked>
+                                            Include ratings
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeSleepEnvironmentCheck" checked>
+                                            Include environment data
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeSleepFactorsCheck" checked>
+                                            Include factors
+                                        </label>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Naps -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportNaps" class="module-checkbox" checked>
+                                    <label for="exportNaps">
+                                        <i class="ri-zzz-line"></i>
+                                        <span>Nap Entries</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewNapData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="napEntryCount">0 entries</span>
+                                    <span>•</span>
+                                    <span id="napAvgDuration">Avg: 0m</span>
+                                    <span>•</span>
+                                    <span id="napDataSize">0 KB</span>
+                                </div>
+                                <div class="module-options-advanced" id="napOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeNapTypesCheck" checked>
+                                            Include nap types
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeNapRefreshedCheck" checked>
+                                            Include refreshed level
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeNapEnvironmentCheck" checked>
+                                            Include environment
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeNapNotesCheck" checked>
+                                            Include notes
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Heartbreak Module -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportHeartbreak" class="module-checkbox" checked>
+                                    <label for="exportHeartbreak">
+                                        <i class="ri-heart-line"></i>
+                                        <span>Heartbreak Tracker</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewHeartbreakData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="heartbreakCount">0 entries</span>
+                                    <span>•</span>
+                                    <span id="heartbreakAvgIntensity">Avg: 0</span>
+                                    <span>•</span>
+                                    <span id="heartbreakDataSize">0 KB</span>
+                                </div>
+                                <div class="module-options-advanced" id="heartbreakOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeTriggersCheck" checked>
+                                            Include triggers
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeEmotionsCheck" checked>
+                                            Include emotions
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeCopingCheck" checked>
+                                            Include coping strategies
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" id="includeBreakthroughsCheck" checked>
+                                            Include breakthroughs
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Settings -->
+                            <div class="data-module-card-advanced">
+                                <div class="module-header-advanced">
+                                    <input type="checkbox" id="exportSettings" class="module-checkbox" checked>
+                                    <label for="exportSettings">
+                                        <i class="ri-settings-3-line"></i>
+                                        <span>App Settings</span>
+                                    </label>
+                                    <button class="btn-preview" onclick="previewSettingsData()">
+                                        <i class="ri-eye-line"></i> Preview
+                                    </button>
+                                </div>
+                                <div class="module-stats-row">
+                                    <span id="settingsSize">
+                                        < 1 KB</span>
+                                </div>
+                                <div class="module-options-advanced" id="settingsOptions">
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" checked> Theme preferences
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" checked> Custom categories
+                                        </label>
+                                    </div>
+                                    <div class="option-row">
+                                        <label class="option-item">
+                                            <input type="checkbox" checked> Keyboard shortcuts
+                                        </label>
+                                        <label class="option-item">
+                                            <input type="checkbox" checked> User preferences
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Date Range Filter -->
+                    <div class="export-section">
+                        <h4><i class="ri-calendar-line"></i> Date Range Filter</h4>
+                        <div class="date-range-options">
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="all" checked>
+                                <span>All time</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="last30">
+                                <span>Last 30 days</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="last90">
+                                <span>Last 90 days</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="last180">
+                                <span>Last 6 months</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="thisYear">
+                                <span>This year</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="lastYear">
+                                <span>Last year</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="dateRange" value="custom">
+                                <span>Custom range</span>
+                            </label>
+                        </div>
+                        <div id="customDateRange" class="custom-date-inputs" style="display: none;">
+                            <div class="date-input-group">
+                                <label>From:</label>
+                                <input type="date" id="exportStartDate">
+                            </div>
+                            <div class="date-input-group">
+                                <label>To:</label>
+                                <input type="date" id="exportEndDate">
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="applyDateRange()">
+                                <i class="ri-check-line"></i> Apply
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Format Selection - ALL FORMATS -->
+                    <div class="export-section">
+                        <h4><i class="ri-file-line"></i> Export Format</h4>
+                        <div class="format-grid-complete">
+                            <div class="format-card-detailed selected" data-format="json">
+                                <i class="ri-braces-line"></i>
+                                <span class="format-name">JSON</span>
+                                <span class="format-desc">Complete backup with images</span>
+                                <span class="format-badge recommended">Recommended</span>
+                                <div class="format-features">
+                                    <span>✓ Images included</span>
+                                    <span>✓ Full restore</span>
+                                    <span>✓ Best quality</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="csv">
+                                <i class="ri-file-excel-2-line"></i>
+                                <span class="format-name">CSV</span>
+                                <span class="format-desc">Spreadsheet compatible</span>
+                                <div class="format-features">
+                                    <span>✓ Excel/Sheets</span>
+                                    <span>✗ No images</span>
+                                    <span>✓ Data analysis</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="xml">
+                                <i class="ri-code-s-slash-line"></i>
+                                <span class="format-name">XML</span>
+                                <span class="format-desc">Standard data format</span>
+                                <div class="format-features">
+                                    <span>✓ Structured</span>
+                                    <span>✗ No images</span>
+                                    <span>✓ Universal</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="html">
+                                <i class="ri-html5-line"></i>
+                                <span class="format-name">HTML</span>
+                                <span class="format-desc">Viewable in browser</span>
+                                <div class="format-features">
+                                    <span>✓ Images embedded</span>
+                                    <span>✓ Printable</span>
+                                    <span>✓ Shareable</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="pdf">
+                                <i class="ri-file-pdf-line"></i>
+                                <span class="format-name">PDF</span>
+                                <span class="format-desc">Printable document</span>
+                                <div class="format-features">
+                                    <span>✓ Images included</span>
+                                    <span>✓ Professional</span>
+                                    <span>✗ Not editable</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="markdown">
+                                <i class="ri-markdown-line"></i>
+                                <span class="format-name">Markdown</span>
+                                <span class="format-desc">Plain text with formatting</span>
+                                <div class="format-features">
+                                    <span>✓ Image links</span>
+                                    <span>✓ Readable</span>
+                                    <span>✓ Git-friendly</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="txt">
+                                <i class="ri-file-text-line"></i>
+                                <span class="format-name">Plain Text</span>
+                                <span class="format-desc">Simple text file</span>
+                                <div class="format-features">
+                                    <span>✗ No images</span>
+                                    <span>✓ Universal</span>
+                                    <span>✓ Lightweight</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="zip">
+                                <i class="ri-file-zip-line"></i>
+                                <span class="format-name">ZIP Archive</span>
+                                <span class="format-desc">Compressed with media</span>
+                                <span class="format-badge popular">Popular</span>
+                                <div class="format-features">
+                                    <span>✓ All images</span>
+                                    <span>✓ Compressed</span>
+                                    <span>✓ Organized</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="sqlite">
+                                <i class="ri-database-2-line"></i>
+                                <span class="format-name">SQLite DB</span>
+                                <span class="format-desc">Portable database</span>
+                                <div class="format-features">
+                                    <span>✓ Queryable</span>
+                                    <span>✓ Images as blobs</span>
+                                    <span>✓ Developer</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="ical">
+                                <i class="ri-calendar-event-line"></i>
+                                <span class="format-name">iCalendar</span>
+                                <span class="format-desc">Calendar events</span>
+                                <div class="format-features">
+                                    <span>✓ Calendar sync</span>
+                                    <span>✗ No images</span>
+                                    <span>✓ Reminders</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="yaml">
+                                <i class="ri-file-code-line"></i>
+                                <span class="format-name">YAML</span>
+                                <span class="format-desc">Human-readable config</span>
+                                <div class="format-features">
+                                    <span>✓ Readable</span>
+                                    <span>✗ No images</span>
+                                    <span>✓ Config files</span>
+                                </div>
+                            </div>
+
+                            <div class="format-card-detailed" data-format="backup">
+                                <i class="ri-save-line"></i>
+                                <span class="format-name">Full Backup</span>
+                                <span class="format-desc">Complete app backup</span>
+                                <span class="format-badge best">Best</span>
+                                <div class="format-features">
+                                    <span>✓ Everything</span>
+                                    <span>✓ 1-click restore</span>
+                                    <span>✓ Compressed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security & Privacy -->
+                    <div class="export-section">
+                        <h4><i class="ri-shield-keyhole-line"></i> Security & Privacy</h4>
+                        <div class="security-options-grid">
+                            <label class="security-option-card">
+                                <input type="checkbox" id="encryptExport">
+                                <div class="security-icon">
+                                    <i class="ri-lock-line"></i>
+                                </div>
+                                <div class="security-content">
+                                    <span class="security-title">Encrypt Export File</span>
+                                    <span class="security-desc">AES-256 password protection</span>
+                                </div>
+                            </label>
+
+                            <label class="security-option-card">
+                                <input type="checkbox" id="anonymizeData">
+                                <div class="security-icon">
+                                    <i class="ri-user-unfollow-line"></i>
+                                </div>
+                                <div class="security-content">
+                                    <span class="security-title">Anonymize Data</span>
+                                    <span class="security-desc">Remove personal info</span>
+                                </div>
+                            </label>
+
+                            <label class="security-option-card">
+                                <input type="checkbox" id="includeChecksum" checked>
+                                <div class="security-icon">
+                                    <i class="ri-checkbox-circle-line"></i>
+                                </div>
+                                <div class="security-content">
+                                    <span class="security-title">Data Integrity Check</span>
+                                    <span class="security-desc">Verify no tampering</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="encryptionPassword" class="encryption-password-section" style="display: none;">
+                            <div class="password-input-wrapper">
+                                <input type="password" id="exportPassword" placeholder="Enter password">
+                                <button type="button" class="toggle-password">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                            </div>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="exportPasswordConfirm" placeholder="Confirm password">
+                                <button type="button" class="toggle-password">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength-indicator">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Strength: <strong id="strengthValue">None</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="export-section">
+                        <h4><i class="ri-settings-4-line"></i> Advanced Options</h4>
+                        <div class="options-grid-advanced">
+                            <label class="option-card">
+                                <input type="checkbox" id="includeMetadata" checked>
+                                <i class="ri-information-line"></i>
+                                <span>Include Metadata</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="compressData" checked>
+                                <i class="ri-archive-line"></i>
+                                <span>Compress Data</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="prettyPrint">
+                                <i class="ri-code-view"></i>
+                                <span>Pretty Print JSON</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="splitByModule">
+                                <i class="ri-folders-line"></i>
+                                <span>Split by Module</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="includeStatistics" checked>
+                                <i class="ri-bar-chart-line"></i>
+                                <span>Include Statistics</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="checkbox" id="includeTimestamps" checked>
+                                <i class="ri-time-line"></i>
+                                <span>Include Timestamps</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Export Summary -->
+                    <div class="export-section export-summary-final">
+                        <h4><i class="ri-file-check-line"></i> Export Summary</h4>
+                        <div class="summary-cards">
+                            <div class="summary-card">
+                                <i class="ri-file-list-line"></i>
+                                <div>
+                                    <span class="summary-label">Total Entries</span>
+                                    <span class="summary-value" id="totalEntries">0</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="ri-database-line"></i>
+                                <div>
+                                    <span class="summary-label">Estimated Size</span>
+                                    <span class="summary-value" id="estimatedSize">0 MB</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="ri-image-line"></i>
+                                <div>
+                                    <span class="summary-label">Images</span>
+                                    <span class="summary-value" id="totalImagesExport">0</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="ri-calendar-check-line"></i>
+                                <div>
+                                    <span class="summary-label">Date Range</span>
+                                    <span class="summary-value" id="dateRangeSummary">All time</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="ri-file-line"></i>
+                                <div>
+                                    <span class="summary-label">Format</span>
+                                    <span class="summary-value" id="formatSummary">JSON</span>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="ri-shield-check-line"></i>
+                                <div>
+                                    <span class="summary-label">Security</span>
+                                    <span class="summary-value" id="securityStatus">Standard</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Progress (hidden initially) -->
+                    <div id="exportProgress" class="export-progress-detailed" style="display: none;">
+                        <div class="progress-header-detailed">
+                            <h4><i class="ri-download-2-line rotating"></i> Exporting Data...</h4>
+                            <span id="progressPercent" class="progress-percentage">0%</span>
+                        </div>
+                        <div class="progress-bar-detailed">
+                            <div class="progress-fill" id="progressBarFill"></div>
+                        </div>
+                        <div class="progress-status-detailed">
+                            <span id="progressStatus">Preparing export...</span>
+                            <span id="progressDetails">0 / 0 items</span>
+                        </div>
+                        <div class="progress-breakdown-detailed">
+                            <div class="breakdown-item">
+                                <i class="ri-book-2-line"></i>
+                                <span>Journals: <strong id="journalProgress">0/0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-emotion-line"></i>
+                                <span>Moods: <strong id="moodProgress">0/0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-hotel-bed-line"></i>
+                                <span>Sleep: <strong id="sleepProgress">0/0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-zzz-line"></i>
+                                <span>Naps: <strong id="napProgress">0/0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-image-line"></i>
+                                <span>Images: <strong id="imageProgress">0/0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-file-list-line"></i>
+                                <span>Templates: <strong id="templateProgress">0/0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Actions -->
+                    <div class="export-actions-final">
+                        <button class="btn btn-secondary btn-lg" onclick="resetExportForm()">
+                            <i class="ri-refresh-line"></i>
+                            Reset All
+                        </button>
+                        <button class="btn btn-primary btn-lg" id="startExportBtn" onclick="startExport()">
+                            <i class="ri-download-line"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- IMPORT TAB -->
+                <div id="importTab" class="tab-content-ei">
+                    <!-- File Upload Section -->
+                    <div class="import-section">
+                        <h4><i class="ri-upload-2-line"></i> Select File to Import</h4>
+                        <div class="file-drop-zone" id="fileDropZone">
+                            <i class="ri-file-upload-line"></i>
+                            <p class="drop-text">Drag & drop your file here</p>
+                            <p class="drop-or">or</p>
+                            <button class="btn btn-secondary"
+                                onclick="document.getElementById('importFileInput').click()">
+                                <i class="ri-folder-open-line"></i>
+                                Browse Files
+                            </button>
+                            <input type="file" id="importFileInput" accept=".json,.csv,.xml,. zip,.db,.sqlite,.lifedash"
+                                style="display: none;">
+                            <p class="supported-formats">
+                                Supported: JSON, CSV, XML, ZIP, SQLite, LifeDash Backup
+                            </p>
+                        </div>
+
+                        <!-- File Info (shown after selection) -->
+                        <div id="fileInfo" class="file-info" style="display: none;">
+                            <div class="file-icon">
+                                <i class="ri-file-line"></i>
+                            </div>
+                            <div class="file-details">
+                                <span class="file-name" id="fileName">filename.json</span>
+                                <div class="file-meta">
+                                    <span id="fileSize">0 MB</span>
+                                    <span class="separator">•</span>
+                                    <span id="fileType">JSON</span>
+                                    <span class="separator">•</span>
+                                    <span id="fileDate">Today</span>
+                                </div>
+                            </div>
+                            <button class="btn-icon" onclick="clearFileSelection()">
+                                <i class="ri-close-line"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Analysis (shown after file selected) -->
+                    <div id="fileAnalysis" class="import-section" style="display: none;">
+                        <h4><i class="ri-pie-chart-line"></i> File Analysis</h4>
+                        <div class="analysis-grid">
+                            <div class="analysis-card">
+                                <i class="ri-book-2-line"></i>
+                                <span class="analysis-label">Journal Entries</span>
+                                <span class="analysis-value" id="importJournalCount">0</span>
+                            </div>
+                            <div class="analysis-card">
+                                <i class="ri-emotion-line"></i>
+                                <span class="analysis-label">Mood Entries</span>
+                                <span class="analysis-value" id="importMoodCount">0</span>
+                            </div>
+                            <div class="analysis-card">
+                                <i class="ri-moon-line"></i>
+                                <span class="analysis-label">Sleep Entries</span>
+                                <span class="analysis-value" id="importSleepCount">0</span>
+                            </div>
+                            <div class="analysis-card">
+                                <i class="ri-image-line"></i>
+                                <span class="analysis-label">Media Files</span>
+                                <span class="analysis-value" id="importMediaCount">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Data Preview -->
+                        <div class="data-preview">
+                            <div class="preview-header">
+                                <span>Data Preview</span>
+                                <button class="btn-sm" onclick="togglePreviewExpand()">
+                                    <i class="ri-fullscreen-line"></i>
+                                </button>
+                            </div>
+                            <div class="preview-content" id="dataPreview">
+                                <pre>{
+                                      "app": "LifeDash",
+                                      "version": "1.0.0",
+                                      "exportDate": "2025-01-15",
+                                      "totalEntries": 0
+                                    }</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Import Options -->
+                    <div id="importOptions" class="import-section" style="display: none;">
+                        <h4><i class="ri-settings-3-line"></i> Import Options</h4>
+
+                        <div class="import-mode">
+                            <label class="radio-option">
+                                <input type="radio" name="importMode" value="merge" checked>
+                                <div class="option-details">
+                                    <span class="option-title">
+                                        <i class="ri-merge-cells-horizontal"></i>
+                                        Merge with existing data
+                                    </span>
+                                    <span class="option-desc">Keep existing entries, add new ones</span>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="importMode" value="replace">
+                                <div class="option-details">
+                                    <span class="option-title warning-text">
+                                        <i class="ri-refresh-line"></i>
+                                        Replace existing data
+                                    </span>
+                                    <span class="option-desc">Delete all current data first (⚠️ Cannot be undone)</span>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="importMode" value="preview">
+                                <div class="option-details">
+                                    <span class="option-title">
+                                        <i class="ri-eye-line"></i>
+                                        Preview only
+                                    </span>
+                                    <span class="option-desc">Review data without importing</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="conflict-resolution">
+                            <h5>Duplicate Handling</h5>
+                            <label class="radio-option">
+                                <input type="radio" name="duplicateHandling" value="skip" checked>
+                                <span>Skip duplicates (keep existing)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="duplicateHandling" value="overwrite">
+                                <span>Overwrite with imported data</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="duplicateHandling" value="keepBoth">
+                                <span>Keep both (create copies)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="duplicateHandling" value="merge">
+                                <span>Merge fields (prefer newer)</span>
+                            </label>
+                        </div>
+
+                        <div class="import-filters">
+                            <h5>Select Data to Import</h5>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importJournalsCheck" checked>
+                                <span>Journal entries</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importHeartbreakCheck" checked>
+                                <span>Heartbreak entries</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importMoodsCheck" checked>
+                                <span>Mood entries</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importSleepCheck" checked>
+                                <span>Sleep entries</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importMediaCheck" checked>
+                                <span>Media files (images)</span>
+                            </label>
+                            <label class="option-checkbox">
+                                <input type="checkbox" id="importSettingsCheck">
+                                <span>App settings & preferences</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="decryptionSection" class="import-section" style="display: none;">
+                        <h4><i class="ri-lock-unlock-line"></i> Encrypted File Detected</h4>
+                        <p class="info-text">🔒 This file is password-protected. Enter the password you used during
+                            export.</p>
+                        <div class="password-input-group">
+                            <div class="password-input-wrapper">
+                                <input type="password" id="importPassword" placeholder="Enter decryption password"
+                                    style="width: 100%; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                <button type="button" class="toggle-password"
+                                    onclick="toggleImportPasswordVisibility()">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="decryptFile()" style="margin-top: 16px;">
+                            <i class="ri-lock-unlock-line"></i>
+                            Decrypt File
+                        </button>
+                    </div>
+
+                    <!-- Import Progress -->
+                    <div id="importProgress" class="import-progress" style="display: none;">
+                        <div class="progress-header">
+                            <h4><i class="ri-upload-2-line rotating"></i> Importing Data...</h4>
+                            <span id="importProgressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="importProgressBarFill"></div>
+                        </div>
+                        <div class="progress-status">
+                            <span id="importProgressStatus">Processing file...</span>
+                            <span id="importProgressDetails">0 / 0 items</span>
+                        </div>
+                        <div class="progress-breakdown">
+                            <div class="breakdown-item">
+                                <i class="ri-checkbox-circle-line success-icon"></i>
+                                <span>Imported: <span id="importedCount">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-indeterminate-circle-line warning-icon"></i>
+                                <span>Skipped: <span id="skippedCount">0</span></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="ri-close-circle-line error-icon"></i>
+                                <span>Errors: <span id="errorCount">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Import Summary (shown after completion) -->
+                    <div id="importSummary" class="import-summary" style="display: none;">
+                        <div class="summary-success">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <h4>Import Complete!</h4>
+                            <p id="importSuccessMessage">Successfully imported 0 entries</p>
+                        </div>
+                        <div class="summary-details">
+                            <div class="detail-row">
+                                <span>Total processed:</span>
+                                <span id="totalProcessed">0</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Successfully imported:</span>
+                                <span id="successImported" class="success-text">0</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Duplicates skipped:</span>
+                                <span id="duplicatesSkipped" class="warning-text">0</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Errors:</span>
+                                <span id="importErrors" class="error-text">0</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="closeExportImportModal()">
+                            <i class="ri-check-line"></i>
+                            Done
+                        </button>
+                    </div>
+
+                    <!-- Import Actions -->
+                    <div id="importActions" class="import-actions">
+                        <button class="btn btn-secondary" onclick="clearImportForm()">
+                            <i class="ri-close-line"></i>
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary" id="startImportBtn" onclick="startImport()" disabled>
+                            <i class="ri-upload-line"></i>
+                            Start Import
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Preview Modal -->
+    <div id="dataPreviewModal" class="modal">
+        <div class="modal-content modal-ultra-large">
+            <div class="modal-header">
+                <h3><i class="ri-eye-line"></i> Data Preview - <span id="previewDataType">Journal Entries</span></h3>
+                <button class="modal-close" onclick="closeDataPreviewModal()">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-controls">
+                    <div class="preview-stats">
+                        <span>Total: <strong id="previewTotalCount">0</strong></span>
+                        <span>•</span>
+                        <span>Showing: <strong id="previewShowingCount">0-0</strong></span>
+                        <span>•</span>
+                        <span>Size: <strong id="previewTotalSize">0 KB</strong></span>
+                    </div>
+                    <div class="preview-actions">
+                        <button class="btn btn-sm btn-secondary" onclick="refreshPreview()">
+                            <i class="ri-refresh-line"></i>
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="exportPreviewData()">
+                            <i class="ri-download-line"></i> Export This
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-entries-grid" id="previewEntriesGrid">
+                    <!-- Dynamic content will load here -->
+                </div>
+                <div class="preview-pagination">
+                    <button class="btn btn-sm" onclick="previewPrevPage()">
+                        <i class="ri-arrow-left-line"></i> Previous
+                    </button>
+                    <span id="previewPageInfo">Page 1 of 1</span>
+                    <button class="btn btn-sm" onclick="previewNextPage()">
+                        Next <i class="ri-arrow-right-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entry View Modal (for viewing individual entries from preview) -->
+    <div id="entryViewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="ri-file-text-line"></i> <span id="entryViewTitle">Entry Details</span></h3>
+                <button class="modal-close" onclick="closeEntryViewModal()">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="entryViewContent">
+                    <!-- Dynamic entry content will load here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEntryViewModal()">Close</button>
+                <button class="btn btn-primary" onclick="exportSingleEntryFromView()">
+                    <i class="ri-download-line"></i> Export This Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Entry Export Modal -->
+    <div id="singleEntryExportModal" class="modal">
+        <div class="modal-content modal-medium">
+            <div class="modal-header">
+                <h3><i class="ri-download-line"></i> Export Entry</h3>
+                <button class="modal-close" onclick="closeSingleEntryExportModal()">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Entry Preview -->
+                <div class="single-entry-preview">
+                    <div class="preview-card">
+                        <div class="preview-icon">
+                            <i class="ri-file-line"></i>
+                        </div>
+                        <div class="preview-details">
+                            <h4 id="singleEntryTitle">Export Entry</h4>
+                            <p id="singleEntryMeta">Entry details</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Format Selection -->
+                <div class="export-format-section">
+                    <label class="form-label">
+                        <i class="ri-file-line"></i>
+                        Export Format
+                    </label>
+                    <select id="singleEntryFormat" class="form-select">
+                        <option value="json">JSON (Structured Data)</option>
+                        <option value="txt">Plain Text</option>
+                        <option value="md">Markdown</option>
+                        <option value="html">HTML (Viewable in Browser)</option>
+                        <option value="csv">CSV (Spreadsheet)</option>
+                    </select>
+                    <p class="help-text">Choose how you want to export this entry</p>
+                </div>
+
+                <!-- Export Options -->
+                <div class="export-options-section">
+                    <label class="form-label">
+                        <i class="ri-settings-3-line"></i>
+                        Export Options
+                    </label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="singleIncludeImages" checked>
+                            <span class="checkbox-label">
+                                <i class="ri-image-line"></i>
+                                Include images (if any)
+                            </span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="singleIncludeMetadata" checked>
+                            <span class="checkbox-label">
+                                <i class="ri-information-line"></i>
+                                Include metadata
+                            </span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="singleEncryptCheck">
+                            <span class="checkbox-label">
+                                <i class="ri-lock-line"></i>
+                                Password protect (encrypt)
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Password Section (Hidden by default) -->
+                <div id="singlePasswordSection" class="password-section" style="display: none;">
+                    <label class="form-label">
+                        <i class="ri-lock-password-line"></i>
+                        Encryption Password
+                    </label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="singleExportPassword" placeholder="Enter password"
+                            class="form-input">
+                        <button type="button" class="toggle-password" onclick="toggleSinglePasswordVisibility()">
+                            <i class="ri-eye-line"></i>
+                        </button>
+                    </div>
+                    <p class="help-text warning">
+                        <i class="ri-alert-line"></i>
+                        Remember this password - you'll need it to import this entry
+                    </p>
+                </div>
+
+                <!-- Export Summary -->
+                <div class="export-summary-box">
+                    <div class="summary-icon">
+                        <i class="ri-information-line"></i>
+                    </div>
+                    <div class="summary-text">
+                        <strong>What's included:</strong>
+                        <ul>
+                            <li>Complete entry data (sleep/nap details)</li>
+                            <li>Dream journal (if present)</li>
+                            <li>Environment data (if recorded)</li>
+                            <li>Notes and ratings</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSingleEntryExportModal()">
+                    <i class="ri-close-line"></i>
+                    Cancel
+                </button>
+                <button class="btn btn-primary" onclick="exportSingleEntry()">
+                    <i class="ri-download-line"></i>
+                    Export Entry
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Floating Action Button -->
+    <div class="floating-actions">
+        <a href="sleep-tracker.html" class="floating-btn primary" title="New Sleep Entry">
+            <i class="ri-add-line"></i>
+        </a>
+    </div>
+
+    <script type="module" src="js/common.js"></script>
+    <script src="js/utils/importExportManager.js"></script>
+    <script src="js/sleep-tracker-dashboard.js"></script>
+
+</body>
+
+</html>

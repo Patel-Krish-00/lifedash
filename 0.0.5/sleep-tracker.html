@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Sleep Tracker - LifeHub</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/sleep-tracker.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-dashboard-3-line"></i>
+                <span>LifeDash</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="Journal.html" class="nav-link">Journal</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button class="btn btn-icon" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+                    <i class="ri-keyboard-line"></i>
+                </button>
+                <button class="btn btn-icon" id="settings" title="settings">
+                    <i class="ri-settings-4-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+    <main class="sleep-main">
+        <div class="container">
+
+            <!-- Sleep Dashboard Header -->
+            <div class="sleep-header">
+                <div class="header-content">
+                    <div class="header-title-section">
+                        <h1>Advanced Sleep Tracker</h1>
+                        <p class="sleep-subtitle">Comprehensive sleep monitoring, analysis, and optimization</p>
+                        <div class="sleep-streak">
+                            <i class="ri-moon-line"></i>
+                            <span id="sleepStreak">12 night streak!</span>
+                        </div>
+                    </div>
+                    <div class="header-stats-grid">
+                        <div class="stat-card highlight">
+                            <div class="stat-icon">
+                                <i class="ri-time-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="avgSleepDuration">7h 32m</div>
+                                <div class="stat-label">Avg Sleep Duration</div>
+                                <div class="stat-trend positive">
+                                    <i class="ri-arrow-up-line"></i>
+                                    <span>+15m this week</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-heart-pulse-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="sleepQuality">8.4</div>
+                                <div class="stat-label">Sleep Quality</div>
+                                <div class="stat-trend positive">
+                                    <i class="ri-arrow-up-line"></i>
+                                    <span>+0.3 this week</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-flashlight-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="sleepEfficiency">89%</div>
+                                <div class="stat-label">Sleep Efficiency</div>
+                                <div class="stat-trend neutral">
+                                    <i class="ri-subtract-line"></i>
+                                    <span>Stable</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-sun-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="wakeupMood">😊</div>
+                                <div class="stat-label">Wake-up Mood</div>
+                                <div class="stat-trend positive">
+                                    <i class="ri-arrow-up-line"></i>
+                                    <span>Improving</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Quick Sleep Entry -->
+            <div class="quick-sleep-section">
+                <div class="sleep-entry-card">
+                    <!-- Main Tracker Tabs -->
+                    <div class="entry-tabs">
+                        <button class="entry-tab-main active" data-tab="sleep">
+                            <i class="ri-moon-line"></i>
+                            Sleep Tracker
+                        </button>
+                        <button class="entry-tab-main" data-tab="nap">
+                            <i class="ri-pause-circle-line"></i>
+                            Nap Tracker
+                        </button>
+                    </div>
+
+                    <!-- Sub Tabs -->
+                    <div class="entry-tabs" id="subTabs">
+                        <button class="entry-tab active" data-tab="sleep" data-tracker="sleep">
+                            <i class="ri-moon-line"></i>
+                            Sleep Entry
+                        </button>
+                        <button class="entry-tab" data-tab="nap" data-tracker="nap" style="display: none;">
+                            <i class="ri-pause-circle-line"></i>
+                            Nap Entry
+                        </button>
+                        <button class="entry-tab" data-tab="dream" data-tracker="both">
+                            <i class="ri-cloud-line"></i>
+                            Dream Journal
+                        </button>
+                        <button class="entry-tab" data-tab="environment" data-tracker="both">
+                            <i class="ri-home-line"></i>
+                            Environment
+                        </button>
+                    </div>
+
+                    <!-- Sleep Entry Tab -->
+                    <div class="tab-content active" id="sleepTab">
+                        <div class="sleep-entry-form">
+                            <div class="form-section">
+                                <h3>Sleep Date</h3>
+                                <div class="time-inputs">
+                                    <div class="time-group">
+                                        <label>Date</label>
+                                        <input type="date" id="sleepDate">
+                                        <span class="time-helper">Date of this sleep session</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h3>Sleep Times</h3>
+                                <div class="time-inputs">
+                                    <div class="time-group">
+                                        <label>Bedtime</label>
+                                        <input type="time" id="bedtime" value="22:30">
+                                        <span class="time-helper">When you got into bed</span>
+                                    </div>
+                                    <div class="time-group">
+                                        <label>Sleep Time</label>
+                                        <input type="time" id="sleepTime" value="23:15">
+                                        <span class="time-helper">When you fell asleep</span>
+                                    </div>
+                                    <div class="time-group">
+                                        <label>Wake Time</label>
+                                        <input type="time" id="wakeTime" value="07:00">
+                                        <span class="time-helper">When you woke up</span>
+                                    </div>
+                                    <div class="time-group">
+                                        <label>Out of Bed</label>
+                                        <input type="time" id="outOfBed" value="07:15">
+                                        <span class="time-helper">When you got out of bed</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Sleep Quality Assessment</h3>
+                                <div class="quality-grid">
+                                    <div class="quality-item">
+                                        <label>Overall Quality</label>
+                                        <div class="rating-stars" data-rating="overall">
+                                            <i class="ri-star-line" data-value="1"></i>
+                                            <i class="ri-star-line" data-value="2"></i>
+                                            <i class="ri-star-line" data-value="3"></i>
+                                            <i class="ri-star-line" data-value="4"></i>
+                                            <i class="ri-star-line" data-value="5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="quality-item">
+                                        <label>Ease of Falling Asleep</label>
+                                        <div class="rating-stars" data-rating="fallAsleep">
+                                            <i class="ri-star-line" data-value="1"></i>
+                                            <i class="ri-star-line" data-value="2"></i>
+                                            <i class="ri-star-line" data-value="3"></i>
+                                            <i class="ri-star-line" data-value="4"></i>
+                                            <i class="ri-star-line" data-value="5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="quality-item">
+                                        <label>Sleep Depth</label>
+                                        <div class="rating-stars" data-rating="depth">
+                                            <i class="ri-star-line" data-value="1"></i>
+                                            <i class="ri-star-line" data-value="2"></i>
+                                            <i class="ri-star-line" data-value="3"></i>
+                                            <i class="ri-star-line" data-value="4"></i>
+                                            <i class="ri-star-line" data-value="5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="quality-item">
+                                        <label>Morning Alertness</label>
+                                        <div class="rating-stars" data-rating="alertness">
+                                            <i class="ri-star-line" data-value="1"></i>
+                                            <i class="ri-star-line" data-value="2"></i>
+                                            <i class="ri-star-line" data-value="3"></i>
+                                            <i class="ri-star-line" data-value="4"></i>
+                                            <i class="ri-star-line" data-value="5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Sleep Factors</h3>
+                                <div class="factors-grid">
+                                    <button class="factor-btn" data-factor="stress">
+                                        <i class="ri-alarm-warning-line"></i>
+                                        Stress
+                                    </button>
+                                    <button class="factor-btn" data-factor="caffeine">
+                                        <i class="ri-cup-line"></i>
+                                        Caffeine
+                                    </button>
+                                    <button class="factor-btn" data-factor="alcohol">
+                                        <i class="ri-goblet-line"></i>
+                                        Alcohol
+                                    </button>
+                                    <button class="factor-btn" data-factor="exercise">
+                                        <i class="ri-run-line"></i>
+                                        Exercise
+                                    </button>
+                                    <button class="factor-btn" data-factor="screen">
+                                        <i class="ri-smartphone-line"></i>
+                                        Screen Time
+                                    </button>
+                                    <button class="factor-btn" data-factor="meal">
+                                        <i class="ri-restaurant-line"></i>
+                                        Late Meal
+                                    </button>
+                                    <button class="factor-btn" data-factor="noise">
+                                        <i class="ri-volume-up-line"></i>
+                                        Noise
+                                    </button>
+                                    <button class="factor-btn" data-factor="temperature">
+                                        <i class="ri-temp-hot-line"></i>
+                                        Temperature
+                                    </button>
+                                    <button class="factor-btn" data-factor="light">
+                                        <i class="ri-lightbulb-line"></i>
+                                        Light
+                                    </button>
+                                    <button class="factor-btn" data-factor="medication">
+                                        <i class="ri-capsule-line"></i>
+                                        Medication
+                                    </button>
+                                    <button class="factor-btn" data-factor="work">
+                                        <i class="ri-briefcase-line"></i>
+                                        Work Stress
+                                    </button>
+                                    <button class="factor-btn" data-factor="travel">
+                                        <i class="ri-plane-line"></i>
+                                        Travel
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Sleep Notes</h3>
+                                <textarea id="sleepNotes"
+                                    placeholder="Add any notes about your sleep, dreams, or how you're feeling... "></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" id="saveSleepDraft">
+                                    <i class="ri-save-line"></i>
+                                    Save Draft
+                                </button>
+                                <button class="btn btn-secondary" id="saveSleepEntry">
+                                    <i class="ri-check-line"></i>
+                                    Save Sleep Entry
+                                </button>
+                                <button class="btn btn-primary" id="GoToNext" data-tab="dream">
+                                    <i class="ri-arrow-right-line"></i>
+                                    Next: Dream Entry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dream Journal Tab -->
+                    <div class="tab-content" id="dreamTab">
+                        <div class="dream-journal-form">
+                            <div class="dream-header">
+                                <h3>Dream Journal Entry</h3>
+                                <div class="dream-date">
+                                    <input type="date" id="dreamDate" value="">
+                                </div>
+                            </div>
+
+                            <div class="dream-section">
+                                <h4>Dream Details</h4>
+                                <div class="dream-basic-info">
+                                    <div class="dream-field">
+                                        <label>Dream Title</label>
+                                        <input type="text" id="dreamTitle" placeholder="Give your dream a title...">
+                                    </div>
+                                    <div class="dream-field">
+                                        <label>Dream Type</label>
+                                        <select id="dreamType">
+                                            <option value="normal">Normal Dream</option>
+                                            <option value="lucid">Lucid Dream</option>
+                                            <option value="nightmare">Nightmare</option>
+                                            <option value="recurring">Recurring Dream</option>
+                                            <option value="prophetic">Prophetic Dream</option>
+                                            <option value="healing">Healing Dream</option>
+                                            <option value="symbolic">Symbolic Dream</option>
+                                        </select>
+                                    </div>
+                                    <div class="dream-field">
+                                        <label>Vividness</label>
+                                        <div class="vividness-slider">
+                                            <input type="range" id="dreamVividness" min="1" max="10" value="5">
+                                            <div class="slider-labels">
+                                                <span>Vague</span>
+                                                <span id="vividnessValue">5</span>
+                                                <span>Crystal Clear</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="dream-field">
+                                        <label>Emotional Tone</label>
+                                        <div class="emotion-buttons">
+                                            <button class="emotion-btn" data-emotion="positive">😊 Positive</button>
+                                            <button class="emotion-btn" data-emotion="neutral">😐 Neutral</button>
+                                            <button class="emotion-btn" data-emotion="negative">😰 Negative</button>
+                                            <button class="emotion-btn" data-emotion="mixed">🤔 Mixed</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dream-section">
+                                <h4>Dream Content</h4>
+                                <div class="dream-content-editor">
+                                    <div class="editor-toolbar">
+                                        <button class="editor-btn" data-action="bold" title="Bold">
+                                            <i class="ri-bold"></i>
+                                        </button>
+                                        <button class="editor-btn" data-action="italic" title="Italic">
+                                            <i class="ri-italic"></i>
+                                        </button>
+                                        <button class="editor-btn" data-action="underline" title="Underline">
+                                            <i class="ri-underline"></i>
+                                        </button>
+                                        <button class="editor-btn" data-action="highlight" title="Highlight">
+                                            <i class="ri-mark-pen-line"></i>
+                                        </button>
+                                        <button class="editor-btn" data-action="voice" title="Voice Input">
+                                            <i class="ri-mic-line"></i>
+                                        </button>
+                                    </div>
+                                    <div class="dream-editor" id="dreamEditor" contenteditable="true"
+                                        data-placeholder="Describe your dream in detail.  What happened? Who was there? What did you see, hear, or feel?">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dream-section">
+                                <h4>Dream Elements</h4>
+                                <div class="dream-elements">
+                                    <div class="element-category">
+                                        <h5>People</h5>
+                                        <div class="element-tags" id="dreamPeople">
+                                            <input type="text" placeholder="Add people in your dream..."
+                                                class="tag-input">
+                                        </div>
+                                    </div>
+                                    <div class="element-category">
+                                        <h5>Places</h5>
+                                        <div class="element-tags" id="dreamPlaces">
+                                            <input type="text" placeholder="Add places from your dream..."
+                                                class="tag-input">
+                                        </div>
+                                    </div>
+                                    <div class="element-category">
+                                        <h5>Objects</h5>
+                                        <div class="element-tags" id="dreamObjects">
+                                            <input type="text" placeholder="Add objects from your dream..."
+                                                class="tag-input">
+                                        </div>
+                                    </div>
+                                    <div class="element-category">
+                                        <h5>Emotions</h5>
+                                        <div class="element-tags" id="dreamEmotions">
+                                            <input type="text" placeholder="Add emotions you felt..." class="tag-input">
+                                        </div>
+                                    </div>
+                                    <div class="element-category">
+                                        <h5>Colors</h5>
+                                        <div class="color-palette">
+                                            <button class="color-btn" data-color="red"
+                                                style="background: #ef4444;"></button>
+                                            <button class="color-btn" data-color="orange"
+                                                style="background: #f97316;"></button>
+                                            <button class="color-btn" data-color="yellow"
+                                                style="background: #eab308;"></button>
+                                            <button class="color-btn" data-color="green"
+                                                style="background: #22c55e;"></button>
+                                            <button class="color-btn" data-color="blue"
+                                                style="background: #3b82f6;"></button>
+                                            <button class="color-btn" data-color="purple"
+                                                style="background: #8b5cf6;"></button>
+                                            <button class="color-btn" data-color="pink"
+                                                style="background: #ec4899;"></button>
+                                            <button class="color-btn" data-color="black"
+                                                style="background: #1f2937;"></button>
+                                            <button class="color-btn" data-color="white"
+                                                style="background: #f9fafb; border: 1px solid #e5e7eb;"></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dream-section">
+                                <h4>Dream Analysis</h4>
+                                <div class="dream-analysis">
+                                    <div class="analysis-field">
+                                        <label>Personal Interpretation</label>
+                                        <textarea id="dreamInterpretation"
+                                            placeholder="What do you think this dream means? How does it relate to your life?"></textarea>
+                                    </div>
+                                    <div class="analysis-field">
+                                        <label>Symbols & Meanings</label>
+                                        <div class="symbols-list" id="dreamSymbols">
+                                            <!-- Symbols will be added dynamically -->
+                                        </div>
+                                        <button class="btn btn-secondary btn-sm" id="addSymbol">
+                                            <i class="ri-add-line"></i>
+                                            Add Symbol
+                                        </button>
+                                    </div>
+                                    <div class="analysis-field">
+                                        <label>Connection to Waking Life</label>
+                                        <textarea id="dreamConnection"
+                                            placeholder="How does this dream connect to recent events, thoughts, or feelings in your waking life?"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dream-actions">
+                                <button class="btn btn-secondary" id="saveDreamDraft">
+                                    <i class="ri-save-line"></i>
+                                    Save Draft
+                                </button>
+                                <button class="btn btn-secondary" id="saveDreamEntry">
+                                    <i class="ri-check-line"></i>
+                                    Save Entry
+                                </button>
+                                <button class="btn btn-primary" id="GoToNextEnv" data-tab="environment">
+                                    <i class="ri-arrow-right-line"></i>
+                                    Next: Environment Entry
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nap Tracker Tab -->
+                    <div class="tab-content" id="napTab">
+                        <div class="nap-tracker-form">
+                            <div class="nap-header">
+                                <h3>Nap Tracker</h3>
+                                <div class="nap-type-selector">
+                                    <button class="nap-type-btn active" data-type="power">Power Nap</button>
+                                    <button class="nap-type-btn" data-type="recovery">Recovery Nap</button>
+                                    <button class="nap-type-btn" data-type="prophylactic">Prophylactic Nap</button>
+                                    <button class="nap-type-btn" data-type="fulfillment">Fulfillment Nap</button>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Nap Date</h3>
+                                <div class="time-inputs">
+                                    <div class="time-group">
+                                        <label>Date</label>
+                                        <input type="date" id="napDate">
+                                        <span class="time-helper">Date of this nap</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="nap-timing">
+                                <h4>Nap Timing</h4>
+                                <div class="timing-inputs">
+                                    <div class="time-group">
+                                        <label>Start Time</label>
+                                        <input type="time" id="napStart">
+                                    </div>
+                                    <div class="time-group">
+                                        <label>End Time</label>
+                                        <input type="time" id="napEnd">
+                                    </div>
+                                    <div class="duration-display">
+                                        <span>Duration: </span>
+                                        <span id="napDuration">0 minutes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="nap-quality">
+                                <h4>Nap Quality</h4>
+                                <div class="quality-assessment">
+                                    <div class="quality-item">
+                                        <label>How refreshed do you feel?</label>
+                                        <div class="refreshed-scale">
+                                            <button class="scale-btn" data-value="1">😴 Groggy</button>
+                                            <button class="scale-btn" data-value="2">😐 Neutral</button>
+                                            <button class="scale-btn" data-value="3">😊 Refreshed</button>
+                                            <button class="scale-btn" data-value="4">⚡ Energized</button>
+                                        </div>
+                                    </div>
+                                    <div class="quality-item">
+                                        <label>Sleep Depth</label>
+                                        <div class="depth-scale">
+                                            <button class="scale-btn" data-value="light">Light Sleep</button>
+                                            <button class="scale-btn" data-value="medium">Medium Sleep</button>
+                                            <button class="scale-btn" data-value="deep">Deep Sleep</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="nap-environment">
+                                <h4>Nap Environment</h4>
+                                <div class="environment-factors">
+                                    <div class="factor-group">
+                                        <label>Location</label>
+                                        <select id="napLocation">
+                                            <option value="bed">Bed</option>
+                                            <option value="couch">Couch</option>
+                                            <option value="chair">Chair</option>
+                                            <option value="office">Office</option>
+                                            <option value="car">Car</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="factor-group">
+                                        <label>Lighting</label>
+                                        <select id="napLighting">
+                                            <option value="dark">Dark</option>
+                                            <option value="dim">Dim</option>
+                                            <option value="natural">Natural Light</option>
+                                            <option value="bright">Bright</option>
+                                        </select>
+                                    </div>
+                                    <div class="factor-group">
+                                        <label>Noise Level</label>
+                                        <select id="napNoise">
+                                            <option value="silent">Silent</option>
+                                            <option value="quiet">Quiet</option>
+                                            <option value="moderate">Moderate</option>
+                                            <option value="noisy">Noisy</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="nap-notes">
+                                <label>Nap Notes</label>
+                                <textarea id="napNotes" placeholder="Any additional notes about your nap..."></textarea>
+                            </div>
+
+                            <div class="nap-actions">
+                                <button class="btn btn-secondary" id="saveNapDraft">
+                                    <i class="ri-save-line"></i>
+                                    Save Draft
+                                </button>
+                                <button class="btn btn-secondary" id="saveNapEntry">
+                                    <i class="ri-check-line"></i>
+                                    Save Nap Entry
+                                </button>
+                                <button class="btn btn-primary" id="GoToNextFromNap" data-tab="dream">
+                                    <i class="ri-arrow-right-line"></i>
+                                    Next: Dream Entry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Environment Tab -->
+                    <div class="tab-content" id="environmentTab">
+                        <div class="environment-form">
+                            <div class="environment-header">
+                                <h3>Sleep Environment Assessment</h3>
+                                <p>Track environmental factors that affect your sleep quality</p>
+                            </div>
+
+                            <div class="environment-section">
+                                <h4>Physical Environment</h4>
+                                <div class="environment-grid">
+                                    <div class="env-item">
+                                        <label>Room Temperature</label>
+                                        <div class="temp-input">
+                                            <input type="number" id="roomTemp" min="10" max="35" value="20">
+                                            <span>°C</span>
+                                        </div>
+                                        <div class="temp-scale">
+                                            <button class="temp-btn" data-temp="cold">🥶 Cold</button>
+                                            <button class="temp-btn" data-temp="cool">❄️ Cool</button>
+                                            <button class="temp-btn" data-temp="comfortable">😌 Perfect</button>
+                                            <button class="temp-btn" data-temp="warm">🌡️ Warm</button>
+                                            <button class="temp-btn" data-temp="hot">🔥 Hot</button>
+                                        </div>
+                                    </div>
+                                    <div class="env-item">
+                                        <label>Humidity Level</label>
+                                        <input type="range" id="humidity" min="0" max="100" value="50">
+                                        <div class="range-labels">
+                                            <span>Dry</span>
+                                            <span id="humidityValue">50%</span>
+                                            <span>Humid</span>
+                                        </div>
+                                    </div>
+                                    <div class="env-item">
+                                        <label>Air Quality</label>
+                                        <div class="air-quality-buttons">
+                                            <button class="air-btn" data-quality="poor">😷 Poor</button>
+                                            <button class="air-btn" data-quality="fair">😐 Fair</button>
+                                            <button class="air-btn" data-quality="good">😊 Good</button>
+                                            <button class="air-btn" data-quality="excellent">🌿 Excellent</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="environment-section">
+                                <h4>Light & Sound</h4>
+                                <div class="light-sound-grid">
+                                    <div class="env-item">
+                                        <label>Light Level</label>
+                                        <input type="range" id="lightLevel" min="0" max="100" value="10">
+                                        <div class="range-labels">
+                                            <span>Dark</span>
+                                            <span id="lightValue">10%</span>
+                                            <span>Bright</span>
+                                        </div>
+                                    </div>
+                                    <div class="env-item">
+                                        <label>Noise Level</label>
+                                        <input type="range" id="noiseLevel" min="0" max="100" value="20">
+                                        <div class="range-labels">
+                                            <span>Silent</span>
+                                            <span id="noiseValue">20dB</span>
+                                            <span>Loud</span>
+                                        </div>
+                                    </div>
+                                    <div class="env-item">
+                                        <label>Light Sources</label>
+                                        <div class="light-sources">
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="streetlight">
+                                                <span>Street Light</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="electronics">
+                                                <span>Electronics</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="moonlight">
+                                                <span>Moonlight</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="nightlight">
+                                                <span>Night Light</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="env-item">
+                                        <label>Noise Sources</label>
+                                        <div class="noise-sources">
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="traffic">
+                                                <span>Traffic</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="neighbors">
+                                                <span>Neighbors</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="appliances">
+                                                <span>Appliances</span>
+                                            </label>
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" value="nature">
+                                                <span>Nature Sounds</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="environment-section">
+                                <h4>Sleep Aids & Tools</h4>
+                                <div class="sleep-aids">
+                                    <div class="aids-category">
+                                        <h5>Sleep Aids Used</h5>
+                                        <div class="aids-grid">
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="earplugs">
+                                                <i class="ri-headphone-line"></i>
+                                                <span>Earplugs</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="eyemask">
+                                                <i class="ri-eye-close-line"></i>
+                                                <span>Eye Mask</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="whitenoise">
+                                                <i class="ri-volume-down-line"></i>
+                                                <span>White Noise</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="fan">
+                                                <i class="ri-windy-line"></i>
+                                                <span>Fan</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="humidifier">
+                                                <i class="ri-drop-line"></i>
+                                                <span>Humidifier</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="aromatherapy">
+                                                <i class="ri-leaf-line"></i>
+                                                <span>Aromatherapy</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="weighted-blanket">
+                                                <i class="ri-t-shirt-line"></i>
+                                                <span>Weighted Blanket</span>
+                                            </label>
+                                            <label class="aid-item">
+                                                <input type="checkbox" value="meditation">
+                                                <i class="ri-mental-health-line"></i>
+                                                <span>Meditation</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="environment-actions">
+                                <button class="btn btn-secondary" id="saveEnvironmentTemplate">
+                                    <i class="ri-bookmark-line"></i>
+                                    Save as Template
+                                </button>
+                                <button class="btn btn-primary" id="saveEnvironmentData">
+                                    <i class="ri-check-line"></i>
+                                    Save Environment Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+
+
+    <script type="module" src="js/common.js"></script>
+    <script src="js/sleep-tracker.js"></script>
+
+</body>
+
+</html>

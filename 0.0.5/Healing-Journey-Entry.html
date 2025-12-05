@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Journey Entry - LifeHub Heartbreak Tracker</title>
+    <meta name="description"
+        content="Track your emotional healing journey with compassion and insight.  Record your pain intensity, triggers, emotions, and coping strategies.">
+    <link
+        href="https://fonts.googleapis. com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/heartbreak-entry.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-heart-pulse-line"></i>
+                <span>LifeHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link">
+                        <i class="ri-home-line"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="ri-dashboard-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="heartbreak-tracker.html" class="nav-link active">
+                        <i class="ri-heart-line"></i>
+                        <span>Healing</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="journal.html" class="nav-link">
+                        <i class="ri-book-open-line"></i>
+                        <span>Journal</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="header-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="entry-page">
+        <div class="entry-container">
+            <!-- Entry Header -->
+            <div class="entry-header">
+                <h1>✨ How Are You Feeling Today?</h1>
+                <p>Track your emotional healing journey with compassion, honesty, and self-awareness</p>
+                <div class="entry-date-time">
+                    <span>
+                        <i class="ri-calendar-line"></i>
+                        <span id="currentDate"></span>
+                    </span>
+                    <span>
+                        <i class="ri-time-line"></i>
+                        <span id="currentTime"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="entry-progress">
+                <div class="progress-title">Entry Completion</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step" data-step="intensity">
+                        <i class="ri-heart-pulse-line"></i>
+                        <span>Intensity</span>
+                    </div>
+                    <div class="progress-step" data-step="triggers">
+                        <i class="ri-flashlight-line"></i>
+                        <span>Triggers</span>
+                    </div>
+                    <div class="progress-step" data-step="emotions">
+                        <i class="ri-emotion-line"></i>
+                        <span>Emotions</span>
+                    </div>
+                    <div class="progress-step" data-step="coping">
+                        <i class="ri-shield-check-line"></i>
+                        <span>Coping</span>
+                    </div>
+                    <div class="progress-step" data-step="notes">
+                        <i class="ri-file-text-line"></i>
+                        <span>Notes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="ri-checkbox-circle-line"></i>
+                <div class="success-message-content">
+                    <h4>Entry Saved Successfully! 💚</h4>
+                    <p>Your healing journey has been recorded. You're doing great! </p>
+                </div>
+            </div>
+
+            <!-- Entry Form -->
+            <form class="entry-form" id="heartbreakEntryForm">
+                <!-- 1. Pain Intensity Section -->
+                <div class="form-section pain-intensity-section">
+                    <span class="section-badge">Required</span>
+                    <h3>
+                        <i class="ri-heart-pulse-line"></i>
+                        Pain Intensity Level
+                        <span class="required-indicator">*</span>
+                    </h3>
+                    <p class="section-description">
+                        Rate your current emotional pain level honestly. This helps track your healing progress over
+                        time.
+                    </p>
+                    <div class="intensity-options">
+                        <button type="button" class="intensity-btn" data-intensity="1">
+                            <span class="intensity-emoji">😌</span>
+                            <span class="intensity-label">Peaceful</span>
+                            <span class="intensity-value">1</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="2">
+                            <span class="intensity-emoji">🙂</span>
+                            <span class="intensity-label">Mild</span>
+                            <span class="intensity-value">2</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="3">
+                            <span class="intensity-emoji">😕</span>
+                            <span class="intensity-label">Noticeable</span>
+                            <span class="intensity-value">3</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="4">
+                            <span class="intensity-emoji">😔</span>
+                            <span class="intensity-label">Uncomfortable</span>
+                            <span class="intensity-value">4</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="5">
+                            <span class="intensity-emoji">😢</span>
+                            <span class="intensity-label">Moderate</span>
+                            <span class="intensity-value">5</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="6">
+                            <span class="intensity-emoji">😰</span>
+                            <span class="intensity-label">Distressing</span>
+                            <span class="intensity-value">6</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="7">
+                            <span class="intensity-emoji">😭</span>
+                            <span class="intensity-label">Severe</span>
+                            <span class="intensity-value">7</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="8">
+                            <span class="intensity-emoji">💔</span>
+                            <span class="intensity-label">Very Severe</span>
+                            <span class="intensity-value">8</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="9">
+                            <span class="intensity-emoji">😵</span>
+                            <span class="intensity-label">Unbearable</span>
+                            <span class="intensity-value">9</span>
+                        </button>
+                        <button type="button" class="intensity-btn" data-intensity="10">
+                            <span class="intensity-emoji">🆘</span>
+                            <span class="intensity-label">Crisis</span>
+                            <span class="intensity-value">10</span>
+                        </button>
+                    </div>
+
+                    <!-- Crisis Options -->
+                    <div class="crisis-options" id="crisisOptions">
+                        <h4>🚨 You're Not Alone - Crisis Support Available</h4>
+                        <p class="crisis-description">
+                            We're concerned about you. Please select any that apply:
+                        </p>
+                        <div class="crisis-selection">
+                            <label class="crisis-option">
+                                <input type="checkbox" value="suicidal-thoughts" name="crisis-factors">
+                                <span class="crisis-label">Having thoughts of self-harm or suicide</span>
+                            </label>
+                            <label class="crisis-option">
+                                <input type="checkbox" value="panic-attack" name="crisis-factors">
+                                <span class="crisis-label">Experiencing panic attacks or severe anxiety</span>
+                            </label>
+                            <label class="crisis-option">
+                                <input type="checkbox" value="substance-abuse" name="crisis-factors">
+                                <span class="crisis-label">Using substances to cope with the pain</span>
+                            </label>
+                            <label class="crisis-option">
+                                <input type="checkbox" value="isolation" name="crisis-factors">
+                                <span class="crisis-label">Complete social isolation for several days</span>
+                            </label>
+                            <label class="crisis-option">
+                                <input type="checkbox" value="unable-function" name="crisis-factors">
+                                <span class="crisis-label">Unable to perform daily activities</span>
+                            </label>
+                        </div>
+                        <div class="crisis-actions">
+                            <button type="button" class="btn btn-primary" id="getEmergencyHelp">
+                                <i class="ri-phone-line"></i>
+                                Get Emergency Help
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="selfCareMode">
+                                <i class="ri-heart-line"></i>
+                                Activate Self-Care Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Trigger Section -->
+                <div class="form-section trigger-section">
+                    <h3>
+                        <i class="ri-flashlight-line"></i>
+                        What Triggered These Feelings?
+                    </h3>
+                    <p class="section-description">
+                        Understanding your triggers helps you prepare for and manage difficult moments. Select all that
+                        apply.
+                    </p>
+                    <div class="trigger-categories">
+                        <button type="button" class="trigger-category active" data-category="memories">
+                            <i class="ri-time-line"></i>
+                            <span>Memories</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="social">
+                            <i class="ri-smartphone-line"></i>
+                            <span>Social Media</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="places">
+                            <i class="ri-map-pin-line"></i>
+                            <span>Places</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="people">
+                            <i class="ri-group-line"></i>
+                            <span>People</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="items">
+                            <i class="ri-gift-line"></i>
+                            <span>Items & Objects</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="dates">
+                            <i class="ri-calendar-line"></i>
+                            <span>Dates & Events</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="media">
+                            <i class="ri-music-line"></i>
+                            <span>Media</span>
+                        </button>
+                        <button type="button" class="trigger-category" data-category="situations">
+                            <i class="ri-alert-line"></i>
+                            <span>Situations</span>
+                        </button>
+                    </div>
+
+                    <div class="trigger-grid">
+                        <!-- Memories triggers -->
+                        <div class="trigger-category-content active" data-category="memories">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="shared-memories">
+                                    <i class="ri-heart-line"></i>
+                                    <span>Shared Memories</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="first-date">
+                                    <i class="ri-calendar-heart-line"></i>
+                                    <span>First Date Memory</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="special-moments">
+                                    <i class="ri-star-line"></i>
+                                    <span>Special Moments</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="future-plans">
+                                    <i class="ri-road-map-line"></i>
+                                    <span>Lost Future Plans</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="dreams">
+                                    <i class="ri-moon-line"></i>
+                                    <span>Dreams About Them</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="flashbacks">
+                                    <i class="ri-flashlight-line"></i>
+                                    <span>Sudden Flashbacks</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="intimate-moments">
+                                    <i class="ri-heart-2-line"></i>
+                                    <span>Intimate Memories</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="inside-jokes">
+                                    <i class="ri-emotion-laugh-line"></i>
+                                    <span>Inside Jokes</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="first-kiss">
+                                    <i class="ri-heart-3-line"></i>
+                                    <span>First Kiss</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="last-conversation">
+                                    <i class="ri-chat-off-line"></i>
+                                    <span>Last Conversation</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Social Media triggers -->
+                        <div class="trigger-category-content" data-category="social">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="their-posts">
+                                    <i class="ri-image-line"></i>
+                                    <span>Their Posts</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="mutual-friends">
+                                    <i class="ri-group-2-line"></i>
+                                    <span>Mutual Friends' Posts</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="relationship-posts">
+                                    <i class="ri-heart-2-line"></i>
+                                    <span>Others' Relationship Posts</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="dating-apps">
+                                    <i class="ri-smartphone-line"></i>
+                                    <span>Dating Apps</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="status-updates">
+                                    <i class="ri-chat-3-line"></i>
+                                    <span>Their Status Updates</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="photos-together">
+                                    <i class="ri-camera-line"></i>
+                                    <span>Old Photos Together</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="new-partner">
+                                    <i class="ri-user-heart-line"></i>
+                                    <span>Seeing Their New Partner</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="memories-feature">
+                                    <i class="ri-time-line"></i>
+                                    <span>"On This Day" Memories</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="online-status">
+                                    <i class="ri-radio-button-line"></i>
+                                    <span>Their Online Status</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="profile-changes">
+                                    <i class="ri-user-settings-line"></i>
+                                    <span>Profile Changes</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Places triggers -->
+                        <div class="trigger-category-content" data-category="places">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="our-restaurant">
+                                    <i class="ri-restaurant-line"></i>
+                                    <span>Our Favorite Restaurant</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-neighborhood">
+                                    <i class="ri-home-line"></i>
+                                    <span>Their Neighborhood</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="vacation-spots">
+                                    <i class="ri-map-line"></i>
+                                    <span>Vacation Spots</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="workplace">
+                                    <i class="ri-building-line"></i>
+                                    <span>Their Workplace</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="coffee-shop">
+                                    <i class="ri-cup-line"></i>
+                                    <span>Our Coffee Shop</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="park">
+                                    <i class="ri-tree-line"></i>
+                                    <span>Park We Visited</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="cinema">
+                                    <i class="ri-movie-line"></i>
+                                    <span>Movie Theater</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="first-meeting">
+                                    <i class="ri-map-pin-heart-line"></i>
+                                    <span>Where We First Met</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-home">
+                                    <i class="ri-home-heart-line"></i>
+                                    <span>Their Home</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="gym">
+                                    <i class="ri-heart-pulse-line"></i>
+                                    <span>Gym/Sports Place</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- People triggers -->
+                        <div class="trigger-category-content" data-category="people">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="mutual-friends-people">
+                                    <i class="ri-team-line"></i>
+                                    <span>Mutual Friends</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-family">
+                                    <i class="ri-parent-line"></i>
+                                    <span>Their Family Members</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="happy-couples">
+                                    <i class="ri-heart-2-line"></i>
+                                    <span>Happy Couples</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="similar-looking">
+                                    <i class="ri-user-line"></i>
+                                    <span>People Who Look Similar</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="ex-colleagues">
+                                    <i class="ri-briefcase-line"></i>
+                                    <span>Shared Colleagues</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="new-partner-person">
+                                    <i class="ri-user-heart-line"></i>
+                                    <span>Their New Partner</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-friends">
+                                    <i class="ri-group-line"></i>
+                                    <span>Their Friend Group</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="wedding-guests">
+                                    <i class="ri-user-heart-line"></i>
+                                    <span>Wedding/Event Guests</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-ex">
+                                    <i class="ri-user-unfollow-line"></i>
+                                    <span>Their Ex</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="someone-mentioned-them">
+                                    <i class="ri-chat-1-line"></i>
+                                    <span>Someone Mentioned Them</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Items triggers -->
+                        <div class="trigger-category-content" data-category="items">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="gifts">
+                                    <i class="ri-gift-2-line"></i>
+                                    <span>Gifts from Them</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="clothes">
+                                    <i class="ri-shirt-line"></i>
+                                    <span>Their Clothes/Items</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="jewelry">
+                                    <i class="ri-copper-diamond-line"></i>
+                                    <span>Jewelry/Accessories</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="books">
+                                    <i class="ri-book-line"></i>
+                                    <span>Books They Gave</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="letters">
+                                    <i class="ri-mail-line"></i>
+                                    <span>Letters & Cards</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="shared-items">
+                                    <i class="ri-home-gear-line"></i>
+                                    <span>Shared Belongings</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="photos">
+                                    <i class="ri-image-line"></i>
+                                    <span>Photo Albums</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="perfume">
+                                    <i class="ri-flask-line"></i>
+                                    <span>Their Scent/Perfume</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="phone-contacts">
+                                    <i class="ri-contacts-line"></i>
+                                    <span>Phone Contact/Number</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="old-messages">
+                                    <i class="ri-message-2-line"></i>
+                                    <span>Old Text Messages</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dates triggers -->
+                        <div class="trigger-category-content" data-category="dates">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="anniversary">
+                                    <i class="ri-calendar-event-line"></i>
+                                    <span>Anniversary</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="their-birthday">
+                                    <i class="ri-cake-line"></i>
+                                    <span>Their Birthday</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="holidays">
+                                    <i class="ri-gift-line"></i>
+                                    <span>Holidays Together</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="breakup-date">
+                                    <i class="ri-calendar-close-line"></i>
+                                    <span>Breakup Anniversary</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="special-dates">
+                                    <i class="ri-star-line"></i>
+                                    <span>Special Date Milestones</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="seasonal">
+                                    <i class="ri-leaf-line"></i>
+                                    <span>Seasonal Changes</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="valentines">
+                                    <i class="ri-heart-line"></i>
+                                    <span>Valentine's Day</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="new-year">
+                                    <i class="ri-calendar-2-line"></i>
+                                    <span>New Year</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="christmas">
+                                    <i class="ri-tree-line"></i>
+                                    <span>Christmas/Holidays</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="first-date-anniversary">
+                                    <i class="ri-calendar-heart-line"></i>
+                                    <span>First Date Anniversary</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Media triggers -->
+                        <div class="trigger-category-content" data-category="media">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="our-song">
+                                    <i class="ri-music-line"></i>
+                                    <span>Our Song</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="love-songs">
+                                    <i class="ri-headphone-line"></i>
+                                    <span>Love Songs</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="movies">
+                                    <i class="ri-movie-2-line"></i>
+                                    <span>Movies We Watched</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="tv-shows">
+                                    <i class="ri-tv-line"></i>
+                                    <span>TV Shows Together</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="romantic-content">
+                                    <i class="ri-heart-3-line"></i>
+                                    <span>Romantic Content</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="playlists">
+                                    <i class="ri-playlist-line"></i>
+                                    <span>Shared Playlists</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="breakup-songs">
+                                    <i class="ri-music-2-line"></i>
+                                    <span>Breakup Songs</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="youtube-videos">
+                                    <i class="ri-youtube-line"></i>
+                                    <span>Videos We Shared</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="podcast">
+                                    <i class="ri-podcast-line"></i>
+                                    <span>Podcasts They Liked</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="audio-messages">
+                                    <i class="ri-voiceprint-line"></i>
+                                    <span>Voice Messages</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Situations triggers -->
+                        <div class="trigger-category-content" data-category="situations">
+                            <div class="trigger-options">
+                                <button type="button" class="trigger-btn" data-trigger="being-alone">
+                                    <i class="ri-user-line"></i>
+                                    <span>Being Alone</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="weekends">
+                                    <i class="ri-calendar-check-line"></i>
+                                    <span>Weekends</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="night-time">
+                                    <i class="ri-moon-fill"></i>
+                                    <span>Night Time</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="waking-up">
+                                    <i class="ri-sun-line"></i>
+                                    <span>Waking Up Alone</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="silence">
+                                    <i class="ri-volume-mute-line"></i>
+                                    <span>Silence/Quiet</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="bored">
+                                    <i class="ri-time-line"></i>
+                                    <span>Boredom</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="stress">
+                                    <i class="ri-mind-map"></i>
+                                    <span>Stressful Situations</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="rejection">
+                                    <i class="ri-dislike-line"></i>
+                                    <span>Rejection/Failure</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="seeing-couples">
+                                    <i class="ri-group-2-line"></i>
+                                    <span>Seeing Couples</span>
+                                </button>
+                                <button type="button" class="trigger-btn" data-trigger="no-contact">
+                                    <i class="ri-phone-line"></i>
+                                    <span>No Contact From Them</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Emotional State Section -->
+                <div class="form-section emotional-state-section">
+                    <h3>
+                        <i class="ri-emotion-line"></i>
+                        What Emotions Are You Experiencing?
+                    </h3>
+                    <p class="section-description">
+                        It's okay to feel multiple emotions at once. Select all that resonate with you right now.
+                    </p>
+                    <div class="emotions-grid">
+                        <button type="button" class="emotion-btn" data-emotion="sadness">
+                            <i class="ri-emotion-sad-line"></i>
+                            <span>Sadness</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="anger">
+                            <i class="ri-fire-line"></i>
+                            <span>Anger</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="loneliness">
+                            <i class="ri-user-unfollow-line"></i>
+                            <span>Loneliness</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="anxiety">
+                            <i class="ri-alarm-warning-line"></i>
+                            <span>Anxiety</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="guilt">
+                            <i class="ri-emotion-unhappy-line"></i>
+                            <span>Guilt</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="regret">
+                            <i class="ri-time-line"></i>
+                            <span>Regret</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="jealousy">
+                            <i class="ri-eye-line"></i>
+                            <span>Jealousy</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="hope">
+                            <i class="ri-sun-line"></i>
+                            <span>Hope</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="relief">
+                            <i class="ri-leaf-line"></i>
+                            <span>Relief</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="acceptance">
+                            <i class="ri-check-line"></i>
+                            <span>Acceptance</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="confusion">
+                            <i class="ri-question-line"></i>
+                            <span>Confusion</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="emptiness">
+                            <i class="ri-contrast-drop-line"></i>
+                            <span>Emptiness</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="betrayal">
+                            <i class="ri-shield-cross-line"></i>
+                            <span>Betrayal</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="disappointment">
+                            <i class="ri-dislike-line"></i>
+                            <span>Disappointment</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="numbness">
+                            <i class="ri-ghost-line"></i>
+                            <span>Numbness</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="gratitude">
+                            <i class="ri-heart-add-line"></i>
+                            <span>Gratitude</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="fear">
+                            <i class="ri-spam-line"></i>
+                            <span>Fear</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="shame">
+                            <i class="ri-eye-off-line"></i>
+                            <span>Shame</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="frustration">
+                            <i class="ri-error-warning-line"></i>
+                            <span>Frustration</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="nostalgia">
+                            <i class="ri-history-line"></i>
+                            <span>Nostalgia</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="despair">
+                            <i class="ri-arrow-down-circle-line"></i>
+                            <span>Despair</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="yearning">
+                            <i class="ri-heart-3-line"></i>
+                            <span>Yearning</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="peace">
+                            <i class="ri-ancient-pavilion-line"></i>
+                            <span>Peace</span>
+                        </button>
+                        <button type="button" class="emotion-btn" data-emotion="overwhelmed">
+                            <i class="ri-emotion-line"></i>
+                            <span>Overwhelmed</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Coping Strategies Section -->
+                <div class="form-section coping-section">
+                    <h3>
+                        <i class="ri-shield-check-line"></i>
+                        How Are You Coping Today?
+                    </h3>
+                    <p class="section-description">
+                        Track both healthy and unhealthy coping mechanisms. Awareness is the first step to healing.
+                    </p>
+                    <div class="coping-legend">
+                        <span class="legend-item">
+                            <span class="legend-indicator healthy"></span>
+                            <span>Healthy Coping</span>
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-indicator unhealthy"></span>
+                            <span>Needs Attention</span>
+                        </span>
+                    </div>
+                    <div class="coping-grid">
+                        <button type="button" class="coping-btn healthy" data-coping="exercise">
+                            <i class="ri-run-line"></i>
+                            <span>Exercise</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="meditation">
+                            <i class="ri-leaf-line"></i>
+                            <span>Meditation</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="journaling">
+                            <i class="ri-book-open-line"></i>
+                            <span>Journaling</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="friends">
+                            <i class="ri-group-line"></i>
+                            <span>Talking to Friends</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="therapy">
+                            <i class="ri-mental-health-line"></i>
+                            <span>Therapy</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="creative">
+                            <i class="ri-palette-line"></i>
+                            <span>Creative Activities</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="nature">
+                            <i class="ri-tree-line"></i>
+                            <span>Time in Nature</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="breathing">
+                            <i class="ri-lungs-line"></i>
+                            <span>Breathing Exercises</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="reading">
+                            <i class="ri-book-line"></i>
+                            <span>Reading</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="music">
+                            <i class="ri-music-line"></i>
+                            <span>Listening to Music</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="yoga">
+                            <i class="ri-user-star-line"></i>
+                            <span>Yoga</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="cooking">
+                            <i class="ri-restaurant-2-line"></i>
+                            <span>Cooking</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="volunteering">
+                            <i class="ri-hand-heart-line"></i>
+                            <span>Volunteering</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="pets">
+                            <i class="ri-empathize-line"></i>
+                            <span>Time with Pets</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="learning">
+                            <i class="ri-graduation-cap-line"></i>
+                            <span>Learning New Skills</span>
+                        </button>
+                        <button type="button" class="coping-btn healthy" data-coping="support-group">
+                            <i class="ri-team-line"></i>
+                            <span>Support Group</span>
+                        </button>
+
+                        <button type="button" class="coping-btn unhealthy" data-coping="isolation">
+                            <i class="ri-door-lock-line"></i>
+                            <span>Isolation</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="alcohol">
+                            <i class="ri-goblet-line"></i>
+                            <span>Alcohol</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="overeating">
+                            <i class="ri-restaurant-line"></i>
+                            <span>Overeating</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="stalking">
+                            <i class="ri-spy-line"></i>
+                            <span>Social Media Stalking</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="rebound">
+                            <i class="ri-heart-add-line"></i>
+                            <span>Rebound Relationships</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="shopping">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>Impulse Shopping</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="drugs">
+                            <i class="ri-capsule-line"></i>
+                            <span>Substance Use</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="rumination">
+                            <i class="ri-refresh-line"></i>
+                            <span>Constant Rumination</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="reaching-out">
+                            <i class="ri-message-line"></i>
+                            <span>Texting Them</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="sleep-escape">
+                            <i class="ri-zzz-line"></i>
+                            <span>Excessive Sleeping</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="denial">
+                            <i class="ri-eye-close-line"></i>
+                            <span>Denial/Avoidance</span>
+                        </button>
+                        <button type="button" class="coping-btn unhealthy" data-coping="self-harm">
+                            <i class="ri-emotion-unhappy-line"></i>
+                            <span>Self-Harm</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. Physical Symptoms Section -->
+                <div class="form-section symptoms-section">
+                    <h3>
+                        <i class="ri-stethoscope-line"></i>
+                        Physical Symptoms
+                    </h3>
+                    <p class="section-description">
+                        Heartbreak affects us physically too. Track any physical symptoms you're experiencing.
+                    </p>
+                    <div class="symptoms-grid">
+                        <button type="button" class="symptom-btn" data-symptom="headache">
+                            <i class="ri-brain-line"></i>
+                            <span>Headache</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="chest-pain">
+                            <i class="ri-heart-pulse-line"></i>
+                            <span>Chest Pain</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="stomach-ache">
+                            <i class="ri-sound-module-line"></i>
+                            <span>Stomach Ache</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="fatigue">
+                            <i class="ri-battery-low-line"></i>
+                            <span>Fatigue</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="insomnia">
+                            <i class="ri-moon-cloudy-line"></i>
+                            <span>Insomnia</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="appetite-loss">
+                            <i class="ri-emotion-unhappy-line"></i>
+                            <span>Loss of Appetite</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="nausea">
+                            <i class="ri-capsule-line"></i>
+                            <span>Nausea</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="tension">
+                            <i class="ri-body-scan-line"></i>
+                            <span>Muscle Tension</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="racing-heart">
+                            <i class="ri-heart-line"></i>
+                            <span>Racing Heart</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="crying">
+                            <i class="ri-drop-line"></i>
+                            <span>Crying Spells</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="low-energy">
+                            <i class="ri-flashlight-line"></i>
+                            <span>Low Energy</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="weight-change">
+                            <i class="ri-scales-line"></i>
+                            <span>Weight Changes</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="breathing-difficulty">
+                            <i class="ri-lungs-line"></i>
+                            <span>Breathing Difficulty</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="dizziness">
+                            <i class="ri-compass-line"></i>
+                            <span>Dizziness</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="sweating">
+                            <i class="ri-drop-line"></i>
+                            <span>Excessive Sweating</span>
+                        </button>
+                        <button type="button" class="symptom-btn" data-symptom="none">
+                            <i class="ri-check-line"></i>
+                            <span>No Symptoms</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6.  Context & Situation Section -->
+                <div class="form-section context-section">
+                    <h3>
+                        <i class="ri-information-line"></i>
+                        Context & Situation
+                    </h3>
+                    <p class="section-description">
+                        Additional context helps identify patterns in your healing journey.
+                    </p>
+                    <div class="context-grid">
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-map-pin-line"></i>
+                                <span>Where are you? </span>
+                            </label>
+                            <select id="contextLocation">
+                                <option value="">Select location...</option>
+                                <option value="home">At Home</option>
+                                <option value="work">At Work</option>
+                                <option value="friends">At Friends' Place</option>
+                                <option value="public">Public Place</option>
+                                <option value="outdoors">Outdoors</option>
+                                <option value="car">In Car</option>
+                                <option value="gym">At Gym</option>
+                                <option value="cafe">At Café/Restaurant</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-group-line"></i>
+                                <span>Who are you with? </span>
+                            </label>
+                            <select id="contextCompany">
+                                <option value="">Select... </option>
+                                <option value="alone">Alone</option>
+                                <option value="friends">Friends</option>
+                                <option value="family">Family</option>
+                                <option value="coworkers">Coworkers</option>
+                                <option value="strangers">Among Strangers</option>
+                                <option value="partner">New Partner</option>
+                                <option value="pets">With Pets</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-time-line"></i>
+                                <span>Time of Day</span>
+                            </label>
+                            <select id="contextTimeOfDay">
+                                <option value="">Select...</option>
+                                <option value="early-morning">Early Morning (5-8 AM)</option>
+                                <option value="morning">Morning (8-12 PM)</option>
+                                <option value="afternoon">Afternoon (12-5 PM)</option>
+                                <option value="evening">Evening (5-9 PM)</option>
+                                <option value="night">Night (9 PM-12 AM)</option>
+                                <option value="late-night">Late Night (12-5 AM)</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-battery-line"></i>
+                                <span>Energy Level</span>
+                            </label>
+                            <select id="contextEnergy">
+                                <option value="">Select...</option>
+                                <option value="1">Very Low</option>
+                                <option value="2">Low</option>
+                                <option value="3">Moderate</option>
+                                <option value="4">Good</option>
+                                <option value="5">High</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-moon-line"></i>
+                                <span>Sleep Quality (Last Night)</span>
+                            </label>
+                            <select id="contextSleep">
+                                <option value="">Select...</option>
+                                <option value="1">Very Poor</option>
+                                <option value="2">Poor</option>
+                                <option value="3">Fair</option>
+                                <option value="4">Good</option>
+                                <option value="5">Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-calendar-line"></i>
+                                <span>Days Since Breakup</span>
+                            </label>
+                            <input type="number" id="contextDaysSince" placeholder="e.g., 30" min="0">
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-cloud-line"></i>
+                                <span>Weather</span>
+                            </label>
+                            <select id="contextWeather">
+                                <option value="">Select...</option>
+                                <option value="sunny">Sunny</option>
+                                <option value="cloudy">Cloudy</option>
+                                <option value="rainy">Rainy</option>
+                                <option value="stormy">Stormy</option>
+                                <option value="snowy">Snowy</option>
+                                <option value="windy">Windy</option>
+                                <option value="foggy">Foggy</option>
+                            </select>
+                        </div>
+
+                        <div class="context-field">
+                            <label>
+                                <i class="ri-phone-line"></i>
+                                <span>Last Contact With Them</span>
+                            </label>
+                            <select id="contextLastContact">
+                                <option value="">Select...</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="week">Within a Week</option>
+                                <option value="month">Within a Month</option>
+                                <option value="months">Several Months Ago</option>
+                                <option value="no-contact">No Contact Period</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7.  Notes & Reflections Section -->
+                <div class="form-section notes-section">
+                    <h3>
+                        <i class="ri-file-text-line"></i>
+                        Your Thoughts & Reflections
+                    </h3>
+                    <p class="section-description">
+                        Express yourself freely. This is your safe space to process what you're feeling.
+                    </p>
+                    <textarea id="painNotes" rows="8"
+                        placeholder="How are you feeling today? What thoughts are going through your mind?  What would you tell your future self? 
+
+Remember: Healing is not linear. Some days will be harder than others, and that's okay. You're doing better than you think...  💙"
+                        maxlength="5000"></textarea>
+                    <div class="character-count">
+                        <span id="charCount">0</span> / 5000 characters
+                    </div>
+
+                    <div class="note-prompts">
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What am I grateful for today, despite the pain? ">
+                            💚 Gratitude
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What small progress have I made this week in my healing journey?">
+                            📈 Progress
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What would I tell a friend going through this same situation?">
+                            🤗 Self-Compassion
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What are three things I can do to care for myself today?">
+                            🌸 Self-Care
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What lessons am I learning from this experience that will make me stronger?">
+                            💡 Lessons
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What do I miss most, and what do I NOT miss about them?">
+                            🔍 Perspective
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What version of myself am I becoming through this healing? ">
+                            🦋 Transformation
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What boundaries do I need to set to protect my peace?">
+                            🛡️ Boundaries
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What patterns am I noticing in my triggers and emotions?">
+                            📊 Patterns
+                        </button>
+                        <button type="button" class="prompt-btn"
+                            data-prompt="What does my ideal future look like without them?">
+                            🌟 Future Vision
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8.  Breakthrough Moment Section -->
+                <div class="form-section breakthrough-section-wrapper">
+                    <h3>
+                        <i class="ri-lightbulb-flash-line"></i>
+                        Breakthrough Moment
+                    </h3>
+                    <p class="section-description">
+                        Did you experience a moment of clarity, realization, or positive shift today?
+                    </p>
+
+                    <div class="breakthrough-toggle-wrapper">
+                        <label class="breakthrough-toggle">
+                            <input type="checkbox" id="breakthroughCheckbox">
+                            <span class="breakthrough-label">
+                                <i class="ri-star-line"></i>
+                                Yes, I had a breakthrough today! ✨
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="breakthrough-content" id="breakthroughContent">
+                        <div class="breakthrough-type-selection">
+                            <h4>What type of breakthrough? </h4>
+                            <div class="breakthrough-types">
+                                <button type="button" class="breakthrough-type-btn" data-type="realization">
+                                    <i class="ri-lightbulb-line"></i>
+                                    <span>Sudden Realization</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="acceptance">
+                                    <i class="ri-check-double-line"></i>
+                                    <span>Acceptance</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="clarity">
+                                    <i class="ri-eye-line"></i>
+                                    <span>Mental Clarity</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="forgiveness">
+                                    <i class="ri-heart-add-line"></i>
+                                    <span>Forgiveness</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="strength">
+                                    <i class="ri-shield-star-line"></i>
+                                    <span>Found Strength</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="perspective">
+                                    <i class="ri-focus-line"></i>
+                                    <span>New Perspective</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="closure">
+                                    <i class="ri-door-closed-line"></i>
+                                    <span>Closure</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="self-love">
+                                    <i class="ri-heart-3-line"></i>
+                                    <span>Self-Love Moment</span>
+                                </button>
+                                <button type="button" class="breakthrough-type-btn" data-type="letting-go">
+                                    <i class="ri-arrow-right-up-line"></i>
+                                    <span>Letting Go</span>
+                                </button>
+
+
+
+
+
+
+
+
+
+                                    <button type="button" class="breakthrough-type-btn" data-type="growth">
+                                        <i class="ri-seedling-line"></i>
+                                        <span>Personal Growth</span>
+                                    </button>
+                                    <button type="button" class="breakthrough-type-btn" data-type="independence">
+                                        <i class="ri-user-star-line"></i>
+                                        <span>Independence</span>
+                                    </button>
+                                    <button type="button" class="breakthrough-type-btn" data-type="hope">
+                                        <i class="ri-sun-line"></i>
+                                        <span>Feeling Hope</span>
+                                    </button>
+                            </div>
+                        </div>
+
+                        <div class="breakthrough-description">
+                            <label>
+                                <i class="ri-quill-pen-line"></i>
+                                <span>Describe your breakthrough:</span>
+                            </label>
+                            <textarea id="breakthroughNotes" rows="5"
+                                placeholder="What realization did you have? What clicked for you? How does it feel?   This could be a major milestone in your healing!   🌟"
+                                maxlength="2000"></textarea>
+                            <div class="breakthrough-char-count">
+                                <span id="breakthroughCharCount">0</span> / 2000 characters
+                            </div>
+                        </div>
+
+                        <div class="breakthrough-prompts">
+                            <h4>Need inspiration? Choose a prompt:</h4>
+                            <div class="breakthrough-prompt-options">
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="Today I realized that...">
+                                    Today I realized that...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="I finally understood that the relationship ended because...">
+                                    I finally understood why it ended...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="For the first time, I felt okay about... ">
+                                    For the first time, I felt okay...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="I no longer feel the need to...">
+                                    I no longer need to...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="I've learned that I deserve...">
+                                    I've learned I deserve...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="I'm grateful this happened because it taught me...">
+                                    I'm grateful it taught me...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="I can finally see that I am...">
+                                    I can finally see that I am...
+                                </button>
+                                <button type="button" class="breakthrough-prompt-btn"
+                                    data-prompt="Looking back, I now understand... ">
+                                    Looking back, I understand...
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="breakthrough-impact">
+                            <label>
+                                <i class="ri-heart-pulse-line"></i>
+                                <span>How significant is this breakthrough?</span>
+                            </label>
+                            <div class="breakthrough-impact-scale">
+                                <button type="button" class="impact-level-btn" data-impact="1">
+                                    <span class="impact-emoji">💫</span>
+                                    <span class="impact-label">Small</span>
+                                </button>
+                                <button type="button" class="impact-level-btn" data-impact="2">
+                                    <span class="impact-emoji">⭐</span>
+                                    <span class="impact-label">Moderate</span>
+                                </button>
+                                <button type="button" class="impact-level-btn" data-impact="3">
+                                    <span class="impact-emoji">✨</span>
+                                    <span class="impact-label">Major</span>
+                                </button>
+                                <button type="button" class="impact-level-btn" data-impact="4">
+                                    <span class="impact-emoji">🌟</span>
+                                    <span class="impact-label">Life-Changing</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9.  Self-Care Commitments Section -->
+                <div class="form-section self-care-section">
+                    <h3>
+                        <i class="ri-heart-add-line"></i>
+                        Self-Care Commitments
+                    </h3>
+                    <p class="section-description">
+                        What will you do today to take care of yourself? Small actions matter.
+                    </p>
+                    <div class="self-care-grid">
+                        <label class="self-care-item">
+                            <input type="checkbox" value="drink-water" name="self-care">
+                            <span class="self-care-icon">💧</span>
+                            <span class="self-care-text">Drink water</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="healthy-meal" name="self-care">
+                            <span class="self-care-icon">🥗</span>
+                            <span class="self-care-text">Eat a healthy meal</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="walk" name="self-care">
+                            <span class="self-care-icon">🚶</span>
+                            <span class="self-care-text">Take a walk</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="shower" name="self-care">
+                            <span class="self-care-icon">🚿</span>
+                            <span class="self-care-text">Take a shower</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="call-friend" name="self-care">
+                            <span class="self-care-icon">📞</span>
+                            <span class="self-care-text">Call a friend</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="sleep-well" name="self-care">
+                            <span class="self-care-icon">😴</span>
+                            <span class="self-care-text">Get good sleep</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="limit-social-media" name="self-care">
+                            <span class="self-care-icon">📱</span>
+                            <span class="self-care-text">Limit social media</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="positive-content" name="self-care">
+                            <span class="self-care-icon">📺</span>
+                            <span class="self-care-text">Watch uplifting content</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="meditation" name="self-care">
+                            <span class="self-care-icon">🧘</span>
+                            <span class="self-care-text">Meditate</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="exercise" name="self-care">
+                            <span class="self-care-icon">🏃</span>
+                            <span class="self-care-text">Exercise</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="read-book" name="self-care">
+                            <span class="self-care-icon">📚</span>
+                            <span class="self-care-text">Read a book</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="gratitude" name="self-care">
+                            <span class="self-care-icon">🙏</span>
+                            <span class="self-care-text">Practice gratitude</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="hobby" name="self-care">
+                            <span class="self-care-icon">🎨</span>
+                            <span class="self-care-text">Do a hobby</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="clean-space" name="self-care">
+                            <span class="self-care-icon">🧹</span>
+                            <span class="self-care-text">Clean my space</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="no-contact" name="self-care">
+                            <span class="self-care-icon">🚫</span>
+                            <span class="self-care-text">Maintain no contact</span>
+                        </label>
+                        <label class="self-care-item">
+                            <input type="checkbox" value="self-compassion" name="self-care">
+                            <span class="self-care-icon">💖</span>
+                            <span class="self-care-text">Practice self-compassion</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 10. Support & Resources Section -->
+                <div class="form-section support-section">
+                    <h3>
+                        <i class="ri-hand-heart-line"></i>
+                        Do You Need Support?
+                    </h3>
+                    <p class="section-description">
+                        It's okay to ask for help. Who or what might help you today?
+                    </p>
+                    <div class="support-options-grid">
+                        <button type="button" class="support-option-btn" data-support="therapist">
+                            <i class="ri-mental-health-line"></i>
+                            <span>Talk to Therapist</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="friend">
+                            <i class="ri-user-heart-line"></i>
+                            <span>Call a Friend</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="family">
+                            <i class="ri-parent-line"></i>
+                            <span>Reach Out to Family</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="support-group">
+                            <i class="ri-team-line"></i>
+                            <span>Join Support Group</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="crisis-line">
+                            <i class="ri-phone-line"></i>
+                            <span>Crisis Hotline</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="online-community">
+                            <i class="ri-community-line"></i>
+                            <span>Online Community</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="meditation-app">
+                            <i class="ri-leaf-line"></i>
+                            <span>Meditation App</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="self-help-book">
+                            <i class="ri-book-open-line"></i>
+                            <span>Self-Help Resources</span>
+                        </button>
+                        <button type="button" class="support-option-btn" data-support="none-needed">
+                            <i class="ri-check-line"></i>
+                            <span>I'm Okay Today</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 11. Healing Goals Section -->
+                <div class="form-section healing-goals-section">
+                    <h3>
+                        <i class="ri-flag-line"></i>
+                        Today's Healing Goal
+                    </h3>
+                    <p class="section-description">
+                        Set a small, achievable goal for your healing journey today.
+                    </p>
+                    <div class="healing-goals-selection">
+                        <button type="button" class="healing-goal-btn" data-goal="no-stalking">
+                            <i class="ri-forbid-line"></i>
+                            <span>Don't check their social media</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="no-contact">
+                            <i class="ri-message-off-line"></i>
+                            <span>Maintain no contact</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="self-care">
+                            <i class="ri-heart-line"></i>
+                            <span>Do one self-care activity</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="positive-thought">
+                            <i class="ri-sun-line"></i>
+                            <span>Focus on positive thoughts</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="stay-busy">
+                            <i class="ri-time-line"></i>
+                            <span>Keep myself busy</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="talk-someone">
+                            <i class="ri-chat-1-line"></i>
+                            <span>Talk to someone about my feelings</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="exercise">
+                            <i class="ri-run-line"></i>
+                            <span>Get physical activity</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="gratitude">
+                            <i class="ri-hand-heart-line"></i>
+                            <span>List three things I'm grateful for</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="forgive-self">
+                            <i class="ri-heart-add-line"></i>
+                            <span>Practice self-forgiveness</span>
+                        </button>
+                        <button type="button" class="healing-goal-btn" data-goal="accept-feelings">
+                            <i class="ri-checkbox-circle-line"></i>
+                            <span>Accept my feelings without judgment</span>
+                        </button>
+                    </div>
+
+                    <div class="custom-goal-input">
+                        <label>
+                            <i class="ri-edit-line"></i>
+                            <span>Or set your own goal:</span>
+                        </label>
+                        <input type="text" id="customHealingGoal"
+                            placeholder="e.g., I will spend 30 minutes doing something I enjoy" maxlength="150">
+                    </div>
+                </div>
+
+                <!-- 12. Privacy & Visibility Section -->
+                <div class="form-section privacy-section">
+                    <h3>
+                        <i class="ri-lock-line"></i>
+                        Privacy Settings
+                    </h3>
+                    <p class="section-description">
+                        Control how this entry is stored and whether it can be shared in analytics.
+                    </p>
+                    <div class="privacy-options">
+                        <label class="privacy-option">
+                            <input type="checkbox" id="privateEntry" checked>
+                            <div class="privacy-option-content">
+                                <div class="privacy-option-header">
+                                    <i class="ri-lock-line"></i>
+                                    <span class="privacy-option-title">Keep this entry private</span>
+                                </div>
+                                <p class="privacy-option-description">This entry will not be included in any shared
+                                    statistics</p>
+                            </div>
+                        </label>
+
+                        <label class="privacy-option">
+                            <input type="checkbox" id="anonymousData">
+                            <div class="privacy-option-content">
+                                <div class="privacy-option-header">
+                                    <i class="ri-group-line"></i>
+                                    <span class="privacy-option-title">Contribute to anonymous research</span>
+                                </div>
+                                <p class="privacy-option-description">Help others by contributing anonymized data to
+                                    heartbreak research</p>
+                            </div>
+                        </label>
+
+                        <label class="privacy-option">
+                            <input type="checkbox" id="encryptEntry">
+                            <div class="privacy-option-content">
+                                <div class="privacy-option-header">
+                                    <i class="ri-shield-check-line"></i>
+                                    <span class="privacy-option-title">Extra encryption</span>
+                                </div>
+                                <p class="privacy-option-description">Add an additional layer of security to this entry
+                                </p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <div class="autosave-indicator" id="autosaveIndicator">
+                        <i class="ri-save-line"></i>
+                        <span>Auto-save enabled</span>
+                    </div>
+                    <div class="action-group">
+                        <button type="button" class="btn btn-secondary" id="clearFormBtn">
+                            <i class="ri-delete-bin-line"></i>
+                            <span>Clear Form</span>
+                        </button>
+                        <button type="button" class="btn btn-save-draft" id="saveDraftBtn">
+                            <i class="ri-save-line"></i>
+                            <span>Save as Draft</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="saveEntryBtn">
+                            <i class="ri-heart-add-line"></i>
+                            <span>Save Healing Entry</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Helpful Resources Card -->
+            <div class="helpful-resources">
+                <h3>
+                    <i class="ri-lightbulb-line"></i>
+                    <span>Healing Resources</span>
+                </h3>
+                <div class="resources-grid">
+                    <a href="#" class="resource-card">
+                        <i class="ri-article-line"></i>
+                        <h4>Healing Articles</h4>
+                        <p>Evidence-based guides on emotional recovery</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-headphone-line"></i>
+                        <h4>Meditation & Podcasts</h4>
+                        <p>Guided meditations for heartbreak healing</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-community-line"></i>
+                        <h4>Support Community</h4>
+                        <p>Connect with others on similar journeys</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-service-line"></i>
+                        <h4>Find a Therapist</h4>
+                        <p>Professional support when you need it</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-book-open-line"></i>
+                        <h4>Recommended Books</h4>
+                        <p>Curated reading list for healing</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-video-line"></i>
+                        <h4>Video Resources</h4>
+                        <p>Helpful videos and guided exercises</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-music-line"></i>
+                        <h4>Healing Playlists</h4>
+                        <p>Music to support your emotional journey</p>
+                    </a>
+                    <a href="#" class="resource-card">
+                        <i class="ri-calendar-check-line"></i>
+                        <h4>30-Day Challenge</h4>
+                        <p>Structured healing activities</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Encouragement Card -->
+            <div class="encouragement-card">
+                <div class="encouragement-icon">
+                    <i class="ri-heart-pulse-line"></i>
+                </div>
+                <div class="encouragement-content">
+                    <h3>You're Stronger Than You Know 💙</h3>
+                    <p>Every entry you make is a step forward in your healing journey. Some days will be harder than
+                        others, and that's perfectly okay. Remember:</p>
+                    <ul class="encouragement-list">
+                        <li><i class="ri-check-line"></i> Your pain is valid</li>
+                        <li><i class="ri-check-line"></i> Healing is not linear</li>
+                        <li><i class="ri-check-line"></i> You deserve love and happiness</li>
+                        <li><i class="ri-check-line"></i> This feeling is temporary</li>
+                        <li><i class="ri-check-line"></i> You will get through this</li>
+                    </ul>
+                    <p class="encouragement-footer">Keep going. We believe in you. ✨</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Emergency Support Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-overlay" id="emergencyModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🆘 Emergency Support</h3>
+                <button class="modal-close" id="closeEmergencyModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-content">
+                    <div class="emergency-message">
+                        <i class="ri-heart-pulse-line"></i>
+                        <h4>You're Not Alone in This 💙</h4>
+                        <p>If you're experiencing a crisis or having thoughts of self-harm, please reach out for help
+                            immediately. There are people who care and want to support you.</p>
+                    </div>
+
+                    <div class="emergency-contacts">
+                        <h4>📞 Crisis Hotlines (Available 24/7)</h4>
+                        <div class="contact-item">
+                            <span>National Suicide Prevention Lifeline (US)</span>
+                            <a href="tel:988">988</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>Crisis Text Line (US)</span>
+                            <a href="sms:741741">Text HOME to 741741</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>International Association for Suicide Prevention</span>
+                            <a href="https://www.iasp. info/resources/Crisis_Centres/" target="_blank"
+                                rel="noopener">Find Local Help</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>Samaritans (UK & Ireland)</span>
+                            <a href="tel:116123">116 123</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>Lifeline (Australia)</span>
+                            <a href="tel:131114">13 11 14</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>Crisis Services Canada</span>
+                            <a href="tel:18334564566">1-833-456-4566</a>
+                        </div>
+                    </div>
+
+                    <div class="help-actions">
+                        <button class="help-btn" id="callHotline">
+                            <i class="ri-phone-line"></i>
+                            <span>Call Hotline</span>
+                        </button>
+                        <button class="help-btn" id="textCrisis">
+                            <i class="ri-message-line"></i>
+                            <span>Text Crisis Line</span>
+                        </button>
+                        <button class="help-btn" id="findTherapist">
+                            <i class="ri-user-heart-line"></i>
+                            <span>Find Therapist</span>
+                        </button>
+                        <button class="help-btn" id="selfCareResources">
+                            <i class="ri-heart-line"></i>
+                            <span>Self-Care Resources</span>
+                        </button>
+                    </div>
+
+                    <div class="emergency-reminder">
+                        <h4>
+                            <i class="ri-heart-line"></i>
+                            <span>Remember:</span>
+                        </h4>
+                        <ul>
+                            <li>💙 Your pain is valid, and it will not last forever</li>
+                            <li>💙 Healing takes time, and that's okay</li>
+                            <li>💙 You deserve love, support, and compassion</li>
+                            <li>💙 This feeling is temporary, even if it doesn't feel like it</li>
+                            <li>💙 You are stronger than you think</li>
+                            <li>💙 Asking for help is a sign of strength, not weakness</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Self-Care Mode Modal -->
+    <div class="modal" id="selfCareModal">
+        <div class="modal-overlay" id="selfCareModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-heart-line"></i>
+                    Self-Care Mode Activated
+                </h3>
+                <button class="modal-close" id="closeSelfCareModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="self-care-mode-content">
+                    <div class="self-care-intro">
+                        <p>You've activated Self-Care Mode. Let's take care of you right now. 💚</p>
+                    </div>
+
+                    <div class="immediate-actions">
+                        <h4>Immediate Actions (Do This Now):</h4>
+                        <div class="action-cards">
+                            <div class="action-card">
+                                <i class="ri-lungs-line"></i>
+                                <h5>Breathe</h5>
+                                <p>Take 5 deep breaths. In for 4, hold for 4, out for 6.</p>
+                                <button class="action-btn" id="startBreathing">Start Breathing Exercise</button>
+                            </div>
+                            <div class="action-card">
+                                <i class="ri-water-flash-line"></i>
+                                <h5>Hydrate</h5>
+                                <p>Drink a glass of water. Your body needs it.</p>
+                                <button class="action-btn" id="drinkWater">I Drank Water</button>
+                            </div>
+                            <div class="action-card">
+                                <i class="ri-phone-line"></i>
+                                <h5>Connect</h5>
+                                <p>Text or call someone who cares about you.</p>
+                                <button class="action-btn" id="contactSomeone">Open Contacts</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grounding-exercises">
+                        <h4>Grounding Exercise (5-4-3-2-1):</h4>
+                        <div class="grounding-steps">
+                            <div class="grounding-step">
+                                <span class="step-number">5</span>
+                                <span class="step-text">Name 5 things you can see</span>
+                            </div>
+                            <div class="grounding-step">
+                                <span class="step-number">4</span>
+                                <span class="step-text">Name 4 things you can touch</span>
+                            </div>
+                            <div class="grounding-step">
+                                <span class="step-number">3</span>
+                                <span class="step-text">Name 3 things you can hear</span>
+                            </div>
+                            <div class="grounding-step">
+                                <span class="step-number">2</span>
+                                <span class="step-text">Name 2 things you can smell</span>
+                            </div>
+                            <div class="grounding-step">
+                                <span class="step-number">1</span>
+                                <span class="step-text">Name 1 thing you can taste</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="self-care-actions">
+                        <button class="btn btn-primary" id="feelingBetter">I'm Feeling Better</button>
+                        <button class="btn btn-secondary" id="needMoreHelp">I Need More Help</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-title">
+                <i class="ri-heart-line"></i>
+                <strong>LifeHub Heartbreak Tracker</strong> - Your companion in the healing journey
+            </p>
+            <p class="footer-subtitle">
+                Remember: Healing is not linear. Be patient and kind to yourself. 💙
+            </p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Contact Support</a>
+                <a href="#">Resources</a>
+                <a href="#">Crisis Help</a>
+            </div>
+            <p class="footer-copyright">
+                © 2024 LifeHub. All rights reserved. | Made with 💙 for healing hearts
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/common.js"></script>
+    <script src="js/heartbreak-entry.js"></script>
+</body>
+
+</html>

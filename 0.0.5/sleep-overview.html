@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDash - Sleep Analytics Overview</title>
+
+    <link href="https://fonts.googleapis.com/css2? family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/sleep-overview.css">
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-dashboard-3-line"></i>
+                <span>LifeDash</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="Journal.html" class="nav-link">Journal</a></li>
+                <li><a href="sleep-tracker-dashboard.html" class="nav-link">Sleep Tracker</a></li>
+                <li><a href="sleep-overview.html" class="nav-link active">Sleep Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button class="btn btn-icon" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+                    <i class="ri-keyboard-line"></i>
+                </button>
+                <button class="btn btn-icon" id="settings" title="Settings">
+                    <i class="ri-settings-4-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="overview-main">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="overview-header">
+                <div class="header-content">
+                    <h1>Sleep Analytics Dashboard</h1>
+                    <p>Comprehensive insights into your sleep patterns, quality, and overall health</p>
+                    
+                    <!-- Quick Summary Stats -->
+                    <div class="quick-stats">
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickTotalEntries">0</span>
+                            <span class="stat-label">Total Entries</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickAvgSleep">0h</span>
+                            <span class="stat-label">Avg Sleep</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickAvgQuality">0</span>
+                            <span class="stat-label">Avg Quality</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickStreak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Time Range Filter -->
+                    <div class="time-filter-section">
+                        <label for="timeRange">Time Period:</label>
+                        <select id="timeRange" class="time-select">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 3 months</option>
+                            <option value="180">Last 6 months</option>
+                            <option value="365">Last year</option>
+                            <option value="all">All time</option>
+                            <option value="custom">Custom range</option>
+                        </select>
+                        <div class="custom-date-range" id="customDateRange" style="display: none;">
+                            <input type="date" id="startDate" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="endDate" class="date-input">
+                            <button class="btn btn-secondary btn-sm" id="applyDateRange">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-icon" id="exportAnalytics" title="Export Analytics">
+                            <i class="ri-download-line"></i>
+                        </button>
+                        <button class="btn btn-icon" id="printReport" title="Print Report">
+                            <i class="ri-printer-line"></i>
+                        </button>
+                        <a href="sleep-tracker-dashboard. html" class="btn btn-secondary">
+                            <i class="ri-list-check"></i>
+                            View Entries
+                        </a>
+                        <a href="sleep-tracker. html" class="btn btn-primary">
+                            <i class="ri-add-line"></i>
+                            New Entry
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Filters -->
+            <div class="analytics-filters">
+                <div class="filter-section">
+                    <h3>Filter Analytics</h3>
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label>Entry Type</label>
+                            <select id="entryTypeFilter" class="filter-select">
+                                <option value="all">All Entries</option>
+                                <option value="sleep">Sleep Only</option>
+                                <option value="nap">Naps Only</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Quality Range</label>
+                            <select id="qualityFilter" class="filter-select">
+                                <option value="">All Qualities</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                <option value="4">⭐⭐⭐⭐ Good</option>
+                                <option value="3">⭐⭐⭐ Average</option>
+                                <option value="2">⭐⭐ Poor</option>
+                                <option value="1">⭐ Very Poor</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Duration</label>
+                            <select id="durationFilter" class="filter-select">
+                                <option value="">Any Duration</option>
+                                <option value="short">Short (< 6h)</option>
+                                <option value="normal">Normal (6-8h)</option>
+                                <option value="long">Long (> 8h)</option>
+                            </select>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn btn-secondary btn-sm" id="clearFilters">
+                                <i class="ri-refresh-line"></i>
+                                Clear
+                            </button>
+                            <button class="btn btn-primary btn-sm" id="applyFilters">
+                                <i class="ri-check-line"></i>
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Grid -->
+            <div class="analytics-grid">
+                
+                <!-- ==================== SECTION 1: OVERVIEW STATS ==================== -->
+                <div class="analytics-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-bar-chart-box-line"></i> Sleep Overview Statistics</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="refreshOverview" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overview-stats">
+                        <!-- Row 1: Basic Stats -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-primary">
+                                <div class="stat-icon"><i class="ri-hotel-bed-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalSleepEntries">0</div>
+                                    <div class="stat-label">Sleep Entries</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-info">
+                                <div class="stat-icon"><i class="ri-zzz-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalNapEntries">0</div>
+                                    <div class="stat-label">Nap Entries</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-success">
+                                <div class="stat-icon"><i class="ri-time-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalSleepTime">0h</div>
+                                    <div class="stat-label">Total Sleep Time</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Averages -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-warning">
+                                <div class="stat-icon"><i class="ri-timer-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgSleepDuration">0h</div>
+                                    <div class="stat-label">Avg Sleep Duration</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-purple">
+                                <div class="stat-icon"><i class="ri-star-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgSleepQuality">0</div>
+                                    <div class="stat-label">Avg Sleep Quality</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-teal">
+                                <div class="stat-icon"><i class="ri-speed-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgSleepEfficiency">0%</div>
+                                    <div class="stat-label">Sleep Efficiency</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Streaks & Consistency -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-danger">
+                                <div class="stat-icon"><i class="ri-fire-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="currentStreak">0</div>
+                                    <div class="stat-label">Current Streak</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-amber">
+                                <div class="stat-icon"><i class="ri-trophy-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="longestStreak">0</div>
+                                    <div class="stat-label">Longest Streak</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-emerald">
+                                <div class="stat-icon"><i class="ri-percent-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="consistencyScore">0%</div>
+                                    <div class="stat-label">Consistency Score</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Dreams & Environment -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-indigo">
+                                <div class="stat-icon"><i class="ri-foggy-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalDreams">0</div>
+                                    <div class="stat-label">Dreams Logged</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-pink">
+                                <div class="stat-icon"><i class="ri-temp-hot-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgTemperature">0°C</div>
+                                    <div class="stat-label">Avg Temperature</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-rose">
+                                <div class="stat-icon"><i class="ri-calendar-check-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="trackingDays">0</div>
+                                    <div class="stat-label">Days Tracked</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 2: SLEEP DURATION TRENDS ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-line-chart-line"></i> Sleep Duration Trends</h3>
+                        <div class="card-actions">
+                            <select id="durationChartType" class="chart-type-select">
+                                <option value="line">Line Chart</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="area">Area Chart</option>
+                            </select>
+                            <button class="btn btn-icon btn-sm" id="refreshDuration" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="durationTrendChart" width="1200" height="400"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #3b82f6;"></span>
+                            <span>Sleep Duration</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #10b981;"></span>
+                            <span>Recommended (7-9h)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 3: SLEEP QUALITY ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-star-line"></i> Sleep Quality Distribution</h3>
+                        <div class="card-actions">
+                            <select id="qualityChartType" class="chart-type-select">
+                                <option value="doughnut">Doughnut</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="polarArea">Polar Area</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="qualityChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="quality-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Most Common:</span>
+                            <span class="insight-value" id="mostCommonQuality">⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Best Quality:</span>
+                            <span class="insight-value" id="bestQuality">⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Avg Score:</span>
+                            <span class="insight-value" id="qualityScore">4.2/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 4: SLEEP VS NAP COMPARISON ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-pie-chart-line"></i> Sleep vs Naps</h3>
+                        <div class="card-actions">
+                            <select id="comparisonChartType" class="chart-type-select">
+                                <option value="doughnut">Doughnut</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="bar">Bar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sleepVsNapChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="comparison-stats">
+                        <div class="comparison-item">
+                            <span class="comparison-label">Sleep Entries:</span>
+                            <span class="comparison-value" id="compSleepEntries">0</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">Nap Entries:</span>
+                            <span class="comparison-value" id="compNapEntries">0</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label">Total Time:</span>
+                            <span class="comparison-value" id="compTotalTime">0h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 5: WEEKLY PATTERN HEATMAP ==================== -->
+                <div class="analytics-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-calendar-line"></i> Weekly Sleep Patterns</h3>
+                        <div class="card-actions">
+                            <select id="heatmapPeriod" class="chart-type-select">
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year" selected>This Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="heatmap-container" id="sleepHeatmap">
+                        <!-- Heatmap will be generated here -->
+                    </div>
+                    <div class="heatmap-legend">
+                        <span>Less Sleep</span>
+                        <div class="legend-scale">
+                            <div class="scale-item" style="background: #ebedf0;"></div>
+                            <div class="scale-item" style="background: #c6e48b;"></div>
+                            <div class="scale-item" style="background: #7bc96f;"></div>
+                            <div class="scale-item" style="background: #239a3b;"></div>
+                            <div class="scale-item" style="background: #196127;"></div>
+                        </div>
+                        <span>More Sleep</span>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 6: TIME-BASED ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-time-line"></i> Bedtime & Wake Time Patterns</h3>
+                        <div class="card-actions">
+                            <select id="timeChartType" class="chart-type-select">
+                                <option value="line">Line Chart</option>
+                                <option value="scatter">Scatter Plot</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="timePatternChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="time-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Avg Bedtime:</span>
+                            <span class="insight-value" id="avgBedtime">22:30</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Avg Wake Time:</span>
+                            <span class="insight-value" id="avgWakeTime">07:00</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Most Consistent:</span>
+                            <span class="insight-value" id="mostConsistentDay">Monday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 7: SLEEP EFFICIENCY ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-speed-line"></i> Sleep Efficiency Over Time</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="Info">
+                                <i class="ri-information-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="efficiencyChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="efficiency-info">
+                        <p><strong>Sleep Efficiency</strong> = (Sleep Time / Time in Bed) × 100</p>
+                        <div class="efficiency-ranges">
+                            <div class="range-item excellent">
+                                <span class="range-label">Excellent:</span>
+                                <span class="range-value">> 85%</span>
+                            </div>
+                            <div class="range-item good">
+                                <span class="range-label">Good:</span>
+                                <span class="range-value">75-85%</span>
+                            </div>
+                            <div class="range-item poor">
+                                <span class="range-label">Poor:</span>
+                                <span class="range-value">< 75%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 8: SLEEP RATINGS BREAKDOWN ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-bar-chart-grouped-line"></i> Sleep Ratings Breakdown</h3>
+                        <div class="card-actions">
+                            <select id="ratingsChartType" class="chart-type-select">
+                                <option value="bar">Bar Chart</option>
+                                <option value="radar">Radar Chart</option>
+                                <option value="line">Line Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ratingsChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="ratings-summary">
+                        <div class="rating-item">
+                            <span class="rating-label">Overall:</span>
+                            <span class="rating-value" id="ratingOverall">0</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-label">Comfort:</span>
+                            <span class="rating-value" id="ratingComfort">0</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-label">Restfulness:</span>
+                            <span class="rating-value" id="ratingRestfulness">0</span>
+                        </div>
+                        <div class="rating-item">
+                            <span class="rating-label">Energy:</span>
+                            <span class="rating-value" id="ratingEnergy">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 9: SLEEP FACTORS ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-file-list-3-line"></i> Sleep Factors Impact</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="refreshFactors" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="factorsChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="factors-list" id="factorsList">
+                        <!-- Dynamic factors list -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 10: NAP ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-zzz-line"></i> Nap Pattern Analysis</h3>
+                        <div class="card-actions">
+                            <select id="napChartType" class="chart-type-select">
+                                <option value="doughnut">Doughnut</option>
+                                <option value="bar">Bar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="napAnalysisChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="nap-stats">
+                        <div class="nap-stat-item">
+                            <span class="nap-stat-label">Total Naps:</span>
+                            <span class="nap-stat-value" id="totalNaps">0</span>
+                        </div>
+                        <div class="nap-stat-item">
+                            <span class="nap-stat-label">Avg Duration:</span>
+                            <span class="nap-stat-value" id="avgNapDuration">0m</span>
+                        </div>
+                        <div class="nap-stat-item">
+                            <span class="nap-stat-label">Most Common:</span>
+                            <span class="nap-stat-value" id="mostCommonNapType">Power Nap</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 11: DREAM JOURNAL INSIGHTS ==================== -->
+                <div class="analytics-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-foggy-line"></i> Dream Journal Insights</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="viewDreamJournal" title="View All Dreams">
+                                <i class="ri-external-link-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dream-insights-grid">
+                        <div class="dream-stat-card">
+                            <div class="dream-stat-icon"><i class="ri-book-line"></i></div>
+                            <div class="dream-stat-content">
+                                <div class="dream-stat-value" id="totalDreamsInsight">0</div>
+                                <div class="dream-stat-label">Dreams Logged</div>
+                            </div>
+                        </div>
+                        <div class="dream-stat-card">
+                            <div class="dream-stat-icon"><i class="ri-eye-line"></i></div>
+                            <div class="dream-stat-content">
+                                <div class="dream-stat-value" id="avgVividness">0</div>
+                                <div class="dream-stat-label">Avg Vividness</div>
+                            </div>
+                        </div>
+                        <div class="dream-stat-card">
+                            <div class="dream-stat-icon"><i class="ri-heart-line"></i></div>
+                            <div class="dream-stat-content">
+                                <div class="dream-stat-value" id="mostCommonEmotion">Happy</div>
+                                <div class="dream-stat-label">Common Emotion</div>
+                            </div>
+                        </div>
+                        <div class="dream-stat-card">
+                            <div class="dream-stat-icon"><i class="ri-palette-line"></i></div>
+                            <div class="dream-stat-content">
+                                <div class="dream-stat-value" id="mostCommonDreamType">Normal</div>
+                                <div class="dream-stat-label">Common Type</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dream-charts-row">
+                        <div class="dream-chart-item">
+                            <h4>Dream Types</h4>
+                            <canvas id="dreamTypesChart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="dream-chart-item">
+                            <h4>Dream Emotions</h4>
+                            <canvas id="dreamEmotionsChart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="dream-chart-item">
+                            <h4>Vividness Distribution</h4>
+                            <canvas id="dreamVividnessChart" width="300" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 12: ENVIRONMENT CONDITIONS ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-temp-hot-line"></i> Sleep Environment Analysis</h3>
+                        <div class="card-actions">
+                            <select id="environmentChartType" class="chart-type-select">
+                                <option value="line">Line Chart</option>
+                                <option value="bar">Bar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="environmentChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="environment-stats">
+                        <div class="env-stat">
+                            <i class="ri-temp-hot-line"></i>
+                            <span class="env-label">Avg Temperature:</span>
+                            <span class="env-value" id="envAvgTemp">0°C</span>
+                        </div>
+                        <div class="env-stat">
+                            <i class="ri-drop-line"></i>
+                            <span class="env-label">Avg Humidity:</span>
+                            <span class="env-value" id="envAvgHumidity">0%</span>
+                        </div>
+                        <div class="env-stat">
+                            <i class="ri-sun-line"></i>
+                            <span class="env-label">Avg Light Level:</span>
+                            <span class="env-value" id="envAvgLight">0%</span>
+                        </div>
+                        <div class="env-stat">
+                            <i class="ri-volume-up-line"></i>
+                            <span class="env-label">Avg Noise Level:</span>
+                            <span class="env-value" id="envAvgNoise">0dB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 13: DAY OF WEEK ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-calendar-week-line"></i> Sleep by Day of Week</h3>
+                        <div class="card-actions">
+                            <select id="dayOfWeekChartType" class="chart-type-select">
+                                <option value="bar">Bar Chart</option>
+                                <option value="radar">Radar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dayOfWeekChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="day-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Best Day:</span>
+                            <span class="insight-value" id="bestSleepDay">Sunday</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Worst Day:</span>
+                            <span class="insight-value" id="worstSleepDay">Monday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 14: MONTHLY COMPARISON ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-bar-chart-box-line"></i> Monthly Sleep Comparison</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="monthlyComparisonChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="monthly-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Best Month:</span>
+                            <span class="insight-value" id="bestMonth">July</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Improvement:</span>
+                            <span class="insight-value" id="monthlyImprovement">+15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 15: SLEEP DEBT TRACKER ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-hourglass-line"></i> Sleep Debt Analysis</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="Info">
+                                <i class="ri-information-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sleepDebtChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="debt-summary">
+                        <div class="debt-item">
+                            <span class="debt-label">Current Sleep Debt:</span>
+                            <span class="debt-value" id="currentDebt">0h</span>
+                        </div>
+                        <div class="debt-item">
+                            <span class="debt-label">Weekly Average:</span>
+                            <span class="debt-value" id="weeklyDebt">0h</span>
+                        </div>
+                        <div class="debt-item">
+                            <span class="debt-label">Status:</span>
+                            <span class="debt-value" id="debtStatus">Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 16: SLEEP CONSISTENCY ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-pulse-line"></i> Sleep Consistency Score</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="How it's calculated">
+                                <i class="ri-question-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="consistencyScoreChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="consistency-breakdown">
+                        <div class="consistency-item">
+                            <span class="consistency-label">Bedtime Consistency:</span>
+                            <div class="consistency-bar">
+                                <div class="consistency-fill" id="bedtimeConsistencyBar" style="width: 0%"></div>
+                            </div>
+                            <span class="consistency-value" id="bedtimeConsistency">0%</span>
+                        </div>
+                        <div class="consistency-item">
+                            <span class="consistency-label">Wake Time Consistency:</span>
+                            <div class="consistency-bar">
+                                <div class="consistency-fill" id="waketimeConsistencyBar" style="width: 0%"></div>
+                            </div>
+                            <span class="consistency-value" id="waketimeConsistency">0%</span>
+                        </div>
+                        <div class="consistency-item">
+                            <span class="consistency-label">Duration Consistency:</span>
+                            <div class="consistency-bar">
+                                <div class="consistency-fill" id="durationConsistencyBar" style="width: 0%"></div>
+                            </div>
+                            <span class="consistency-value" id="durationConsistency">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 17: RECOMMENDATIONS & INSIGHTS ==================== -->
+                <div class="analytics-card recommendations-card">
+                    <div class="card-header">
+                        <h3><i class="ri-lightbulb-line"></i> Personalized Insights & Recommendations</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="generateInsights" title="Generate New Insights">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="recommendations-grid" id="recommendationsGrid">
+                        <!-- Dynamic recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 18: ACHIEVEMENTS & MILESTONES ==================== -->
+                <div class="analytics-card achievements-card">
+                    <div class="card-header">
+                        <h3><i class="ri-trophy-line"></i> Achievements & Milestones</h3>
+                        <div class="card-actions">
+                            <span class="achievement-count" id="achievementCount">0/20</span>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Dynamic achievements will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 19: GOALS TRACKER ==================== -->
+                <div class="analytics-card goals-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-target-line"></i> Sleep Goals Progress</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-primary" id="addGoal">
+                                <i class="ri-add-line"></i>
+                                Add Goal
+                            </button>
+                        </div>
+                    </div>
+                    <div class="goals-grid" id="goalsGrid">
+                        <!-- Dynamic goals will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 20: CORRELATIONS & PATTERNS ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-links-line"></i> Sleep Quality Correlations</h3>
+                        <div class="card-actions">
+                            <select id="correlationMetric" class="chart-type-select">
+                                <option value="duration">Duration vs Quality</option>
+                                <option value="temperature">Temperature vs Quality</option>
+                                <option value="bedtime">Bedtime vs Quality</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="correlationChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="correlation-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Correlation:</span>
+                            <span class="insight-value" id="correlationValue">+0.75</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Strength:</span>
+                            <span class="insight-value" id="correlationStrength">Strong</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Goal Modal -->
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Sleep Goal</h3>
+                <button class="modal-close" id="closeGoalModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="goal-form">
+                    <div class="form-group">
+                        <label for="goalTitle">Goal Title</label>
+                        <input type="text" id="goalTitle" placeholder="e.g., Sleep 8 hours daily">
+                    </div>
+                    <div class="form-group">
+                        <label for="goalType">Goal Type</label>
+                        <select id="goalType">
+                            <option value="duration">Sleep Duration</option>
+                            <option value="quality">Sleep Quality</option>
+                            <option value="consistency">Sleep Consistency</option>
+                            <option value="streak">Tracking Streak</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalTarget">Target Value</label>
+                        <input type="number" id="goalTarget" placeholder="e.g., 8">
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDeadline">Deadline</label>
+                        <input type="date" id="goalDeadline">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelGoal">Cancel</button>
+                <button class="btn btn-primary" id="saveGoal">
+                    <i class="ri-save-line"></i>
+                    Save Goal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts</h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Navigation</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                            <span>New Entry</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>P</kbd>
+                            <span>Print Report</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Actions</h4>
+                        <div class="shortcut-item">
+                            <kbd>E</kbd>
+                            <span>Export Analytics</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>R</kbd>
+                            <span>Refresh Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>? </kbd>
+                            <span>Show Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close" id="closeSettingsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Settings content will be added here</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/utils/ChartFusionJS.js"></script>
+    <script src="js/sleep-overview.js"></script>
+
+</body>
+
+</html>

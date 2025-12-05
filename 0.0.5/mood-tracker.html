@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDash - Mood Tracker Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2? family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mood-tracker.css">
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-emotion-line"></i>
+                <span>MoodTracker</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="mood-tracker.html" class="nav-link active">Mood Tracker</a></li>
+                <li><a href="mood-entry.html" class="nav-link">New Entry</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button class="btn btn-icon" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+                    <i class="ri-keyboard-line"></i>
+                </button>
+                <button class="btn btn-icon" id="settings" title="Settings">
+                    <i class="ri-settings-4-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="mood-main">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="mood-header">
+                <div class="mood-title">
+                    <h1>Mood Tracker Dashboard</h1>
+                    <p>Monitor your emotional well-being, patterns, and overall mental health</p>
+                </div>
+                <div class="mood-controls">
+                    <div class="view-controls">
+                        <div class="view-toggle-group">
+                            <button class="view-btn active" data-view="grid" title="Grid View (G)">
+                                <i class="ri-grid-line"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" title="List View (L)">
+                                <i class="ri-list-check"></i>
+                            </button>
+                            <button class="view-btn" data-view="timeline" title="Timeline View (T)">
+                                <i class="ri-timeline-view"></i>
+                            </button>
+                            <button class="view-btn" data-view="calendar" title="Calendar View (C)">
+                                <i class="ri-calendar-view"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="action-controls">
+                        <button class="btn btn-icon" id="exportData" title="Export Data">
+                            <i class="ri-download-line"></i>
+                        </button>
+                        <button class="btn btn-icon" id="importData" title="Import Data">
+                            <i class="ri-upload-line"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="viewAnalytics">
+                            <i class="ri-bar-chart-line"></i>
+                            Analytics
+                        </button>
+                        <a href="mood-entry.html" class="btn btn-primary">
+                            <i class="ri-add-line"></i>
+                            New Entry
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mood-stats">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="ri-emotion-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalEntries">0</div>
+                        <div class="stat-label">Total Entries</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon average">
+                        <i class="ri-bar-chart-box-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgMoodScore">0</div>
+                        <div class="stat-label">Avg Mood Score</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon streak">
+                        <i class="ri-fire-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="currentStreak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon common">
+                        <i class="ri-emotion-happy-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="mostCommonMood">😊</div>
+                        <div class="stat-label">Common Mood</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon energy">
+                        <i class="ri-flashlight-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="avgEnergy">5. 0</div>
+                        <div class="stat-label">Avg Energy</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon images">
+                        <i class="ri-image-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalImages">0</div>
+                        <div class="stat-label">Photos Shared</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="entry-type-tabs">
+                <button class="type-tab active" data-type="all">
+                    <i class="ri-layout-grid-line"></i>
+                    All Entries
+                    <span class="tab-count" id="allCount">0</span>
+                </button>
+                <button class="type-tab" data-type="high">
+                    <i class="ri-emotion-happy-line"></i>
+                    High Mood
+                    <span class="tab-count" id="highCount">0</span>
+                </button>
+                <button class="type-tab" data-type="neutral">
+                    <i class="ri-emotion-normal-line"></i>
+                    Neutral
+                    <span class="tab-count" id="neutralCount">0</span>
+                </button>
+                <button class="type-tab" data-type="low">
+                    <i class="ri-emotion-unhappy-line"></i>
+                    Low Mood
+                    <span class="tab-count" id="lowCount">0</span>
+                </button>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="search-filters-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="searchInput" placeholder="Search entries...  (Ctrl+F)"
+                            class="search-input">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="ri-search-line"></i>
+                        </button>
+                        <button class="search-clear" id="searchClear" style="display: none;">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                    <button class="btn btn-icon" id="advancedSearchToggle" title="Advanced Filters">
+                        <i class="ri-filter-3-line"></i>
+                    </button>
+                </div>
+
+                <div class="advanced-search" id="advancedSearch" style="display: none;">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Date Range</label>
+                            <select id="dateRangeFilter" class="filter-select">
+                                <option value="">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Mood Type</label>
+                            <select id="moodTypeFilter" class="filter-select">
+                                <option value="">All Moods</option>
+                                <option value="ecstatic">🤩 Ecstatic (10)</option>
+                                <option value="joyful">😄 Joyful (9)</option>
+                                <option value="happy">😊 Happy (8)</option>
+                                <option value="content">😌 Content (7)</option>
+                                <option value="calm">😐 Calm (6)</option>
+                                <option value="neutral">😑 Neutral (5)</option>
+                                <option value="uneasy">😕 Uneasy (4)</option>
+                                <option value="sad">😢 Sad (3)</option>
+                                <option value="distressed">😰 Distressed (2)</option>
+                                <option value="miserable">😭 Miserable (1)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Mood Score Range</label>
+                            <select id="moodScoreFilter" class="filter-select">
+                                <option value="">Any Score</option>
+                                <option value="high">High (7-10)</option>
+                                <option value="neutral">Neutral (4-6)</option>
+                                <option value="low">Low (1-3)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Energy Level</label>
+                            <select id="energyFilter" class="filter-select">
+                                <option value="">Any Energy</option>
+                                <option value="high">High (7-10)</option>
+                                <option value="medium">Medium (4-6)</option>
+                                <option value="low">Low (1-3)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Stress Level</label>
+                            <select id="stressFilter" class="filter-select">
+                                <option value="">Any Stress</option>
+                                <option value="low">Low (1-3)</option>
+                                <option value="medium">Medium (4-6)</option>
+                                <option value="high">High (7-10)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Has Photos</label>
+                            <select id="photosFilter" class="filter-select">
+                                <option value="">Any</option>
+                                <option value="yes">With Photos</option>
+                                <option value="no">Without Photos</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Has Tags</label>
+                            <select id="tagsFilter" class="filter-select">
+                                <option value="">Any</option>
+                                <option value="yes">With Tags</option>
+                                <option value="no">Without Tags</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Factors</label>
+                            <select id="factorsFilter" class="filter-select">
+                                <option value="">All Factors</option>
+                                <option value="sleep">Sleep</option>
+                                <option value="exercise">Exercise</option>
+                                <option value="work">Work</option>
+                                <option value="relationships">Relationships</option>
+                                <option value="family">Family</option>
+                                <option value="health">Health</option>
+                                <option value="finances">Finances</option>
+                                <option value="social">Social</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Activities</label>
+                            <select id="activitiesFilter" class="filter-select">
+                                <option value="">All Activities</option>
+                                <option value="workout">Workout</option>
+                                <option value="meditation">Meditation</option>
+                                <option value="reading">Reading</option>
+                                <option value="socializing">Socializing</option>
+                                <option value="cooking">Cooking</option>
+                                <option value="gaming">Gaming</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Sort By</label>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="date-desc">Newest First</option>
+                                <option value="date-asc">Oldest First</option>
+                                <option value="mood-desc">Best Mood First</option>
+                                <option value="mood-asc">Worst Mood First</option>
+                                <option value="energy-desc">Highest Energy</option>
+                                <option value="energy-asc">Lowest Energy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="custom-date-range" id="customDateRange" style="display: none;">
+                        <div class="date-inputs">
+                            <input type="date" id="startDate" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="endDate" class="date-input">
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-secondary" id="clearFilters">
+                            <i class="ri-refresh-line"></i>
+                            Clear All
+                        </button>
+                        <button class="btn btn-primary" id="applyFilters">
+                            <i class="ri-check-line"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Info -->
+            <div class="results-info">
+                <div class="results-count">
+                    <span id="resultsCount">0 entries found</span>
+                    <span id="filterInfo"></span>
+                </div>
+                <div class="results-actions">
+                    <select id="entriesPerPage" class="entries-per-page">
+                        <option value="6">6 per page</option>
+                        <option value="12" selected>12 per page</option>
+                        <option value="24">24 per page</option>
+                        <option value="all">Show all</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Entries Content -->
+            <div class="mood-content">
+                <div class="entries-container" id="entriesContainer">
+                    <!-- Entries will be dynamically loaded here -->
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="ri-emotion-line"></i>
+                    </div>
+                    <h3>No mood entries found</h3>
+                    <p id="emptyStateMessage">Start tracking your mood by creating your first entry</p>
+                    <a href="mood-entry.html" class="btn btn-primary">
+                        <i class="ri-add-line"></i>
+                        Create First Entry
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <button class="pagination-btn" id="prevPage" disabled>
+                    <i class="ri-arrow-left-line"></i>
+                    Previous
+                </button>
+                <div class="pagination-info">
+                    <span id="pageInfo">Page 1 of 1</span>
+                </div>
+                <button class="pagination-btn" id="nextPage">
+                    Next
+                    <i class="ri-arrow-right-line"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Entry View Modal -->
+    <div class="modal" id="viewEntryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-emotion-line"></i>
+                    <span id="viewModalTitle">Mood Entry Details</span>
+                </h3>
+                <button class="modal-close" id="closeViewModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="view-entry-content" id="viewEntryContent">
+                    <!-- Dynamic content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeViewModalBtn">Close</button>
+                <button class="btn btn-primary" id="editFromViewBtn">
+                    <i class="ri-edit-line"></i>
+                    Edit Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-alert-line"></i>
+                    Confirm Deletion
+                </h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this entry?  This action cannot be undone.</p>
+                <div class="delete-entry-info" id="deleteEntryInfo">
+                    <!-- Entry preview will be shown here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete">
+                    <i class="ri-delete-bin-line"></i>
+                    Delete Entry
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-settings-4-line"></i>
+                    Dashboard Settings
+                </h3>
+                <button class="modal-close" id="closeSettingsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-content">
+                    
+                    <!-- Display Settings -->
+                    <div class="settings-section">
+                        <h4>
+                            <i class="ri-palette-line"></i>
+                            Display Settings
+                        </h4>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Mood-Based Card Colors</label>
+                                <p class="setting-description">Color entry cards based on mood level (green/yellow/red)</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="moodColorsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Show Full Details in Modal</label>
+                                <p class="setting-description">Display all information when viewing an entry</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="fullDetailsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Card Content Style</label>
+                                <p class="setting-description">Choose how much information to show on cards</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="cardContentStyle" class="setting-select">
+                                    <option value="full">Full Details</option>
+                                    <option value="compact">Compact View</option>
+                                    <option value="minimal">Minimal View</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Default View Mode</label>
+                                <p class="setting-description">Set your preferred view layout</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="defaultViewMode" class="setting-select">
+                                    <option value="grid">Grid View</option>
+                                    <option value="list">List View</option>
+                                    <option value="timeline">Timeline View</option>
+                                    <option value="calendar">Calendar View</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Settings -->
+                    <div class="settings-section">
+                        <h4>
+                            <i class="ri-bar-chart-box-line"></i>
+                            Statistics Display
+                        </h4>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Visible Stats</label>
+                                <p class="setting-description">Choose which stats to display (select 6)</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-selection-grid">
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="totalEntries" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-emotion-line"></i>
+                                    Total Entries
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="avgMoodScore" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-bar-chart-box-line"></i>
+                                    Avg Mood Score
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="currentStreak" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-fire-line"></i>
+                                    Current Streak
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="mostCommonMood" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-emotion-happy-line"></i>
+                                    Common Mood
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="avgEnergy" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-flashlight-line"></i>
+                                    Avg Energy
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="totalImages" checked disabled>
+                                <span class="checkbox-label">
+                                    <i class="ri-image-line"></i>
+                                    Total Images
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="weekAverage">
+                                <span class="checkbox-label">
+                                    <i class="ri-calendar-check-line"></i>
+                                    Week Average
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="bestDay">
+                                <span class="checkbox-label">
+                                    <i class="ri-trophy-line"></i>
+                                    Best Day
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="avgStress">
+                                <span class="checkbox-label">
+                                    <i class="ri-pulse-line"></i>
+                                    Avg Stress
+                                </span>
+                            </label>
+                            <label class="stat-checkbox-item">
+                                <input type="checkbox" name="visibleStats" value="consistency">
+                                <span class="checkbox-label">
+                                    <i class="ri-percent-line"></i>
+                                    Consistency
+                                </span>
+                            </label>
+                        </div>
+                        <p class="setting-note">Note: First 6 stats are always visible (cannot be unchecked)</p>
+                    </div>
+
+                    <!-- Tab Settings -->
+                    <div class="settings-section">
+                        <h4>
+                            <i class="ri-layout-grid-line"></i>
+                            Tab Navigation
+                        </h4>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Show Mood Range Tabs</label>
+                                <p class="setting-description">Display High/Neutral/Low mood filter tabs</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showMoodRangeTabs" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-section">
+                        <h4>
+                            <i class="ri-database-2-line"></i>
+                            Data Management
+                        </h4>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Default Entries Per Page</label>
+                                <p class="setting-description">Number of entries to show per page</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="defaultEntriesPerPage" class="setting-select">
+                                    <option value="6">6 entries</option>
+                                    <option value="12" selected>12 entries</option>
+                                    <option value="24">24 entries</option>
+                                    <option value="all">Show all</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label>Auto-Refresh Interval</label>
+                                <p class="setting-description">Automatically refresh dashboard data</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="autoRefreshInterval" class="setting-select">
+                                    <option value="0">Disabled</option>
+                                    <option value="30">Every 30 seconds</option>
+                                    <option value="60">Every 1 minute</option>
+                                    <option value="300">Every 5 minutes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reset Settings -->
+                    <div class="settings-section">
+                        <h4>
+                            <i class="ri-refresh-line"></i>
+                            Reset Settings
+                        </h4>
+                        
+                        <div class="setting-item">
+                            <button class="btn btn-secondary" id="resetSettings">
+                                <i class="ri-restart-line"></i>
+                                Reset to Default Settings
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveSettingsBtn">
+                    <i class="ri-save-line"></i>
+                    Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="ri-keyboard-line"></i>
+                    Keyboard Shortcuts
+                </h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Navigation</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                            <span>New Entry</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>A</kbd>
+                            <span>Analytics</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>Search & Filter</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>F</kbd>
+                            <span>Search</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>
+                            <span>Advanced Filters</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>R</kbd>
+                            <span>Clear Filters</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>View Controls</h4>
+                        <div class="shortcut-item">
+                            <kbd>G</kbd>
+                            <span>Grid View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>L</kbd>
+                            <span>List View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>T</kbd>
+                            <span>Timeline View</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>C</kbd>
+                            <span>Calendar View</span>
+                        </div>
+                    </div>
+
+                    <div class="shortcut-section">
+                        <h4>Actions</h4>
+                        <div class="shortcut-item">
+                            <kbd>E</kbd>
+                            <span>Export Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>I</kbd>
+                            <span>Import Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>S</kbd>
+                            <span>Settings</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>? </kbd>
+                            <span>Show Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="floating-actions">
+        <a href="mood-entry.html" class="floating-btn primary" title="New Mood Entry">
+            <i class="ri-add-line"></i>
+        </a>
+    </div>
+
+    <script type="module" src="js/common.js"></script>
+    <script src="js/mood-tracker.js"></script>
+
+</body>
+
+</html>

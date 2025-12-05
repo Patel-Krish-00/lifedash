@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Journey Analytics - LifeHub</title>
+    <meta name="description" content="Visual analytics and insights for your emotional healing journey">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/heartbreak-overview.css">
+</head>
+
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <i class="ri-heart-pulse-line"></i>
+                <span>LifeHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="heartbreak-tracker-dashboard.html" class="nav-link">Healing Tracker</a></li>
+                <li><a href="heartbreak-overview.html" class="nav-link active">Analytics</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+                <button class="btn btn-icon" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+                    <i class="ri-keyboard-line"></i>
+                </button>
+                <button class="btn btn-icon" id="settingsBtn" title="Settings">
+                    <i class="ri-settings-4-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="overview-main">
+        <div class="container">
+
+            <!-- ==================== PAGE HEADER ==================== -->
+            <div class="overview-header">
+                <div class="header-content">
+                    <h1>💙 Healing Journey Analytics</h1>
+                    <p>Comprehensive insights into your emotional healing progress and patterns</p>
+
+                    <!-- Quick Summary Stats -->
+                    <div class="quick-stats">
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickTotalEntries">0</span>
+                            <span class="stat-label">Total Entries</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickAvgPain">0</span>
+                            <span class="stat-label">Avg Pain Level</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickGoodDays">0</span>
+                            <span class="stat-label">Good Days</span>
+                        </div>
+                        <div class="quick-stat">
+                            <span class="stat-value" id="quickHealingScore">0</span>
+                            <span class="stat-label">Healing Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Time Range Filter -->
+                    <div class="time-filter-section">
+                        <label for="timeRange">Time Period:</label>
+                        <select id="timeRange" class="time-select">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 3 months</option>
+                            <option value="180">Last 6 months</option>
+                            <option value="365">Last year</option>
+                            <option value="all">All time</option>
+                            <option value="custom">Custom range</option>
+                        </select>
+                        <div class="custom-date-range" id="customDateRange" style="display: none;">
+                            <input type="date" id="startDate" class="date-input">
+                            <span>to</span>
+                            <input type="date" id="endDate" class="date-input">
+                            <button class="btn btn-secondary btn-sm" id="applyDateRange">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-icon" id="exportAnalytics" title="Export Analytics">
+                            <i class="ri-download-line"></i>
+                        </button>
+                        <button class="btn btn-icon" id="printReport" title="Print Report">
+                            <i class="ri-printer-line"></i>
+                        </button>
+                        <a href="heartbreak-tracker-dashboard.html" class="btn btn-secondary">
+                            <i class="ri-list-check"></i>
+                            View Entries
+                        </a>
+                        <a href="heartbreak-entry. html" class="btn btn-primary">
+                            <i class="ri-add-line"></i>
+                            New Entry
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ANALYTICS FILTERS ==================== -->
+            <div class="analytics-filters">
+                <div class="filter-section">
+                    <h3>Filter Analytics</h3>
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label>Pain Level Range</label>
+                            <select id="painLevelFilter" class="filter-select">
+                                <option value="">All Levels</option>
+                                <option value="1-3">Low (1-3)</option>
+                                <option value="4-6">Moderate (4-6)</option>
+                                <option value="7-10">High (7-10)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>With Breakthrough</label>
+                            <select id="breakthroughFilter" class="filter-select">
+                                <option value="">Any</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Trigger Category</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                                <option value="memories">Memories</option>
+                                <option value="social">Social Media</option>
+                                <option value="places">Places</option>
+                                <option value="people">People</option>
+                                <option value="items">Items</option>
+                                <option value="dates">Dates & Events</option>
+                            </select>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn btn-secondary btn-sm" id="clearFilters">
+                                <i class="ri-refresh-line"></i>
+                                Clear
+                            </button>
+                            <button class="btn btn-primary btn-sm" id="applyFilters">
+                                <i class="ri-check-line"></i>
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ANALYTICS GRID ==================== -->
+            <div class="analytics-grid">
+
+                <!-- ==================== SECTION 1: OVERVIEW STATS ==================== -->
+                <div class="analytics-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-heart-pulse-line"></i> Healing Journey Overview</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="refreshOverview" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overview-stats">
+                        <!-- Row 1: Basic Stats -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-primary">
+                                <div class="stat-icon"><i class="ri-file-list-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalEntries">0</div>
+                                    <div class="stat-label">Total Entries</div>
+                                    <div class="stat-subtitle">Healing logs</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-warning">
+                                <div class="stat-icon"><i class="ri-heart-pulse-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgPainLevel">0</div>
+                                    <div class="stat-label">Avg Pain Level</div>
+                                    <div class="stat-subtitle">Overall intensity</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-success">
+                                <div class="stat-icon"><i class="ri-sun-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="goodDays">0</div>
+                                    <div class="stat-label">Good Days</div>
+                                    <div class="stat-subtitle">Pain ≤ 4</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Pain Metrics -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-danger">
+                                <div class="stat-icon"><i class="ri-arrow-up-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="highestPain">0</div>
+                                    <div class="stat-label">Highest Pain</div>
+                                    <div class="stat-subtitle">Peak intensity</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-emerald">
+                                <div class="stat-icon"><i class="ri-arrow-down-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="lowestPain">0</div>
+                                    <div class="stat-label">Lowest Pain</div>
+                                    <div class="stat-subtitle">Best moment</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-rose">
+                                <div class="stat-icon"><i class="ri-cloud-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="difficultDays">0</div>
+                                    <div class="stat-label">Difficult Days</div>
+                                    <div class="stat-subtitle">Pain ≥ 7</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Streaks & Progress -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-fire">
+                                <div class="stat-icon"><i class="ri-fire-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="currentStreak">0</div>
+                                    <div class="stat-label">Current Streak</div>
+                                    <div class="stat-subtitle">Consecutive days</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-trophy">
+                                <div class="stat-icon"><i class="ri-trophy-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="longestStreak">0</div>
+                                    <div class="stat-label">Longest Streak</div>
+                                    <div class="stat-subtitle">Best record</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-amber">
+                                <div class="stat-icon"><i class="ri-lightbulb-flash-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="breakthroughs">0</div>
+                                    <div class="stat-label">Breakthroughs</div>
+                                    <div class="stat-subtitle">Moments of clarity</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Healing Progress -->
+                        <div class="stat-row">
+                            <div class="stat-item stat-healing">
+                                <div class="stat-icon"><i class="ri-heart-add-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="healingScore">0</div>
+                                    <div class="stat-label">Healing Score</div>
+                                    <div class="stat-subtitle">Out of 100</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-trend">
+                                <div class="stat-icon"><i class="ri-line-chart-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="progressTrend">Stable</div>
+                                    <div class="stat-label">Progress Trend</div>
+                                    <div class="stat-subtitle">Recent direction</div>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-recovery">
+                                <div class="stat-icon"><i class="ri-calendar-check-line"></i></div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="trackingDays">0</div>
+                                    <div class="stat-label">Days Tracked</div>
+                                    <div class="stat-subtitle">Unique days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 2: PAIN LEVEL TRENDS ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-line-chart-line"></i> Pain Level Over Time</h3>
+                        <div class="card-actions">
+                            <select id="painTrendChartType" class="chart-type-select">
+                                <option value="line">Line Chart</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="area">Area Chart</option>
+                            </select>
+                            <button class="btn btn-icon btn-sm" id="refreshPainTrend" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="painTrendChart" width="1200" height="400"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #ef4444;"></span>
+                            <span>Pain Intensity</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f59e0b;"></span>
+                            <span>7-Day Moving Average</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 3: PAIN DISTRIBUTION ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-pie-chart-line"></i> Pain Level Distribution</h3>
+                        <div class="card-actions">
+                            <select id="painDistChartType" class="chart-type-select">
+                                <option value="doughnut">Doughnut</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="bar">Bar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="painDistributionChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="distribution-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Most Common:</span>
+                            <span class="insight-value" id="mostCommonPain">Moderate</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Good Days %:</span>
+                            <span class="insight-value" id="goodDaysPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 4: EMOTIONS ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-emotion-line"></i> Emotions Breakdown</h3>
+                        <div class="card-actions">
+                            <select id="emotionsChartType" class="chart-type-select">
+                                <option value="doughnut">Doughnut</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="radar">Radar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emotionsChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="emotions-list" id="emotionsList">
+                        <!-- Dynamic emotions list -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 5: TRIGGERS ANALYSIS ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-flashlight-line"></i> Common Triggers</h3>
+                        <div class="card-actions">
+                            <select id="triggersChartType" class="chart-type-select">
+                                <option value="bar">Bar Chart</option>
+                                <option value="doughnut">Doughnut</option>
+                                <option value="radar">Radar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="triggersChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="triggers-summary" id="triggersSummary">
+                        <!-- Dynamic triggers summary -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 6: COPING STRATEGIES ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-shield-check-line"></i> Coping Strategies</h3>
+                        <div class="card-actions">
+                            <select id="copingChartType" class="chart-type-select">
+                                <option value="bar">Bar Chart</option>
+                                <option value="doughnut">Doughnut</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="copingChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="coping-effectiveness">
+                        <h4>Most Effective Strategies</h4>
+                        <div id="copingEffectiveness">
+                            <!-- Dynamic list -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 7: BREAKTHROUGH MOMENTS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-lightbulb-flash-line"></i> Breakthrough Timeline</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="View All">
+                                <i class="ri-external-link-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="breakthroughChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="breakthrough-stats">
+                        <div class="breakthrough-stat">
+                            <span class="stat-label">Total Breakthroughs:</span>
+                            <span class="stat-value" id="totalBreakthroughs">0</span>
+                        </div>
+                        <div class="breakthrough-stat">
+                            <span class="stat-label">This Month:</span>
+                            <span class="stat-value" id="monthlyBreakthroughs">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 8: WEEKLY PATTERN HEATMAP ==================== -->
+                <div class="analytics-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-calendar-line"></i> Weekly Healing Patterns</h3>
+                        <div class="card-actions">
+                            <select id="heatmapPeriod" class="chart-type-select">
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year" selected>This Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="heatmap-container" id="healingHeatmap">
+                        <!-- Heatmap will be generated here -->
+                    </div>
+                    <div class="heatmap-legend">
+                        <span>High Pain</span>
+                        <div class="legend-scale">
+                            <div class="scale-item" style="background: #fee2e2;"></div>
+                            <div class="scale-item" style="background: #fca5a5;"></div>
+                            <div class="scale-item" style="background: #f87171;"></div>
+                            <div class="scale-item" style="background: #ef4444;"></div>
+                            <div class="scale-item" style="background: #dc2626;"></div>
+                        </div>
+                        <span>Low Pain</span>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 9: DAY OF WEEK ANALYSIS ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-calendar-week-line"></i> Pain by Day of Week</h3>
+                        <div class="card-actions">
+                            <select id="dayOfWeekChartType" class="chart-type-select">
+                                <option value="bar">Bar Chart</option>
+                                <option value="radar">Radar Chart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dayOfWeekChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="day-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Hardest Day:</span>
+                            <span class="insight-value" id="hardestDay">Monday</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Best Day:</span>
+                            <span class="insight-value" id="bestDay">Sunday</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 10: MONTHLY COMPARISON ==================== -->
+                <div class="analytics-card chart-card">
+                    <div class="card-header">
+                        <h3><i class="ri-bar-chart-box-line"></i> Monthly Progress</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="Refresh">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="monthlyComparisonChart" width="500" height="400"></canvas>
+                    </div>
+                    <div class="monthly-insights">
+                        <div class="insight-item">
+                            <span class="insight-label">Best Month:</span>
+                            <span class="insight-value" id="bestMonth">Current</span>
+                        </div>
+                        <div class="insight-item">
+                            <span class="insight-label">Improvement:</span>
+                            <span class="insight-value" id="monthlyImprovement">+0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 11: HEALING PROGRESS SCORE ==================== -->
+                <div class="analytics-card chart-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-heart-add-line"></i> Healing Progress Score Over Time</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" title="Info">
+                                <i class="ri-information-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="healingScoreChart" width="1000" height="400"></canvas>
+                    </div>
+                    <div class="healing-score-info">
+                        <p><strong>Healing Score</strong> is calculated based on:</p>
+                        <ul>
+                            <li>Good days ratio (40%)</li>
+                            <li>Breakthrough moments (30%)</li>
+                            <li>Overall pain reduction (30%)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 12: RECOMMENDATIONS ==================== -->
+                <div class="analytics-card recommendations-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-lightbulb-line"></i> Personalized Insights & Recommendations</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-icon btn-sm" id="generateInsights" title="Generate New Insights">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="recommendations-grid" id="recommendationsGrid">
+                        <!-- Dynamic recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 13: ACHIEVEMENTS ==================== -->
+                <div class="analytics-card achievements-card full-width">
+                    <div class="card-header">
+                        <h3><i class="ri-trophy-line"></i> Healing Milestones & Achievements</h3>
+                        <div class="card-actions">
+                            <span class="achievement-count" id="achievementCount">0/15</span>
+                        </div>
+                    </div>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Dynamic achievements will be inserted here -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FLOATING ACTION BUTTON ==================== -->
+    <div class="floating-actions">
+        <button class="floating-btn" id="scrollToTop" title="Scroll to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal" id="shortcutsModal">
+        <div class="modal-overlay" id="shortcutsModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Navigation</h4>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                            <span>New Entry</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>D</kbd>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl</kbd> + <kbd>P</kbd>
+                            <span>Print Report</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Actions</h4>
+                        <div class="shortcut-item">
+                            <kbd>E</kbd>
+                            <span>Export Analytics</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>R</kbd>
+                            <span>Refresh Data</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>? </kbd>
+                            <span>Show Shortcuts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-overlay" id="settingsModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button class="modal-close" id="closeSettingsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Settings content will be added here</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script type="module" src="js/common.js"></script>
+    <script src="js/utils/ChartFusionJS.js"></script>
+    <script src="js/heartbreak-overview.js"></script>
+
+</body>
+
+</html>

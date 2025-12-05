@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Mood Entry - LifeDash</title>
+    <link href="https://fonts.googleapis.com/css2? family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mood-entry.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="ri-emotion-line"></i>
+                <span>MoodTracker</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="mood-tracker.html" class="nav-link">Mood Tracker</a></li>
+                <li><a href="mood-entry.html" class="nav-link active">New Entry</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon" id="autoFillBtn" title="Auto-fill from recent">
+                    <i class="ri-magic-line"></i>
+                </button>
+                <button class="btn btn-icon" id="templateBtn" title="Load Template">
+                    <i class="ri-file-list-line"></i>
+                </button>
+                <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                    <i class="ri-moon-line"></i>
+                </button>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="ri-menu-line"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="entry-main">
+        <div class="container">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>📝 How are you feeling?</h1>
+                <p>Track your mood and emotions in one simple form</p>
+                <div class="auto-save-indicator">
+                    <i class="ri-save-line"></i>
+                    <span id="autoSaveStatus">Auto-save enabled</span>
+                </div>
+            </div>
+
+            <!-- Entry Form -->
+            <form id="moodEntryForm" class="entry-form-single">
+
+                <!-- Section 1: Quick Info -->
+                <div class="form-section-card">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="ri-calendar-line"></i>
+                        </div>
+                        <div class="section-title">
+                            <h2>Quick Info</h2>
+                            <p>When and where</p>
+                        </div>
+                    </div>
+
+                    <div class="section-content">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="entryDate">
+                                    <i class="ri-calendar-line"></i>
+                                    Date
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="date" id="entryDate" name="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="entryTime">
+                                    <i class="ri-time-line"></i>
+                                    Time
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="time" id="entryTime" name="time" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="entryTitle">
+                                <i class="ri-text"></i>
+                                Entry Title (Optional)
+                            </label>
+                            <input type="text" id="entryTitle" name="title"
+                                placeholder="Give this entry a memorable title... ">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="ri-map-pin-line"></i>
+                                Location
+                            </label>
+                            <div class="location-input-group">
+                                <input type="text" id="locationInput" name="location" placeholder="Where are you?"
+                                    readonly>
+                                <button type="button" class="btn btn-secondary btn-sm" id="getLocationBtn">
+                                    <i class="ri-map-pin-add-line"></i>
+                                    Get Current
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" id="manualLocationBtn">
+                                    <i class="ri-edit-line"></i>
+                                    Manual
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>
+                                    <i class="ri-sun-cloudy-line"></i>
+                                    Weather
+                                </label>
+                                <div class="weather-selector">
+                                    <button type="button" class="weather-btn" data-weather="sunny" title="Sunny">
+                                        <i class="ri-sun-line"></i>
+                                    </button>
+                                    <button type="button" class="weather-btn" data-weather="cloudy" title="Cloudy">
+                                        <i class="ri-cloudy-line"></i>
+                                    </button>
+                                    <button type="button" class="weather-btn" data-weather="rainy" title="Rainy">
+                                        <i class="ri-rainy-line"></i>
+                                    </button>
+                                    <button type="button" class="weather-btn" data-weather="snowy" title="Snowy">
+                                        <i class="ri-snowy-line"></i>
+                                    </button>
+                                    <button type="button" class="weather-btn" data-weather="windy" title="Windy">
+                                        <i class="ri-windy-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="season">
+                                        <i class="ri-leaf-line"></i>
+                                        Season
+                                    </label>
+                                    <select id="season" name="season">
+                                        <option value="">Select Season</option>
+                                        <option value="spring">🌸 Spring</option>
+                                        <option value="summer">☀️ Summer</option>
+                                        <option value="fall">🍂 Fall</option>
+                                        <option value="autumn">🍁 Autumn</option>
+                                        <option value="winter">❄️ Winter</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="temperature">
+                                        <i class="ri-temp-hot-line"></i>
+                                        Temperature (°C)
+                                    </label>
+                                    <input type="number" id="temperature" name="temperature" placeholder="25" min="-50"
+                                        max="50">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Primary Mood -->
+                    <div class="form-section-card highlight-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-emotion-line"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>How are you feeling?</h2>
+                                <p>Select your primary mood <span class="required">*</span></p>
+                            </div>
+                        </div>
+
+                        <div class="section-content">
+                            <div class="mood-grid-compact">
+                                <button type="button" class="mood-card-compact" data-mood="ecstatic" data-value="10">
+                                    <span class="mood-emoji-large">🤩</span>
+                                    <span class="mood-name">Ecstatic</span>
+                                    <span class="mood-score-badge">10</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="joyful" data-value="9">
+                                    <span class="mood-emoji-large">😄</span>
+                                    <span class="mood-name">Joyful</span>
+                                    <span class="mood-score-badge">9</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="happy" data-value="8">
+                                    <span class="mood-emoji-large">😊</span>
+                                    <span class="mood-name">Happy</span>
+                                    <span class="mood-score-badge">8</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="content" data-value="7">
+                                    <span class="mood-emoji-large">😌</span>
+                                    <span class="mood-name">Content</span>
+                                    <span class="mood-score-badge">7</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="calm" data-value="6">
+                                    <span class="mood-emoji-large">😐</span>
+                                    <span class="mood-name">Calm</span>
+                                    <span class="mood-score-badge">6</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="neutral" data-value="5">
+                                    <span class="mood-emoji-large">😑</span>
+                                    <span class="mood-name">Neutral</span>
+                                    <span class="mood-score-badge">5</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="uneasy" data-value="4">
+                                    <span class="mood-emoji-large">😕</span>
+                                    <span class="mood-name">Uneasy</span>
+                                    <span class="mood-score-badge">4</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="sad" data-value="3">
+                                    <span class="mood-emoji-large">😢</span>
+                                    <span class="mood-name">Sad</span>
+                                    <span class="mood-score-badge">3</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="distressed" data-value="2">
+                                    <span class="mood-emoji-large">😰</span>
+                                    <span class="mood-name">Distressed</span>
+                                    <span class="mood-score-badge">2</span>
+                                </button>
+                                <button type="button" class="mood-card-compact" data-mood="miserable" data-value="1">
+                                    <span class="mood-emoji-large">😭</span>
+                                    <span class="mood-name">Miserable</span>
+                                    <span class="mood-score-badge">1</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Energy & Feelings -->
+                    <div class="form-section-card">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-flashlight-line"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>Energy & Feelings</h2>
+                                <p>Rate how you feel (1-10)</p>
+                            </div>
+                            <button type="button" class="section-toggle" data-section="energy">
+                                <i class="ri-arrow-up-s-line"></i>
+                            </button>
+                        </div>
+
+                        <div class="section-content collapsible" id="energySection">
+                            <!-- Energy -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-flashlight-line"></i>
+                                        Energy Level
+                                    </label>
+                                    <span class="slider-value-display" id="energyValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider energy-slider" id="energySlider" name="energy"
+                                    min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>😴 Exhausted</span>
+                                    <span>⚡ Energized</span>
+                                </div>
+                            </div>
+
+                            <!-- Stress -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-pulse-line"></i>
+                                        Stress Level
+                                    </label>
+                                    <span class="slider-value-display" id="stressValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider stress-slider" id="stressSlider" name="stress"
+                                    min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>😌 Relaxed</span>
+                                    <span>😰 Stressed</span>
+                                </div>
+                            </div>
+
+                            <!-- Anxiety -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-mental-health-line"></i>
+                                        Anxiety Level
+                                    </label>
+                                    <span class="slider-value-display" id="anxietyValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider anxiety-slider" id="anxietySlider"
+                                    name="anxiety" min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>😊 Calm</span>
+                                    <span>😱 Anxious</span>
+                                </div>
+                            </div>
+
+                            <!-- Productivity -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-focus-line"></i>
+                                        Productivity
+                                    </label>
+                                    <span class="slider-value-display" id="productivityValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider productivity-slider" id="productivitySlider"
+                                    name="productivity" min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>📉 Low</span>
+                                    <span>📈 High</span>
+                                </div>
+                            </div>
+
+                            <!-- Focus -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-focus-3-line"></i>
+                                        Focus & Concentration
+                                    </label>
+                                    <span class="slider-value-display" id="focusValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider focus-slider" id="focusSlider" name="focus"
+                                    min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>🌪️ Scattered</span>
+                                    <span>🎯 Focused</span>
+                                </div>
+                            </div>
+
+                            <!-- Social -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-group-line"></i>
+                                        Social Interaction
+                                    </label>
+                                    <span class="slider-value-display" id="socialValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider social-slider" id="socialSlider" name="social"
+                                    min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>🏝️ Isolated</span>
+                                    <span>🤗 Social</span>
+                                </div>
+                            </div>
+
+                            <!-- Motivation -->
+                            <div class="slider-container">
+                                <div class="slider-label-row">
+                                    <label>
+                                        <i class="ri-award-line"></i>
+                                        Motivation
+                                    </label>
+                                    <span class="slider-value-display" id="motivationValue">5</span>
+                                </div>
+                                <input type="range" class="level-slider motivation-slider" id="motivationSlider"
+                                    name="motivation" min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>😴 Low</span>
+                                    <span>🔥 High</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Contributing Factors -->
+                    <div class="form-section-card">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-bookmark-line"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>What influenced your mood?</h2>
+                                <p>Select all that apply</p>
+                            </div>
+                            <button type="button" class="section-toggle" data-section="factors">
+                                <i class="ri-arrow-up-s-line"></i>
+                            </button>
+                        </div>
+
+                        <div class="section-content collapsible" id="factorsSection">
+                            <div class="factors-grid-compact">
+                                <button type="button" class="factor-chip-compact" data-factor="sleep">
+                                    <i class="ri-moon-line"></i>
+                                    <span>Sleep</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="exercise">
+                                    <i class="ri-run-line"></i>
+                                    <span>Exercise</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="work">
+                                    <i class="ri-briefcase-line"></i>
+                                    <span>Work</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="relationships">
+                                    <i class="ri-heart-line"></i>
+                                    <span>Relationships</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="family">
+                                    <i class="ri-home-heart-line"></i>
+                                    <span>Family</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="health">
+                                    <i class="ri-heart-pulse-line"></i>
+                                    <span>Health</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="finances">
+                                    <i class="ri-money-dollar-circle-line"></i>
+                                    <span>Finances</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="social">
+                                    <i class="ri-group-line"></i>
+                                    <span>Social</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="hobbies">
+                                    <i class="ri-palette-line"></i>
+                                    <span>Hobbies</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="nutrition">
+                                    <i class="ri-restaurant-line"></i>
+                                    <span>Nutrition</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="hydration">
+                                    <i class="ri-drop-line"></i>
+                                    <span>Hydration</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="meditation">
+                                    <i class="ri-psychotherapy-line"></i>
+                                    <span>Meditation</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="weather">
+                                    <i class="ri-sun-line"></i>
+                                    <span>Weather</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="nature">
+                                    <i class="ri-leaf-line"></i>
+                                    <span>Nature</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="music">
+                                    <i class="ri-music-line"></i>
+                                    <span>Music</span>
+                                </button>
+                                <button type="button" class="factor-chip-compact" data-factor="learning">
+                                    <i class="ri-book-open-line"></i>
+                                    <span>Learning</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Activities -->
+                    <div class="form-section-card">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-list-check"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>Today's Activities</h2>
+                                <p>What did you do today?</p>
+                            </div>
+                            <button type="button" class="section-toggle" data-section="activities">
+                                <i class="ri-arrow-up-s-line"></i>
+                            </button>
+                        </div>
+
+                        <div class="section-content collapsible" id="activitiesSection">
+                            <div class="activities-grid-compact">
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="workout">
+                                    <span class="checkbox-icon"><i class="ri-basketball-line"></i></span>
+                                    <span class="checkbox-label">Workout</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="meditation">
+                                    <span class="checkbox-icon"><i class="ri-heart-pulse-line"></i></span>
+                                    <span class="checkbox-label">Meditation</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="reading">
+                                    <span class="checkbox-icon"><i class="ri-book-2-line"></i></span>
+                                    <span class="checkbox-label">Reading</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="socializing">
+                                    <span class="checkbox-icon"><i class="ri-user-smile-line"></i></span>
+                                    <span class="checkbox-label">Socializing</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="cooking">
+                                    <span class="checkbox-icon"><i class="ri-restaurant-2-line"></i></span>
+                                    <span class="checkbox-label">Cooking</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="gaming">
+                                    <span class="checkbox-icon"><i class="ri-gamepad-line"></i></span>
+                                    <span class="checkbox-label">Gaming</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="shopping">
+                                    <span class="checkbox-icon"><i class="ri-shopping-bag-line"></i></span>
+                                    <span class="checkbox-label">Shopping</span>
+                                </label>
+                                <label class="activity-checkbox-compact">
+                                    <input type="checkbox" name="activities" value="cleaning">
+                                    <span class="checkbox-icon"><i class="ri-broom-line"></i></span>
+                                    <span class="checkbox-label">Cleaning</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Health Metrics -->
+                    <div class="form-section-card">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-heart-line"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>Health & Wellness</h2>
+                                <p>Track your physical well-being</p>
+                            </div>
+                            <button type="button" class="section-toggle" data-section="health">
+                                <i class="ri-arrow-up-s-line"></i>
+                            </button>
+                        </div>
+
+                        <div class="section-content collapsible" id="healthSection">
+                            <!-- Sleep Quality -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="ri-zzz-line"></i>
+                                    Sleep Quality (Last Night)
+                                </label>
+                                <div class="rating-stars" id="sleepQualityRating">
+                                    <button type="button" class="star" data-value="1">
+                                        <i class="ri-star-line"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="2">
+                                        <i class="ri-star-line"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="3">
+                                        <i class="ri-star-line"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="4">
+                                        <i class="ri-star-line"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="5">
+                                        <i class="ri-star-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label for="sleepHours">
+                                        <i class="ri-moon-line"></i>
+                                        Hours Slept
+                                    </label>
+                                    <input type="number" id="sleepHours" name="sleepHours" placeholder="8" min="0"
+                                        max="24" step="0.5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="waterIntake">
+                                        <i class="ri-drop-line"></i>
+                                        Water (glasses)
+                                    </label>
+                                    <input type="number" id="waterIntake" name="waterIntake" placeholder="8" min="0"
+                                        max="20">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mealsCount">
+                                        <i class="ri-restaurant-line"></i>
+                                        Meals
+                                    </label>
+                                    <input type="number" id="mealsCount" name="mealsCount" placeholder="3" min="0"
+                                        max="10">
+                                </div>
+                            </div>
+
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label for="exerciseDuration">
+                                        <i class="ri-run-line"></i>
+                                        Exercise (min)
+                                    </label>
+                                    <input type="number" id="exerciseDuration" name="exerciseDuration" placeholder="30"
+                                        min="0" max="300">
+                                </div>
+                                <div class="form-group">
+                                    <label for="caffeine">
+                                        <i class="ri-cup-line"></i>
+                                        Caffeine (cups)
+                                    </label>
+                                    <input type="number" id="caffeine" name="caffeine" placeholder="2" min="0" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="screenTime">
+                                        <i class="ri-smartphone-line"></i>
+                                        Screen Time (hrs)
+                                    </label>
+                                    <input type="number" id="screenTime" name="screenTime" placeholder="4" min="0"
+                                        max="24" step="0.5">
+                                </div>
+                            </div>
+
+                            <!-- Symptoms -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="ri-stethoscope-line"></i>
+                                    Physical Symptoms (if any)
+                                </label>
+                                <div class="symptoms-chips">
+                                    <label class="symptom-chip">
+                                        <input type="checkbox" name="symptoms" value="headache">
+                                        <span>🤕 Headache</span>
+                                    </label>
+                                    <label class="symptom-chip">
+                                        <input type="checkbox" name="symptoms" value="fatigue">
+                                        <span>😪 Fatigue</span>
+                                    </label>
+                                    <label class="symptom-chip">
+                                        <input type="checkbox" name="symptoms" value="nausea">
+                                        <span>🤢 Nausea</span>
+                                    </label>
+                                    <label class="symptom-chip">
+                                        <input type="checkbox" name="symptoms" value="pain">
+                                        <span>💥 Pain</span>
+                                    </label>
+                                    <label class="symptom-chip">
+                                        <input type="checkbox" name="symptoms" value="none">
+                                        <span>✅ None</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7: Notes & Reflections -->
+                    <div class="form-section-card">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="ri-file-text-line"></i>
+                            </div>
+                            <div class="section-title">
+                                <h2>Notes & Reflections</h2>
+                                <p>Express your thoughts and feelings</p>
+                            </div>
+                        </div>
+
+                        <div class="section-content">
+                            <div class="form-group">
+                                <label for="moodNotes">What's on your mind?</label>
+                                <textarea id="moodNotes" name="notes" rows="5"
+                                    placeholder="Describe your feelings, thoughts, or what influenced your mood today..."></textarea>
+                                <div class="textarea-footer">
+                                    <div class="textarea-tools">
+                                        <button type="button" class="textarea-tool" id="voiceNoteBtn"
+                                            title="Voice Note">
+                                            <i class="ri-mic-line"></i>
+                                        </button>
+                                        <button type="button" class="textarea-tool" id="emojiPickerBtn"
+                                            title="Add Emoji">
+                                            <i class="ri-emotion-line"></i>
+                                        </button>
+                                    </div>
+                                    <span class="char-count">
+                                        <span id="charCount">0</span> / 1000
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gratitude">
+                                    <i class="ri-heart-3-line"></i>
+                                    Gratitude - What are you grateful for?
+                                </label>
+                                <textarea id="gratitude" name="gratitude" rows="3"
+                                    placeholder="List 3 things you're grateful for today..."></textarea>
+                            </div>
+
+                            <!-- Tags -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="ri-price-tag-3-line"></i>
+                                    Tags
+                                </label>
+                                <div class="tags-input-wrapper">
+                                    <div class="tags-container" id="tagsContainer">
+                                        <input type="text" id="tagInput" class="tag-input"
+                                            placeholder="Add tags (press Enter)">
+                                    </div>
+                                </div>
+                                <div class="suggested-tags">
+                                    <span class="suggested-label">Suggested:</span>
+                                    <button type="button" class="suggested-tag" data-tag="work">#work</button>
+                                    <button type="button" class="suggested-tag" data-tag="weekend">#weekend</button>
+                                    <button type="button" class="suggested-tag" data-tag="family">#family</button>
+                                    <button type="button" class="suggested-tag" data-tag="health">#health</button>
+                                </div>
+                            </div>
+
+                            <!-- Photos -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="ri-image-line"></i>
+                                    Photos (Optional)
+                                </label>
+                                <div class="photo-upload-compact">
+                                    <input type="file" id="photoUpload" name="photos" accept="image/*" multiple hidden>
+                                    <button type="button" class="upload-btn" id="uploadPhotoBtn">
+                                        <i class="ri-upload-cloud-line"></i>
+                                        <span>Upload Photos</span>
+                                    </button>
+                                    <div class="photos-preview" id="photosPreview"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Section -->
+                    <div class="form-actions-sticky">
+                        <div class="form-actions-content">
+                            <button type="button" class="btn btn-secondary" id="saveDraftBtn">
+                                <i class="ri-save-line"></i>
+                                Save Draft
+                            </button>
+                            <button type="button" class="btn btn-secondary"
+                                onclick="window.location.href='mood-tracker.html'">
+                                <i class="ri-close-line"></i>
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="ri-check-double-line"></i>
+                                Save Mood Entry
+                            </button>
+                        </div>
+                    </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="ri-checkbox-circle-line"></i>
+            </div>
+            <h3>Entry Saved Successfully!</h3>
+            <p>Your mood entry has been recorded. </p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="window.location.href='mood-entry.html'">
+                    Add Another Entry
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='mood-tracker.html'">
+                    View Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access FAB -->
+    <button class="fab-save" id="fabSave" title="Quick Save">
+        <i class="ri-save-line"></i>
+    </button>
+
+    <script type="module" src="js/common.js"></script>
+    <script src="js/mood-entry.js"></script>
+</body>
+
+</html>

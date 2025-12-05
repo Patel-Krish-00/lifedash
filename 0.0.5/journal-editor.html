@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Editor - LifeHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/journal-editor.css">
+</head>
+
+<body>
+    <header class="editor-header">
+        <div class="header-left">
+            <a href="journal.html" class="back-btn">
+                <i class="ri-arrow-left-line"></i>
+                Back to Journal
+            </a>
+            <div class="entry-info">
+                <input type="text" id="entryTitle" placeholder="Entry title..." class="title-input">
+                <div class="entry-meta">
+                    <span class="save-status" id="saveStatus">Saved</span>
+                    <span class="word-count" id="wordCount">0 words</span>
+                    <span class="char-count" id="charCount">0 characters</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="mood-selector">
+                <label>Today's Mood:</label>
+                <div class="mood-options">
+                    <button class="mood-btn" data-mood="😭" title="Crying">😭</button>
+                    <button class="mood-btn" data-mood="😢" title="Sad">😢</button>
+                    <button class="mood-btn" data-mood="😡" title="Frustrated">😡</button>
+                    <button class="mood-btn" data-mood="😤" title="Angry">😤</button>
+                    <button class="mood-btn" data-mood="😰" title="Anxious">😰</button>
+                    <button class="mood-btn" data-mood="😱" title="Shocked">😱</button>
+                    <button class="mood-btn" data-mood="🥺" title="Vulnerable">🥺</button>
+                    <button class="mood-btn" data-mood="😴" title="Tired">😴</button>
+                    <button class="mood-btn" data-mood="🤔" title="Thoughtful">🤔</button>
+                    <button class="mood-btn" data-mood="😌" title="Peaceful">😌</button>
+                    <button class="mood-btn" data-mood="😇" title="Grateful">😇</button>
+                    <button class="mood-btn" data-mood="😎" title="Confident">😎</button>
+                    <button class="mood-btn" data-mood="😊" title="Happy">😊</button>
+                    <button class="mood-btn" data-mood="😍" title="Excited">😍</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="btn btn-icon" id="voiceInput" title="Voice input">
+                <i class="ri-mic-line"></i>
+            </button>
+            <button class="btn btn-icon" id="fullscreenToggle" title="Fullscreen">
+                <i class="ri-fullscreen-line"></i>
+            </button>
+            <button class="btn btn-icon" id="themeToggle" title="Toggle theme">
+                <i class="ri-moon-line"></i>
+            </button>
+            <button class="btn btn-icon" id="versionHistory" title="Version history">
+                <i class="ri-history-line"></i>
+            </button>
+
+            <button class="btn btn-secondary" id="saveEntry">
+                <i class="ri-save-line"></i>
+                Save
+            </button>
+            <button class="btn btn-primary" id="publishEntry">
+                <i class="ri-send-plane-line"></i>
+                Publish
+            </button>
+        </div>
+    </header>
+
+
+
+    <div class="editor-container">
+        <div class="editor-sidebar" id="editorSidebar">
+            <div class="sidebar-section">
+                <h3>Entry Details</h3>
+                <div class="date-selector">
+                    <label>Entry Date:</label>
+                    <input type="date" id="entryDate">
+                </div>
+                <div class="category-selector">
+                    <select id="categorySelect">
+                        <option value="">Select category</option>
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="travel">Travel</option>
+                        <option value="goals">Goals</option>
+                        <option value="gratitude">Gratitude</option>
+                        <option value="dreams">Dreams</option>
+                        <option value="wellness">Wellness</option>
+                        <option value="learning">Learning</option>
+                        <option value="creative">Creative</option>
+                        <option value="relationships">Relationships</option>
+                    </select>
+                </div>
+                <div class="tags-input">
+                    <input type="text" id="tagsInput" placeholder="Add tags (press Enter)">
+                    <div class="tags-list" id="tagsList"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Privacy Settings</h3>
+                <div class="privacy-options">
+                    <label class="radio-label">
+                        <input type="radio" name="privacy" value="private" checked>
+                        <span class="radio-custom"></span>
+                        Private
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="privacy" value="public">
+                        <span class="radio-custom"></span>
+                        Public
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="privacy" value="shared">
+                        <span class="radio-custom"></span>
+                        Shared
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Image Collections</h3>
+                <div class="image-collections">
+                    <div class="collection-header">
+                        <span>Uploaded Images (<span id="imageCount">0</span>)</span>
+                        <div class="collection-actions">
+                            <button class="btn-icon" id="refreshImages" title="Refresh images">
+                                <i class="ri-refresh-line"></i>
+                            </button>
+                            <button class="btn-icon" id="clearAllImages" title="Clear all images">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="collection-grid" id="imageCollections">
+                        <!-- Images will be dynamically added here -->
+                    </div>
+                    <div class="collection-empty" id="collectionEmpty">
+                        <i class="ri-image-line"></i>
+                        <p>No images uploaded yet</p>
+                        <p class="empty-hint">Upload images using the image insert tool</p>
+                    </div>
+                    <div class="collection-stats" id="collectionStats">
+                        <!-- Stats will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button class="action-btn" id="insertDate">
+                        <i class="ri-calendar-line"></i>
+                        Insert Date
+                    </button>
+                    <button class="action-btn" id="insertTime">
+                        <i class="ri-time-line"></i>
+                        Insert Time
+                    </button>
+                    <button class="action-btn" id="insertLocation">
+                        <i class="ri-map-pin-line"></i>
+                        Add Location
+                    </button>
+                    <button class="action-btn" id="insertWeather">
+                        <i class="ri-sun-line"></i>
+                        Add Weather
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Advanced Templates</h3>
+                <div class="template-list" id="templateList">
+                    <!-- Buttons will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-main">
+            <div class="toolbar" id="toolbar">
+                <div class="toolbar-group">
+                    <button class="tool-btn" data-command="undo" title="Undo">
+                        <i class="ri-arrow-go-back-line"></i>
+                    </button>
+                    <button class="tool-btn" data-command="redo" title="Redo">
+                        <i class="ri-arrow-go-forward-line"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <div class="format-buttons">
+                        <button class="format-btn" data-format="p" title="Paragraph">P</button>
+                        <button class="format-btn" data-format="h1" title="Heading 1">H1</button>
+                        <button class="format-btn" data-format="h2" title="Heading 2">H2</button>
+                        <button class="format-btn" data-format="h3" title="Heading 3">H3</button>
+                        <button class="format-btn" data-format="h4" title="Heading 4">H4</button>
+                        <button class="format-btn" data-format="blockquote" title="Quote">Q</button>
+                    </div>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" data-command="bold" title="Bold">
+                        <i class="ri-bold"></i>
+                    </button>
+                    <button class="tool-btn" data-command="italic" title="Italic">
+                        <i class="ri-italic"></i>
+                    </button>
+                    <button class="tool-btn" data-command="underline" title="Underline">
+                        <i class="ri-underline"></i>
+                    </button>
+                    <button class="tool-btn" data-command="strikeThrough" title="Strikethrough">
+                        <i class="ri-strikethrough"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" data-command="insertUnorderedList" title="Bullet list">
+                        <i class="ri-list-unordered"></i>
+                    </button>
+                    <button class="tool-btn" data-command="insertOrderedList" title="Numbered list">
+                        <i class="ri-list-ordered"></i>
+                    </button>
+                    <button class="tool-btn" data-command="outdent" title="Decrease indent">
+                        <i class="ri-indent-decrease"></i>
+                    </button>
+                    <button class="tool-btn" data-command="indent" title="Increase indent">
+                        <i class="ri-indent-increase"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" data-command="justifyLeft" title="Align left">
+                        <i class="ri-align-left"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyCenter" title="Align center">
+                        <i class="ri-align-center"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyRight" title="Align right">
+                        <i class="ri-align-right"></i>
+                    </button>
+                    <button class="tool-btn" data-command="justifyFull" title="Justify">
+                        <i class="ri-align-justify"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="insertImage" title="Insert image">
+                        <i class="ri-image-line"></i>
+                    </button>
+                    <button class="tool-btn" id="insertLink" title="Insert link">
+                        <i class="ri-link"></i>
+                    </button>
+                    <button class="tool-btn" id="insertTable" title="Insert table">
+                        <i class="ri-table-line"></i>
+                    </button>
+                    <button class="tool-btn" id="insertEmoji" title="Insert emoji">
+                        <i class="ri-emotion-line"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <input type="color" id="textColor" title="Text color" class="color-picker">
+                    <input type="color" id="backgroundColor" title="Background color" class="color-picker">
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="toggleSidebar" title="Toggle sidebar">
+                        <i class="ri-sidebar-unfold-line"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="createTemplateBtn" title="Save as Template">
+                        <i class="ri-file-add-line"></i>
+                    </button>
+                    <button class="tool-btn" id="openManageTemplatesModal" style="float:right">
+                        <i class="ri-settings-3-line"></i>
+                    </button>
+                    <button class="tool-btn" id="openInsertHtmlModal">
+                        <i class="ri-code-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-content">
+                <div class="editor-area" id="editorArea" contenteditable="true"
+                    data-placeholder="Start writing your journal entry...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="floating-actions">
+        <!-- New Journal -->
+        <!-- # add settings and keybord shortcuts -->
+        <button class="floating-btn primary" id="newJournalEntry" title="New Journal">
+            <i class="ri-booklet-line"></i>
+        </button>
+        <button class="floating-btn" id="keyboardShortcuts" title="Keyboard shortcuts (?)">
+            <i class="ri-keyboard-line"></i>
+        </button>
+        <button class="floating-btn" id="settings" title="settings">
+            <i class="ri-settings-4-line"></i>
+        </button>
+        <a href="journal-editor.html" class="floating-btn secondary">
+            <i class="ri-add-line"></i>
+        </a>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="voiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Voice Input</h3>
+                <button class="modal-close" id="closeVoiceModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="voice-interface">
+                    <div class="voice-status" id="voiceStatus">
+                        <div class="voice-animation">
+                            <div class="voice-wave"></div>
+                            <div class="voice-wave"></div>
+                            <div class="voice-wave"></div>
+                        </div>
+                        <p>Click the microphone to start recording</p>
+                    </div>
+                    <div class="voice-controls">
+                        <button class="btn btn-primary" id="startRecording">
+                            <i class="ri-mic-line"></i>
+                            Start Recording
+                        </button>
+                        <button class="btn btn-secondary" id="stopRecording" disabled>
+                            <i class="ri-stop-line"></i>
+                            Stop Recording
+                        </button>
+                    </div>
+                    <div class="voice-transcript" id="voiceTranscript"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelVoice">Cancel</button>
+                <button class="btn btn-primary" id="insertVoiceText">Insert Text</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="shortcutsModal">
+
+
+
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keyboard Shortcuts</h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-section">
+                        <h4>Templates/Insert/Save (editor focus)</h4>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>1..9</kbd><span>Load Nth
+                                Template</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>S</kbd><span>Save Entry</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd><span>Insert
+                                Date</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd><span>Insert
+                                Time</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd><span>Insert
+                                Location</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd><span>Insert
+                                Weather</span></div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Favorite Emojis</h4>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>1..0</kbd><span>Insert favorite emoji</span>
+                        </div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Mood Selection</h4>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1..8</kbd><span>Select
+                                Mood</span></div>
+                    </div>
+                    <div class="shortcut-section">
+                        <h4>Modals/Navigation</h4>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd><span>Manage
+                                Templates Modal</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd><span>Settings
+                                Modal</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd><span>Show Keyboard
+                                Shortcuts</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd><span>Emoji
+                                Picker</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd><span>Version
+                                History</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd><span>Toggle
+                                Sidebar</span></div>
+                        <div class="shortcut-item"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd><span>Toggle
+                                Fullscreen</span></div>
+                        <div class="shortcut-item"><kbd>Esc</kbd><span>Close Modal</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>settings</h3>
+                <button class="modal-close" id="closeShortcutsModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                settings body
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="versionModal">
+        <div class="modal-content version-modal-content">
+            <div class="modal-header">
+                <h3>Version History</h3>
+                <div class="version-header-actions">
+                    <button class="btn-icon" id="refreshVersions" title="Refresh versions">
+                        <i class="ri-refresh-line"></i>
+                    </button>
+                    <button class="btn-icon" id="exportVersions" title="Export history">
+                        <i class="ri-download-line"></i>
+                    </button>
+                    <button class="btn-icon" id="clearOldVersions" title="Clear old versions">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </div>
+                <button class="modal-close" id="closeVersionModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+
+            <div class="version-filters">
+                <input type="text" id="versionSearch" placeholder="Search in versions..." class="version-search">
+                <select id="versionSortBy" class="version-sort">
+                    <option value="date-desc">Newest First</option>
+                    <option value="date-asc">Oldest First</option>
+                    <option value="title">By Title</option>
+                </select>
+                <div class="version-stats-summary">
+                    <span id="versionCount">0 versions</span>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="version-list" id="versionList">
+                    <!-- Version items will be loaded here -->
+                </div>
+                <div class="version-empty" id="versionEmpty">
+                    <i class="ri-history-line"></i>
+                    <p>No version history available</p>
+                    <p class="empty-hint">Versions are automatically created when you save</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Version Details/Compare Modal -->
+    <div class="modal" id="versionDetailsModal">
+        <div class="modal-content version-details-content">
+            <div class="modal-header">
+                <h3>Version Details</h3>
+                <button class="modal-close" id="closeVersionDetails">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="version-details-container" id="versionDetailsContainer">
+                    <!-- Version details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeVersionDetailsBtn">Close</button>
+                <button class="btn btn-primary" id="restoreVersionFromDetails">Restore This Version</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Version Modal -->
+    <div class="modal" id="confirmDeleteVersionModal">
+        <div class="modal-content" style="max-width: 420px">
+            <div class="modal-header">
+                <h3>Delete Version</h3>
+                <button class="modal-close" id="closeConfirmDeleteVersion">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteVersionMessage">Are you sure you want to delete this version? This action cannot be undone.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDeleteVersion">Cancel</button>
+                <button class="btn btn-primary" id="confirmDeleteVersionBtn"
+                    style="background: #dc2626;">Delete</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Image</h3>
+                <button class="modal-close" id="closeImageModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs for Upload/URL -->
+                <div class="upload-tabs">
+                    <button class="tab-btn active" data-tab="upload">Upload</button>
+                    <button class="tab-btn" data-tab="url">From URL</button>
+                </div>
+                <!-- Upload Tab Content -->
+                <div class="tab-content active" id="uploadTab">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="ri-upload-cloud-line"></i>
+                        </div>
+                        <p>Drag and drop images here or click to browse</p>
+                        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+                        <button class="btn btn-secondary" id="browseImages">Browse Images</button>
+                    </div>
+                    <div class="upload-preview" id="uploadPreview"></div>
+                </div>
+                <!-- URL Tab Content -->
+                <div class="tab-content" id="urlTab">
+                    <input type="url" id="imageUrl" placeholder="Enter image URL" class="url-input">
+                    <div class="url-preview" id="urlPreview"></div>
+                </div>
+                <!-- Size Options -->
+                <div class="image-size-options">
+                    <button class="size-btn" data-size="small">Small</button>
+                    <button class="size-btn active" data-size="medium">Medium</button>
+                    <button class="size-btn" data-size="large">Large</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelImage">Cancel</button>
+                <button class="btn btn-primary" id="insertImageBtn">Insert Image</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="tableModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Table</h3>
+                <button class="modal-close" id="closeTableModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Select Size</h4>
+                    <div class="table-grid-selector" id="tableGridSelector"></div>
+                    <div class="table-grid-info">
+                        <span id="selectedGridInfo">0 x 0</span>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Customize Table</h4>
+                    <div class="table-config">
+                        <div class="input-group">
+                            <label for="tableRows">Rows</label>
+                            <input type="number" id="tableRows" value="3" min="1" max="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="tableCols">Columns</label>
+                            <input type="number" id="tableCols" value="3" min="1" max="10">
+                        </div>
+                        <div class="input-group">
+                            <label for="tableStyle">Table Style</label>
+                            <select id="tableStyle">
+                                <option value="default">Default</option>
+                                <option value="striped">Striped</option>
+                                <option value="bordered">Bordered</option>
+                                <option value="minimal">Minimal</option>
+                                <option value="modern">Modern</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tableHeader">Header Row</label>
+                            <select id="tableHeader">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="tableWidth">Width</label>
+                            <select id="tableWidth">
+                                <option value="100%">Full Width</option>
+                                <option value="auto">Auto</option>
+                                <option value="75%">75%</option>
+                                <option value="50%">50%</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="cellPadding">Cell Padding</label>
+                            <select id="cellPadding">
+                                <option value="4px">Small</option>
+                                <option value="8px" selected>Medium</option>
+                                <option value="12px">Large</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="textAlign">Text Align</label>
+                            <select id="textAlign">
+                                <option value="left" selected>Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="borderColor">Border Color</label>
+                            <input type="color" id="borderColor" value="#e5e7eb">
+                        </div>
+                        <div class="input-group">
+                            <label for="headerBg">Header Background</label>
+                            <input type="color" id="headerBg" value="#f9fafb">
+                        </div>
+                        <div class="input-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="hoverEffect" checked>
+                                <span>Row Hover Effect</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h4>Preview</h4>
+                    <div class="table-preview" id="tablePreview"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelTable">Cancel</button>
+                <button class="btn btn-primary" id="insertTableBtn">Insert Table</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="linkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Insert Link</h3>
+                <button class="modal-close" id="closeLinkModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="link-config">
+                    <div class="input-group">
+                        <label for="linkText">Link Text</label>
+                        <input type="text" id="linkText" placeholder="Enter link text">
+                    </div>
+                    <div class="input-group">
+                        <label for="linkUrl">URL</label>
+                        <input type="url" id="linkUrl" placeholder="https://example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="linkTitle">Title (tooltip)</label>
+                        <input type="text" id="linkTitle" placeholder="Optional tooltip text">
+                    </div>
+                    <div class="input-group">
+                        <label for="linkTarget">Target</label>
+                        <select id="linkTarget">
+                            <option value="_blank">New window/tab</option>
+                            <option value="_self">Same window</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="linkColor">Link Color</label>
+                        <input type="color" id="linkColor" value="#6366f1">
+                    </div>
+                    <div class="input-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="linkUnderline" checked>
+                            <span>Underline</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" id="linkBold">
+                            <span>Bold</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="link-preview" id="linkPreview">
+                    <!-- Live preview will appear here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelLink">Cancel</button>
+                <button class="btn btn-primary" id="insertLinkBtn">Insert Link</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="createTemplateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Save as Template</h3>
+                <button class="modal-close" id="closeCreateTemplateModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="templateName">Template Name</label>
+                    <input type="text" id="templateName" placeholder="Give your template a name" required>
+                </div>
+                <div class="input-group">
+                    <label for="templateDescription">Description</label>
+                    <textarea id="templateDescription" rows="2"
+                        placeholder="What does this template capture?"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="templateIcon">Icon <span style="color:#aaa">(emoji or short text)</span></label>
+                    <input type="text" id="templateIcon" maxlength="2" placeholder="e.g. 📝">
+                </div>
+                <div class="input-group">
+                    <label for="templateCategory">Category</label>
+                    <select id="templateCategory">
+                        <option value="">(optional)</option>
+                        <option value="mindfulness">Mindfulness</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="creative">Creative</option>
+                        <option value="wellness">Wellness</option>
+                        <option value="learning">Learning</option>
+                        <option value="relationships">Relationships</option>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="gratitude">Gratitude</option>
+                        <option value="goals">Goals</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Preview of what will be saved:</label>
+                    <div id="templateContentPreview"
+                        style="background:#f8fafc;border: 1px solid #e5e7eb;padding:1em;min-height:50px;border-radius:8px;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelCreateTemplate">Cancel</button>
+                <button class="btn btn-primary" id="saveTemplateBtn">Save Template</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="manageTemplatesModal">
+        <div class="modal-content" style="max-width:700px">
+            <div class="modal-header">
+                <h3>Manage Templates</h3>
+                <button class="modal-close" id="closeManageTemplatesModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="template-stats-section">
+                    <div>
+                        <strong>Total Templates:</strong> <span id="tmplt-total-count">0</span>
+                    </div>
+                    <div>
+                        <strong>Total Size:</strong> <span id="tmplt-total-size">0 KB</span>
+                    </div>
+                    <div>
+                        <strong>Avg. Size:</strong> <span id="tmplt-avg-size">0 KB</span>
+                    </div>
+                    <div>
+                        <strong>Most Used Template:</strong> <span id="tmplt-most-used">-</span>
+                    </div>
+                    <div>
+                        <strong>Least Used Template:</strong> <span id="tmplt-least-used">-</span>
+                    </div>
+                </div>
+                <hr style="margin:18px 0">
+                <div class="template-list-section" id="manageTemplateList">
+                    <!-- Each template row added dynamically -->
+                    <!-- Example:
+        <div class="manage-template-row">
+          <div><span class="template-icon">🧘</span> Mindfulness & Reflection</div>
+          <div>
+            <span>Size: 10 KB</span> ·
+            <span>Used: 7 times</span> ·
+            <button class="btn-icon del-btn" data-id="xxx" title="Delete"><i class="ri-delete-bin-6-line"></i></button>
+            <button class="btn-icon hide-btn" data-id="xxx" title="Hide"><i class="ri-eye-off-line"></i></button>
+          </div>
+        </div>
+        -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmDeleteTemplateModal">
+        <div class="modal-content" style="max-width:380px">
+            <div class="modal-header">
+                <h3>Delete Template</h3>
+                <button class="modal-close" id="closeConfirmDeleteTemplateModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <span id="deleteTemplateDesc">Are you sure you want to delete this template? This action cannot be
+                        undone.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDeleteTemplateBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmDeleteTemplateBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="insertHtmlToPageModal">
+        <div class="modal-content" style="max-width:600px">
+            <div class="modal-header">
+                <h3>Insert HTML Snippet</h3>
+                <button class="modal-close" id="closeInsertHtmlModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="htmlSnippet">HTML Code</label>
+                    <textarea id="htmlSnippet" rows="8" placeholder="Paste your HTML snippet here..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="insertHtmlPreview">Preview</label>
+                    <div id="insertHtmlPreview"
+                        style="background:#f8fafc;border: 1px solid #e5e7eb;padding:1em;min-height:100px;border-radius:8px;">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <button id="insertHtmlSnippetBtn">Insert HTML</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="emoji-window" id="emojiWindow" style="display:none;">
+        <div class="emoji-header" id="emojiHeader">
+            <span>😀 Emoji Picker</span>
+            <div class="emoji-header-actions">
+                <button id="emojiMinimize" title="Minimize"><i class="ri-subtract-line"></i></button>
+                <button id="emojiClose" title="Close"><i class="ri-close-line"></i></button>
+            </div>
+        </div>
+        <div class="emoji-body">
+            <div class="emoji-search-cat">
+                <input type="text" id="emojiSearch" placeholder="Search emoji..." autocomplete="off">
+                <div class="emoji-category-tabs" id="emojiCategoryTabs"></div>
+            </div>
+            <div class="emoji-picker" id="emojiPicker"></div>
+            <div class="emoji-selected-list" id="emojiSelectedList" style="margin-top:10px;"></div>
+        </div>
+        <div class="emoji-footer">
+            <button class="btn btn-secondary" id="emojiClearSelected">Clear</button>
+            <button class="btn btn-primary" id="emojiInsertSelected" disabled>Insert Emojis</button>
+        </div>
+    </div>
+
+
+    <!-- Image Editor Modal -->
+    <div class="image-editor-overlay" id="imageEditorModal">
+        <div class="image-editor-container">
+            <div class="image-editor-header">
+                <h3>Edit Image</h3>
+                <button class="modal-close" id="closeImageEditor">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="image-editor-body">
+                <div class="image-editor-preview">
+                    <img id="editableImage" src="" alt="Editable Image">
+                </div>
+                <div class="image-editor-controls">
+                    <div class="control-group">
+                        <h4>Size & Dimensions</h4>
+                        <div class="size-controls">
+                            <div class="size-control">
+                                <label>Width (px)</label>
+                                <input type="number" id="imageWidth" min="50" max="2000">
+                            </div>
+                            <div class="size-control">
+                                <label>Height (px)</label>
+                                <input type="number" id="imageHeight" min="50" max="2000">
+                            </div>
+                        </div>
+                        <div class="ratio-lock">
+                            <input type="checkbox" id="lockAspectRatio" checked>
+                            <label for="lockAspectRatio">Lock aspect ratio</label>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4>Preset Sizes</h4>
+                        <div class="preset-sizes">
+                            <button class="preset-btn" data-size="small">Small</button>
+                            <button class="preset-btn" data-size="medium">Medium</button>
+                            <button class="preset-btn" data-size="large">Large</button>
+                            <button class="preset-btn" data-size="full">Full Width</button>
+                            <button class="preset-btn" data-size="original">Original</button>
+                            <button class="preset-btn" data-size="custom">Custom</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4>Alignment</h4>
+                        <div class="alignment-controls">
+                            <button class="align-btn" data-align="left" title="Align Left">
+                                <i class="ri-align-left"></i>
+                            </button>
+                            <button class="align-btn" data-align="center" title="Align Center">
+                                <i class="ri-align-center"></i>
+                            </button>
+                            <button class="align-btn" data-align="right" title="Align Right">
+                                <i class="align-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4>Style & Effects</h4>
+                        <div class="style-controls">
+                            <div class="style-control">
+                                <label>Border Radius</label>
+                                <input type="range" id="imageBorderRadius" min="0" max="50" value="0">
+                            </div>
+                            <div class="style-control">
+                                <label>Opacity</label>
+                                <input type="range" id="imageOpacity" min="0" max="100" value="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4>Advanced Options</h4>
+                        <div class="advanced-controls">
+                            <button class="advanced-btn" id="replaceImage">
+                                <i class="ri-image-line"></i> Replace
+                            </button>
+                            <button class="advanced-btn" id="resetImage">
+                                <i class="ri-refresh-line"></i> Reset
+                            </button>
+                            <button class="advanced-btn" id="viewOriginal">
+                                <i class="ri-eye-line"></i> View Original
+                            </button>
+                            <button class="advanced-btn" id="downloadImage">
+                                <i class="ri-download-line"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="image-editor-footer">
+                <button class="btn btn-secondary" id="cancelImageEdit">Cancel</button>
+                <button class="btn btn-primary" id="applyImageChanges">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Context Menu -->
+    <div class="image-context-menu" id="imageContextMenu">
+        <button class="image-context-item" data-action="edit">
+            <i class="ri-edit-line"></i> Edit Image
+        </button>
+        <button class="image-context-item" data-action="view">
+            <i class="ri-fullscreen-line"></i> View Fullscreen
+        </button>
+        <button class="image-context-item" data-action="copy">
+            <i class="ri-file-copy-line"></i> Copy Image
+        </button>
+        <button class="image-context-item" data-action="download">
+            <i class="ri-download-line"></i> Download
+        </button>
+        <hr style="margin: 0.25rem 0; border: none; border-top: 1px solid #e5e7eb;">
+        <button class="image-context-item" data-action="align-left">
+            <i class="ri-align-left"></i> Align Left
+        </button>
+        <button class="image-context-item" data-action="align-center">
+            <i class="ri-align-center"></i> Align Center
+        </button>
+        <button class="image-context-item" data-action="align-right">
+            <i class="ri-align-right"></i> Align Right
+        </button>
+        <hr style="margin: 0.25rem 0; border: none; border-top: 1px solid #e5e7eb;">
+        <button class="image-context-item text-danger" data-action="delete">
+            <i class="ri-delete-bin-line"></i> Delete Image
+        </button>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div class="image-lightbox" id="imageLightbox">
+        <button class="image-lightbox-close" id="closeLightbox">
+            <i class="ri-close-line"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="Fullscreen Image">
+        <div class="image-lightbox-nav">
+            <button class="btn btn-icon" id="lightboxPrev" title="Previous">
+                <i class="ri-arrow-left-line"></i>
+            </button>
+            <button class="btn btn-icon" id="lightboxZoomOut" title="Zoom Out">
+                <i class="ri-zoom-out-line"></i>
+            </button>
+            <button class="btn btn-icon" id="lightboxZoomIn" title="Zoom In">
+                <i class="ri-zoom-in-line"></i>
+            </button>
+            <button class="btn btn-icon" id="lightboxNext" title="Next">
+                <i class="ri-arrow-right-line"></i>
+            </button>
+        </div>
+    </div>
+
+
+
+
+    <script type="module" src="js/common.js"></script>
+    <script src="js/Journal-editer.js"></script>
+</body>
+
+</html>
