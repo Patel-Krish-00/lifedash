@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mood Analytics Overview - Mood Tracker</title>
     <link rel="stylesheet" href="css/mood-overview.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
 </head>
 
 <body>
@@ -15,21 +16,21 @@
         <header class="overview-header">
             <div class="header-content">
                 <button class="back-button" onclick="window.location.href='index.html'">
-                    <i class="fas fa-arrow-left"></i>
+                    <i class="ri-arrow-left-line"></i>
                 </button>
                 <div class="header-title">
-                    <h1><i class="fas fa-chart-line"></i> Mood Analytics Overview</h1>
+                    <h1><i class="ri-line-chart-line"></i> Mood Analytics Overview</h1>
                     <p class="subtitle">Comprehensive insights into your emotional well-being</p>
                 </div>
                 <div class="header-actions">
                     <button class="icon-btn" id="exportBtn" title="Export Analytics">
-                        <i class="fas fa-download"></i>
+                        <i class="ri-download-line"></i>
                     </button>
                     <button class="icon-btn" id="printBtn" title="Print Report">
-                        <i class="fas fa-print"></i>
+                        <i class="ri-printer-line"></i>
                     </button>
                     <button class="icon-btn" id="refreshBtn" title="Refresh Data">
-                        <i class="fas fa-sync-alt"></i>
+                        <i class="ri-refresh-line"></i>
                     </button>
                 </div>
             </div>
@@ -74,7 +75,7 @@
         <section class="quick-stats">
             <div class="stat-card">
                 <div class="stat-icon mood-icon">
-                    <i class="fas fa-smile"></i>
+                    <i class="ri-emotion-happy-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Average Mood</h3>
@@ -84,7 +85,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon energy-icon">
-                    <i class="fas fa-bolt"></i>
+                    <i class="ri-flashlight-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Average Energy</h3>
@@ -94,7 +95,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon streak-icon">
-                    <i class="fas fa-fire"></i>
+                    <i class="ri-fire-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Tracking Streak</h3>
@@ -104,7 +105,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon entries-icon">
-                    <i class="fas fa-calendar-check"></i>
+                    <i class="ri-calendar-check-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Total Entries</h3>
@@ -114,7 +115,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon positive-icon">
-                    <i class="fas fa-thumbs-up"></i>
+                    <i class="ri-thumb-up-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Positive Days</h3>
@@ -124,7 +125,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-icon consistency-icon">
-                    <i class="fas fa-chart-line"></i>
+                    <i class="ri-line-chart-line"></i>
                 </div>
                 <div class="stat-content">
                     <h3>Consistency Rate</h3>
@@ -139,7 +140,7 @@
             <!-- Mood Trend Chart -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-chart-line"></i> Mood Trend Over Time</h2>
+                    <h2><i class="ri-line-chart-line"></i> Mood Trend Over Time</h2>
                     <div class="card-actions">
                         <button class="view-toggle active" data-view="line">Line</button>
                         <button class="view-toggle" data-view="bar">Bar</button>
@@ -154,7 +155,7 @@
             <!-- Mood Distribution -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-chart-pie"></i> Mood Distribution</h2>
+                    <h2><i class="ri-pie-chart-line"></i> Mood Distribution</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="moodDistributionChart"></canvas>
@@ -165,7 +166,7 @@
             <!-- Energy Levels -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-bolt"></i> Energy Levels</h2>
+                    <h2><i class="ri-flashlight-line"></i> Energy Levels</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="energyDistributionChart"></canvas>
@@ -176,7 +177,7 @@
             <!-- Mood vs Energy Correlation -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-project-diagram"></i> Mood & Energy Correlation</h2>
+                    <h2><i class="ri-node-tree"></i> Mood & Energy Correlation</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="moodEnergyChart"></canvas>
@@ -190,7 +191,7 @@
             <!-- Weekly Patterns Heatmap -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-calendar-alt"></i> Weekly Mood Patterns</h2>
+                    <h2><i class="ri-calendar-2-line"></i> Weekly Mood Patterns</h2>
                 </div>
                 <div class="card-body">
                     <div id="weeklyHeatmap" class="heatmap-container"></div>
@@ -200,7 +201,7 @@
             <!-- Time of Day Analysis -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-clock"></i> Time of Day Patterns</h2>
+                    <h2><i class="ri-time-line"></i> Time of Day Patterns</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="timeOfDayChart"></canvas>
@@ -211,7 +212,7 @@
             <!-- Day of Week Analysis -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-calendar-week"></i> Day of Week Analysis</h2>
+                    <h2><i class="ri-calendar-line"></i> Day of Week Analysis</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="dayOfWeekChart"></canvas>
@@ -222,7 +223,7 @@
             <!-- Feelings Analysis -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-heart"></i> Top Feelings & Emotions</h2>
+                    <h2><i class="ri-heart-line"></i> Top Feelings & Emotions</h2>
                 </div>
                 <div class="card-body">
                     <div class="feelings-grid" id="feelingsGrid"></div>
@@ -232,7 +233,7 @@
             <!-- Activities Impact -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-running"></i> Activities & Mood Impact</h2>
+                    <h2><i class="ri-run-line"></i> Activities & Mood Impact</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="activitiesChart"></canvas>
@@ -243,7 +244,7 @@
             <!-- Contributing Factors -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-lightbulb"></i> Contributing Factors</h2>
+                    <h2><i class="ri-lightbulb-line"></i> Contributing Factors</h2>
                 </div>
                 <div class="card-body">
                     <div class="factors-list" id="factorsList"></div>
@@ -253,7 +254,7 @@
             <!-- Health Correlations -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-heartbeat"></i> Health Metrics</h2>
+                    <h2><i class="ri-heart-pulse-line"></i> Health Metrics</h2>
                 </div>
                 <div class="card-body">
                     <div class="health-metrics" id="healthMetrics">
@@ -292,7 +293,7 @@
             <!-- Mood Stability -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-wave-square"></i> Mood Stability & Volatility</h2>
+                    <h2><i class="ri-pulse-line"></i> Mood Stability & Volatility</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="stabilityChart"></canvas>
@@ -316,7 +317,7 @@
             <!-- Monthly Comparison -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-calendar"></i> Monthly Comparison</h2>
+                    <h2><i class="ri-calendar-line"></i> Monthly Comparison</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="monthlyComparisonChart"></canvas>
@@ -326,7 +327,7 @@
             <!-- Best & Worst Days -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-star"></i> Best Days</h2>
+                    <h2><i class="ri-star-line"></i> Best Days</h2>
                 </div>
                 <div class="card-body">
                     <div class="days-list" id="bestDaysList"></div>
@@ -335,7 +336,7 @@
 
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-cloud-rain"></i> Challenging Days</h2>
+                    <h2><i class="ri-rainy-line"></i> Challenging Days</h2>
                 </div>
                 <div class="card-body">
                     <div class="days-list" id="worstDaysList"></div>
@@ -345,7 +346,7 @@
             <!-- Insights & Recommendations -->
             <section class="analytics-card full-width insights-section">
                 <div class="card-header">
-                    <h2><i class="fas fa-brain"></i> Personalized Insights</h2>
+                    <h2><i class="ri-mental-health-line"></i> Personalized Insights</h2>
                 </div>
                 <div class="card-body">
                     <div class="insights-grid" id="insightsGrid"></div>
@@ -355,7 +356,7 @@
             <!-- Recommendations -->
             <section class="analytics-card full-width recommendations-section">
                 <div class="card-header">
-                    <h2><i class="fas fa-magic"></i> Recommendations</h2>
+                    <h2><i class="ri-magic-line"></i> Recommendations</h2>
                 </div>
                 <div class="card-body">
                     <div class="recommendations-list" id="recommendationsList"></div>
@@ -365,7 +366,7 @@
             <!-- Achievements & Milestones -->
             <section class="analytics-card full-width achievements-section">
                 <div class="card-header">
-                    <h2><i class="fas fa-trophy"></i> Achievements & Milestones</h2>
+                    <h2><i class="ri-trophy-line"></i> Achievements & Milestones</h2>
                 </div>
                 <div class="card-body">
                     <div class="achievements-grid" id="achievementsGrid"></div>
@@ -375,9 +376,9 @@
             <!-- Goals Progress -->
             <section class="analytics-card full-width goals-section">
                 <div class="card-header">
-                    <h2><i class="fas fa-bullseye"></i> Goals Progress</h2>
+                    <h2><i class="ri-focus-3-line"></i> Goals Progress</h2>
                     <button class="add-goal-btn" id="addGoalBtn">
-                        <i class="fas fa-plus"></i> Add Goal
+                        <i class="ri-add-line"></i> Add Goal
                     </button>
                 </div>
                 <div class="card-body">
@@ -388,7 +389,7 @@
             <!-- Notes & Reflections -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-sticky-note"></i> Recent Notes & Reflections</h2>
+                    <h2><i class="ri-sticky-note-line"></i> Recent Notes & Reflections</h2>
                 </div>
                 <div class="card-body">
                     <div class="notes-timeline" id="notesTimeline"></div>
@@ -398,7 +399,7 @@
             <!-- Mood Triggers -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-exclamation-triangle"></i> Positive Triggers</h2>
+                    <h2><i class="ri-alert-line"></i> Positive Triggers</h2>
                 </div>
                 <div class="card-body">
                     <div class="triggers-list" id="positiveList"></div>
@@ -407,7 +408,7 @@
 
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-warning"></i> Negative Triggers</h2>
+                    <h2><i class="ri-error-warning-line"></i> Negative Triggers</h2>
                 </div>
                 <div class="card-body">
                     <div class="triggers-list" id="negativeList"></div>
@@ -417,7 +418,7 @@
             <!-- Sleep Impact Analysis -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-bed"></i> Sleep & Mood Correlation</h2>
+                    <h2><i class="ri-zzz-line"></i> Sleep & Mood Correlation</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="sleepMoodChart"></canvas>
@@ -428,7 +429,7 @@
             <!-- Emotional Range -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-arrows-alt-h"></i> Emotional Range</h2>
+                    <h2><i class="ri-arrow-left-right-line"></i> Emotional Range</h2>
                 </div>
                 <div class="card-body">
                     <div class="range-visual" id="emotionalRange"></div>
@@ -452,7 +453,7 @@
             <!-- Progress Over Time -->
             <section class="analytics-card">
                 <div class="card-header">
-                    <h2><i class="fas fa-chart-area"></i> Overall Progress</h2>
+                    <h2><i class="ri-area-chart-line"></i> Overall Progress</h2>
                 </div>
                 <div class="card-body">
                     <div class="progress-visual">
@@ -471,7 +472,7 @@
             <!-- Data Summary -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-table"></i> Data Summary</h2>
+                    <h2><i class="ri-table-line"></i> Data Summary</h2>
                 </div>
                 <div class="card-body">
                     <div class="summary-table">
@@ -493,21 +494,21 @@
             <!-- Export Options -->
             <section class="analytics-card full-width">
                 <div class="card-header">
-                    <h2><i class="fas fa-file-export"></i> Export & Share</h2>
+                    <h2><i class="ri-file-download-line"></i> Export & Share</h2>
                 </div>
                 <div class="card-body">
                     <div class="export-options">
                         <button class="export-btn" data-format="pdf">
-                            <i class="fas fa-file-pdf"></i> Export as PDF
+                            <i class="ri-file-pdf-line"></i> Export as PDF
                         </button>
                         <button class="export-btn" data-format="csv">
-                            <i class="fas fa-file-csv"></i> Export as CSV
+                            <i class="ri-file-excel-line"></i> Export as CSV
                         </button>
                         <button class="export-btn" data-format="json">
-                            <i class="fas fa-file-code"></i> Export as JSON
+                            <i class="ri-file-code-line"></i> Export as JSON
                         </button>
                         <button class="export-btn" data-format="image">
-                            <i class="fas fa-image"></i> Save as Image
+                            <i class="ri-image-line"></i> Save as Image
                         </button>
                     </div>
                 </div>

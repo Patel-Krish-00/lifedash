@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeDash - Your Personal Wellness Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-base: #0a0f1e;
+            --bg-surface: #111827;
+            --bg-card: #1a2236;
+            --bg-card-hover: #1f2d45;
+            --border: rgba(255,255,255,0.07);
+            --border-hover: rgba(255,255,255,0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #6366f1;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+            --shadow-card-hover: 0 8px 40px rgba(0,0,0,0.6);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ---- HEADER ---- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-brand i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.06);
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a i { font-size: 1rem; }
+
+        /* ---- HERO ---- */
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 80px 24px 56px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: #a5b4fc;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge i { font-size: 0.9rem; }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-date {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ---- MODULES GRID ---- */
+        .modules-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .module-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background var(--transition);
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-xl);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .module-card:hover::before { opacity: 1; }
+
+        .module-card--journal { --card-accent: var(--accent-blue); }
+        .module-card--mood    { --card-accent: var(--accent-purple); }
+        .module-card--sleep   { --card-accent: var(--accent-cyan); }
+        .module-card--healing { --card-accent: var(--accent-rose); }
+
+        .module-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            background: var(--card-accent);
+            opacity: 0.8;
+        }
+
+        .module-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: transform var(--transition);
+        }
+
+        .module-card:hover .module-icon-wrap { transform: scale(1.08); }
+
+        .module-card--journal .module-icon-wrap { color: var(--accent-blue); }
+        .module-card--mood    .module-icon-wrap { color: var(--accent-purple); }
+        .module-card--sleep   .module-icon-wrap { color: var(--accent-cyan); }
+        .module-card--healing .module-icon-wrap { color: var(--accent-rose); }
+
+        .module-info { flex: 1; }
+
+        .module-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .module-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .module-cta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--card-accent);
+            margin-top: 4px;
+            opacity: 0.85;
+            transition: opacity var(--transition), gap var(--transition);
+        }
+
+        .module-card:hover .module-cta { opacity: 1; gap: 10px; }
+
+        /* ---- QUICK STATS STRIP ---- */
+        .stats-strip {
+            max-width: 1280px;
+            margin: 0 auto 0;
+            padding: 0 24px 56px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stat-pill-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .stat-pill--blue  .stat-pill-icon { background: rgba(99,102,241,0.15); color: var(--accent-blue); }
+        .stat-pill--purple .stat-pill-icon { background: rgba(139,92,246,0.15); color: var(--accent-purple); }
+        .stat-pill--cyan  .stat-pill-icon { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+        .stat-pill--green .stat-pill-icon { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+
+        .stat-pill-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .stat-pill-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hero { padding: 56px 20px 40px; }
+            .modules-section, .stats-strip { padding-left: 20px; padding-right: 20px; }
+            .modules-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="nav-brand">
+                <i class="ri-dashboard-3-line"></i>
+                LifeDash
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="ri-home-4-line"></i> Home</a></li>
+                <li><a href="Journal.html"><i class="ri-book-2-line"></i> Journal</a></li>
+                <li><a href="mood-tracker.html"><i class="ri-emotion-line"></i> Mood</a></li>
+                <li><a href="sleep-tracker-dashboard.html"><i class="ri-moon-line"></i> Sleep</a></li>
+                <li><a href="Healing-Journey-dashboard.html"><i class="ri-heart-line"></i> Healing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-badge"><i class="ri-sparkling-2-line"></i> Personal Wellness Hub</div>
+            <h1>Welcome to LifeDash</h1>
+            <p class="hero-date" id="currentDate"></p>
+            <p class="hero-subtitle">Track your mood, sleep, journal entries, and healing journey — all in one beautiful place.</p>
+        </section>
+
+        <div class="stats-strip">
+            <div class="stat-pill stat-pill--blue">
+                <div class="stat-pill-icon"><i class="ri-book-2-line"></i></div>
+                <div>
+                    <div class="stat-pill-label">Journal</div>
+                    <div class="stat-pill-value">Write &amp; Reflect</div>
+                </div>
+            </div>
+            <div class="stat-pill stat-pill--purple">
+                <div class="stat-pill-icon"><i class="ri-emotion-line"></i></div>
+                <div>
+                    <div class="stat-pill-label">Mood</div>
+                    <div class="stat-pill-value">Track Feelings</div>
+                </div>
+            </div>
+            <div class="stat-pill stat-pill--cyan">
+                <div class="stat-pill-icon"><i class="ri-moon-line"></i></div>
+                <div>
+                    <div class="stat-pill-label">Sleep</div>
+                    <div class="stat-pill-value">Rest Better</div>
+                </div>
+            </div>
+            <div class="stat-pill stat-pill--green">
+                <div class="stat-pill-icon"><i class="ri-heart-pulse-line"></i></div>
+                <div>
+                    <div class="stat-pill-label">Healing</div>
+                    <div class="stat-pill-value">Grow &amp; Heal</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="modules-section">
+            <p class="section-label">Your Modules</p>
+            <div class="modules-grid">
+
+                <a href="Journal.html" class="module-card module-card--journal">
+                    <div class="module-icon-wrap"><i class="ri-book-2-line"></i></div>
+                    <div class="module-info">
+                        <div class="module-name">Journal</div>
+                        <p class="module-desc">Capture your thoughts, reflections, and daily experiences in a rich, searchable journal.</p>
+                    </div>
+                    <div class="module-cta">Open Journal <i class="ri-arrow-right-line"></i></div>
+                </a>
+
+                <a href="mood-tracker.html" class="module-card module-card--mood">
+                    <div class="module-icon-wrap"><i class="ri-emotion-happy-line"></i></div>
+                    <div class="module-info">
+                        <div class="module-name">Mood Tracker</div>
+                        <p class="module-desc">Log your mood and energy levels, spot patterns over time, and gain emotional insight.</p>
+                    </div>
+                    <div class="module-cta">Track Mood <i class="ri-arrow-right-line"></i></div>
+                </a>
+
+                <a href="sleep-tracker-dashboard.html" class="module-card module-card--sleep">
+                    <div class="module-icon-wrap"><i class="ri-moon-foggy-line"></i></div>
+                    <div class="module-info">
+                        <div class="module-name">Sleep Tracker</div>
+                        <p class="module-desc">Monitor your sleep quality, duration, and cycles to build healthier rest habits.</p>
+                    </div>
+                    <div class="module-cta">View Sleep <i class="ri-arrow-right-line"></i></div>
+                </a>
+
+                <a href="Healing-Journey-dashboard.html" class="module-card module-card--healing">
+                    <div class="module-icon-wrap"><i class="ri-heart-2-line"></i></div>
+                    <div class="module-info">
+                        <div class="module-name">Healing Journey</div>
+                        <p class="module-desc">Document your emotional recovery, milestones, and personal growth over time.</p>
+                    </div>
+                    <div class="module-cta">My Journey <i class="ri-arrow-right-line"></i></div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>LifeDash &mdash; Your personal wellness companion &copy; <span id="year"></span></p>
+    </footer>
+
+    <script>
+        const now = new Date();
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        document.getElementById('year').textContent = now.getFullYear();
+    </script>
+</body>
+
+</html>

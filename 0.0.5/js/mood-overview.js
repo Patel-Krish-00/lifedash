@@ -370,7 +370,7 @@ class MoodAnalyticsOverview {
         if (grid) {
             grid.innerHTML = `
                 <div class="empty-state full-width">
-                    <i class="fas fa-chart-line" style="font-size: 4rem; color: var(--text-tertiary); margin-bottom: 1rem;"></i>
+                    <i class="ri-line-chart-line" style="font-size: 4rem; color: var(--text-tertiary); margin-bottom: 1rem;"></i>
                     <h3>No Mood Data Available</h3>
                     <p>Start tracking your mood to see analytics and insights here.</p>
                 </div>
@@ -2386,7 +2386,7 @@ class MoodAnalyticsOverview {
                         </div>
                         <div class="goal-actions">
                             <button class="goal-action-btn" onclick="moodAnalytics.deleteGoal('${goal.id}')">
-                                <i class="fas fa-trash"></i>
+                                <i class="ri-delete-bin-line"></i>
                             </button>
                         </div>
                     </div>
